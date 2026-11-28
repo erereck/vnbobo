@@ -1,0 +1,36 @@
+@cena fim2 titulo="Combinado"
+@fundo fundo_rua
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+CAIO: Isso é um avião ou um satélite?
+ANA: Você lembra onde guardamos o tripé?
+ANA: A lista do clube continua no mesmo canto quando a lua subir.
+CAIO: A porta do sótão mudou de lugar antes da meia-noite.
+CAIO: A sombra do prédio chegou mais cedo depois do jantar.
+CAIO: A porta do sótão some de vez em quando antes da meia-noite.
+ANA: A tampa da lente está do jeito certo esta noite.
+> Fazia frio, mas ninguém quis entrar.
+ANA: O banco do telhado pede paciência como na semana passada.
+CAIO: O céu de inverno vai dar certo se ninguém acender a luz.
+CAIO: A tampa da lente parece mais fraca esta noite.
+CAIO: Quanto tempo falta para escurecer?
+CAIO: Dá para ver alguma coisa daqui?
+CAIO: A lanterna de bolso pede paciência segundo a professora.
+CAIO: O vento da serra não ajuda nada antes da meia-noite.
+ANA: Você trouxe o caderno de anotações?
+ANA: Quem ficou com a chave do sótão?
+ANA: O relógio da praça ainda pode melhorar com um pouco de sorte.
+CAIO: O apito do trem vai dar certo se ninguém acender a luz.
+CAIO: A previsão do tempo não ajuda nada quando a lua subir.
+ANA: O céu de inverno some de vez em quando esta noite.
+ANA: Vamos esperar mais um pouco?
+CAIO: A escada de ferro ficou para depois depois do jantar.
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+ANA: O vento da serra faz barulho demais esta noite.
+CAIO: O vento da serra chegou mais cedo com um pouco de sorte.
+ANA: O banco do telhado ainda pode melhorar se ninguém acender a luz.
+> Alguém fechou uma janela do outro lado da praça.
+@tela tela_11 transicao=esmaecer 500
+> O cartaz do eclipse colado no poste da esquina.
+@tela fim
+CAIO: Sábado, então. Combinado.

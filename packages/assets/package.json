@@ -1,0 +1,30 @@
+{
+  "name": "@vnbobo/assets",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pipeline de imagens e mídia (sharp): formato real, redimensionar, WebP, efeitos de cor, dedupe, cache.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sniff": "./src/sniff.ts",
+    "./color-ops": "./src/color-ops.ts",
+    "./effects": "./src/effects/index.ts",
+    "./notices": "./src/notices.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/fonts": "*",
+    "@vnbobo/format": "*",
+    "music-metadata": "12.1.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/pngjs": "6.0.5",
+    "ffmpeg-static": "5.3.0",
+    "pngjs": "7.0.0",
+    "vite": "8.3.4"
+  }
+}

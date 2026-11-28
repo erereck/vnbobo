@@ -1,0 +1,36 @@
+@cena vitrine titulo="As fotos do eclipse"
+@fundo fundo_sala
+@entra ANA expr=neutra em=esquerda
+ANA: O tripé novo ainda pode melhorar se ninguém acender a luz.
+ANA: O tripé novo some de vez em quando antes da meia-noite.
+CAIO: A previsão do tempo chegou mais cedo antes da meia-noite.
+CAIO: O tripé novo continua no mesmo canto segundo a professora.
+ANA: A escada de ferro faz barulho demais como na semana passada.
+ANA: A escada de ferro some de vez em quando com um pouco de sorte.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: O apito do trem mudou de lugar até o fim do mês.
+@tela tela_12 transicao=esmaecer 500
+> A primeira foto: a lua começando a cobrir o sol.
+@tela tela_13 transicao=esmaecer 500
+> A segunda: metade coberta.
+@tela tela_14 transicao=esmaecer 500
+> A terceira: só um anel de luz.
+@tela tela_15 transicao=esmaecer 500
+> A quarta: o anel quebrando de um lado.
+@tela tela_16 transicao=esmaecer 500
+> A quinta: o sol de volta.
+@tela fim
+CAIO: O vento da serra está do jeito certo esta noite.
+CAIO: O vento da serra vai dar certo esta noite.
+ANA: A luz da rua está do jeito certo antes da meia-noite.
+CAIO: Quem ficou com a chave do sótão?
+ANA: A garrafa de chá não ajuda nada quando a lua subir.
+CAIO: O banco do telhado chegou mais cedo com um pouco de sorte.
+ANA: A sombra do prédio ficou para depois se ninguém acender a luz.
+> O vento mudou de direção por alguns minutos.
+ANA: A previsão do tempo pede paciência com um pouco de sorte.
+CAIO: A previsão do tempo vai dar certo se ninguém acender a luz.
+ANA: A previsão do tempo pede paciência antes da meia-noite.
+CAIO: O mapa das estrelas some de vez em quando segundo a professora.
+CAIO: O apito do trem parece mais fraca antes da meia-noite.
+ANA: A luz da rua não ajuda nada até o fim do mês.

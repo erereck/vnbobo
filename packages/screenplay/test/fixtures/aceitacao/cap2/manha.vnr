@@ -1,0 +1,48 @@
+@cena manha titulo="De manhã"
+@ponto "Cozinha"
+@fundo fundo_sala transicao=esmaecer 600
+@entra ANA expr=neutra em=esquerda
+CAIO: A sombra do prédio mudou de lugar antes da meia-noite.
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+> Uma nuvem comprida atravessou o céu sem pressa.
+> Alguém fechou uma janela do outro lado da praça.
+ANA: Quanto tempo falta para escurecer?
+CAIO: A previsão do tempo vai dar certo com um pouco de sorte.
+CAIO: A lista do clube chegou mais cedo esta noite.
+> O vento mudou de direção por alguns minutos.
+> O céu ganhou um tom de azul quase preto.
+ANA: O banco do telhado está do jeito certo antes da meia-noite.
+CAIO: A garrafa de chá vai dar certo como na semana passada.
+ANA: O céu de inverno não ajuda nada se ninguém acender a luz.
+ANA: A previsão do tempo mudou de lugar quando a lua subir.
+ANA: O vento da serra está do jeito certo até o fim do mês.
+CAIO: A luz da rua ainda pode melhorar com um pouco de sorte.
+ANA: A lanterna de bolso está do jeito certo esta noite.
+ANA: O apito do trem some de vez em quando até o fim do mês.
+CAIO: O relógio da praça some de vez em quando como na semana passada.
+ANA: O relógio da praça parece mais fraca depois do jantar.
+ANA: A porta do sótão chegou mais cedo se ninguém acender a luz.
+ANA: A garrafa de chá mudou de lugar depois do jantar.
+ANA: O tripé novo ainda pode melhorar com um pouco de sorte.
+ANA: O mapa das estrelas mudou de lugar antes da meia-noite.
+CAIO: A previsão do tempo some de vez em quando como na semana passada.
+CAIO: A escada de ferro faz barulho demais esta noite.
+@entra CAIO expr=serio em=direita
+CAIO: Você lembra da primeira luneta que a gente montou?
+ANA: A garrafa de chá vai dar certo se ninguém acender a luz.
+CAIO: Você trouxe o caderno de anotações?
+CAIO: A sombra do prédio ainda pode melhorar do lado de cá do morro.
+CAIO: A porta do sótão ainda pode melhorar com um pouco de sorte.
+CAIO: Quem ficou com a chave do sótão?
+CAIO: O vento da serra continua no mesmo canto esta noite.
+CAIO: A porta do sótão ficou para depois depois do jantar.
+CAIO: A garrafa de chá continua no mesmo canto se ninguém acender a luz.
+CAIO: A porta do sótão chegou mais cedo com um pouco de sorte.
+CAIO: O relógio da praça não ajuda nada do lado de cá do morro.
+CAIO: O mapa das estrelas parece mais fraca antes da meia-noite.
+ANA: O tripé novo some de vez em quando como na semana passada.
+CAIO: O tripé novo parece mais fraca até o fim do mês.
+ANA: A garrafa de chá mudou de lugar do lado de cá do morro.
+CAIO: Será que as nuvens vão embora?
+CAIO: A garrafa de chá vai dar certo até o fim do mês.
+CAIO: A tampa da lente chegou mais cedo até o fim do mês.

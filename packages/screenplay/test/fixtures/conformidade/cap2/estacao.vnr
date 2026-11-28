@@ -1,0 +1,26 @@
+// Estado no meio da cena (@estado vira mudança naquele instante), tremor do palco e de um personagem, espelhar,
+// vaga "longe", NVL com página nova e balão ancorado.
+@cena estacao titulo="A estação"
+@meta adaptacao="nenhuma" origem=adaptada estado=rascunho
+@estado maleta=fechada
+@fundo fundo_estacao transicao=esmaecer 600
+> O trem das nove estava atrasado.
+@entra ANA expr=casual/neutra em=centro espelhar
+> Ana olhava o relógio a cada minuto.
+@entra CAIO expr=casual/serio em=longe
+CAIO: Ana! Aqui!
+@tremor medio
+> O trem entrou na estação fazendo o chão tremer.
+@entra CAIO em=direita
+@tremor CAIO leve
+CAIO (riso): Quase perdi o trem!
+@estado maleta=aberta
+> Ana abriu a maleta e tirou o postal.
+@layout nvl
+> Na viagem, ela escreveu tudo o que lembrava.
+> Cada detalhe da praia, cada nome.
+@limpa
+> Página nova: a cidade chegando.
+@layout balao ancora=CAIO
+CAIO: Chegamos!
+@layout padrao

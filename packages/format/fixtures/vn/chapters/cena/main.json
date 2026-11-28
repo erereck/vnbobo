@@ -1,0 +1,442 @@
+{
+  "format": "novelo/1",
+  "chapter": "cena",
+  "section": "main",
+  "slides": [
+    {
+      "id": "cena.s1",
+      "name": "Cena 1 — base",
+      "hidden": false,
+      "kind": "dialogue",
+      "background": {
+        "type": "solid",
+        "color": "#335577"
+      },
+      "objects": [
+        {
+          "id": "cena.s1/2",
+          "name": "Ana",
+          "kind": "image",
+          "x": 200,
+          "y": 150,
+          "w": 160,
+          "h": 300,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          },
+          "identity": "cena:ana",
+          "tags": ["personagem"]
+        },
+        {
+          "id": "cena.s1/3",
+          "name": "Beto",
+          "kind": "image",
+          "x": 600,
+          "y": 150,
+          "w": 160,
+          "h": 300,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          },
+          "identity": "cena:beto",
+          "flipH": true
+        },
+        {
+          "id": "cena.s1/4",
+          "name": "Porta",
+          "kind": "hotspot",
+          "x": 880,
+          "y": 100,
+          "w": 60,
+          "h": 200,
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "cena.s12"
+              }
+            ]
+          }
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "ms": 100
+      },
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "bgm": null,
+      "layout": "fala",
+      "line": {
+        "speaker": "ana",
+        "runs": [
+          {
+            "text": "Oi, Beto!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cena.s2",
+      "hidden": false,
+      "kind": "dialogue",
+      "inherits": {
+        "from": "cena.s1"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "overrides": {
+        "cena.s1/2": {
+          "flipH": true
+        }
+      },
+      "line": {
+        "speaker": "beto",
+        "runs": [
+          {
+            "text": "Oi, Ana."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cena.s3",
+      "hidden": false,
+      "kind": "dialogue",
+      "inherits": {
+        "from": "cena.s1"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "overrides": {
+        "cena.s1/3": {
+          "hidden": true
+        }
+      },
+      "line": {
+        "speaker": "ana",
+        "runs": [
+          {
+            "text": "Que bom te ver!"
+          }
+        ],
+        "expression": "feliz"
+      }
+    },
+    {
+      "id": "cena.s4",
+      "name": "Passo: Ana anda",
+      "hidden": false,
+      "kind": "cutscene",
+      "inherits": {
+        "from": "cena.s1"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "transition": {
+        "type": "morph",
+        "ms": 1000,
+        "msSource": "explicit"
+      },
+      "advance": {
+        "onClick": false,
+        "afterMs": 0
+      },
+      "overrides": {
+        "cena.s1/2": {
+          "x": 320
+        }
+      }
+    },
+    {
+      "id": "cena.s5",
+      "hidden": false,
+      "kind": "dialogue",
+      "inherits": {
+        "from": "cena.s4"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "line": {
+        "speaker": "beto",
+        "runs": [
+          {
+            "text": "Você andou!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cena.s6",
+      "hidden": false,
+      "kind": "dialogue",
+      "inherits": {
+        "from": "cena.s1"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "layout": "balao",
+      "line": {
+        "speaker": "ana",
+        "runs": [
+          {
+            "text": "Psiu!"
+          }
+        ],
+        "anchor": "cena.s1/2"
+      }
+    },
+    {
+      "id": "cena.s7",
+      "name": "Narração — página 1",
+      "hidden": false,
+      "kind": "dialogue",
+      "background": {
+        "type": "solid",
+        "color": "#000000"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "layout": "nvl",
+      "line": {
+        "runs": [
+          {
+            "text": "Era uma vez uma cidade."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cena.s8",
+      "hidden": false,
+      "kind": "dialogue",
+      "inherits": {
+        "from": "cena.s7"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "line": {
+        "speaker": "ana",
+        "runs": [
+          {
+            "text": "Eu lembro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cena.s9",
+      "name": "Narração — página 2",
+      "hidden": false,
+      "kind": "dialogue",
+      "inherits": {
+        "from": "cena.s8"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "line": {
+        "runs": [
+          {
+            "text": "Anos depois…"
+          }
+        ],
+        "clear": true
+      }
+    },
+    {
+      "id": "cena.s10",
+      "name": "Conversa no celular",
+      "hidden": false,
+      "kind": "dialogue",
+      "background": {
+        "type": "solid",
+        "color": "#202020"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "layout": "chat",
+      "line": {
+        "speaker": "ana",
+        "runs": [
+          {
+            "text": "Cadê você?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cena.s11",
+      "hidden": false,
+      "kind": "dialogue",
+      "inherits": {
+        "from": "cena.s10"
+      },
+      "background": {
+        "type": "none"
+      },
+      "objects": [],
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      },
+      "line": {
+        "speaker": "beto",
+        "runs": [
+          {
+            "text": "Chegando!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cena.s12",
+      "name": "Fim",
+      "hidden": false,
+      "kind": "system",
+      "background": {
+        "type": "solid",
+        "color": "#000000"
+      },
+      "objects": [
+        {
+          "id": "cena.s12/2",
+          "name": "Fim",
+          "kind": "shape",
+          "x": 380,
+          "y": 230,
+          "w": 200,
+          "h": 80,
+          "geometry": {
+            "preset": "rect"
+          },
+          "fill": {
+            "type": "none"
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "ctr",
+            "wrap": true,
+            "autofit": "none",
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "Fim",
+                    "font": "Comic Relief",
+                    "size": 40,
+                    "color": "#FFFFFF"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "advance": {
+        "onClick": false
+      }
+    }
+  ]
+}

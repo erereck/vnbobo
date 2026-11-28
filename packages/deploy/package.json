@@ -1,0 +1,23 @@
+{
+  "name": "@vnbobo/deploy",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Publicação com 1 clique (F7): plano → confirmação → envio para GitHub Pages, Cloudflare, Vercel, pacote do itch.io e .zip; cofre de credenciais (DPAPI), transporte com hosts fixos e redator. Node; ./limits é puro; ./testing traz as hospedagens FALSAS.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./limits": "./src/limits.ts",
+    "./redact": "./src/redact.ts",
+    "./testing": "./testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,7 @@
+/*
+ * R1 (F7): o aviso de "aberto direto do arquivo" (`file-notice.ts`) nunca aparece quando o CSS do bundle carrega —
+ * por http(s) ele carrega antes da 1ª pintura; por file:// o navegador o bloqueia (CORS) junto com o módulo.
+ */
+.nvp-file-notice {
+  display: none !important;
+}

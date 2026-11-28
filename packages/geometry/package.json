@@ -1,0 +1,23 @@
+{
+  "name": "@vnbobo/geometry",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Geometrias OOXML (presets e custGeom) para caminhos SVG.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "gen:presets": "node scripts/gen-presets.ts"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*"
+  },
+  "devDependencies": {
+    "modern-openxml": "1.13.4",
+    "saxes": "6.0.0"
+  }
+}

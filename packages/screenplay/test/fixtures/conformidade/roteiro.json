@@ -1,0 +1,46 @@
+{
+  "_leia": "Roteiro SINTÉTICO de conformidade do ROTEIRO v0 (F8.03a). Conteúdo inventado: personagens, lugares, imagens e números não vêm de jogo nenhum.",
+  "formato": "roteiro/0",
+  "sintaxe": "ROTEIRO v0",
+  "projeto": { "id": "conformidade", "titulo": "Conformidade do ROTEIRO v0" },
+  "granularidade": "cena",
+  "arquivos": { "elenco": "elenco.json", "catalogo": "catalogo.json", "palco": ["palco.json"] },
+  "marcarVistos": { "tela": "galeria.{alias}" },
+  "desbloqueios": { "extra": "extra.{id}" },
+  "variaveis": [
+    { "name": "passeio", "type": "string", "initial": "", "scope": "series", "description": "para onde foram" },
+    { "name": "simpatia", "type": "number", "initial": 0, "scope": "series" },
+    { "name": "visitadas", "type": "list", "initial": [], "scope": "chapter", "chapter": "cap3" },
+    { "name": "palpites", "type": "list", "initial": [], "scope": "chapter", "chapter": "cap3" },
+    { "name": "pista_mapa", "type": "boolean", "initial": false, "scope": "chapter", "chapter": "cap3" }
+  ],
+  "capitulos": [
+    {
+      "id": "cap1",
+      "titulo": "Primeiro dia",
+      "tituloBloqueado": "Capítulo 1",
+      "tipo": "story",
+      "cenas": ["cap1/abertura.vnr", "cap1/parque.vnr", "cap1/recado.vnr"]
+    },
+    {
+      "id": "cap2",
+      "titulo": "A estação",
+      "tipo": "story",
+      "unlockWhen": "completed(\"cap1\")",
+      "cenas": ["cap2/lembranca.vnr", "cap2/estacao.vnr"]
+    },
+    {
+      "id": "cap3",
+      "titulo": "A biblioteca",
+      "tipo": "story",
+      "unlockWhen": "completed(\"cap2\")",
+      "cenas": [
+        "cap3/biblioteca.vnr",
+        "cap3/estante_a.vnr",
+        "cap3/estante_b.vnr",
+        "cap3/estante_c.vnr",
+        "cap3/quiz.vnr"
+      ]
+    }
+  ]
+}

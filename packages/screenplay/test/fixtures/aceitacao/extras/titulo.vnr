@@ -1,0 +1,11 @@
+// Título desenhado: Continuar (só com save), Novo jogo, Capítulos, Galeria, Configurações e Sair.
+@cena titulo titulo="Título"
+@fundo fundo_titulo
+@objeto texto "O clube da luneta" em=50%,16%,70%,16% estilo=cartaz como=nome_do_jogo
+@botao "Continuar" em=30%,42%,36%,14% acao=carregar:ultimo como=continuar se hasSave()
+@botao "Novo jogo" em=70%,42%,36%,14% acao=novo_jogo como=novo_jogo
+@botao "Capítulos" em=30%,61%,36%,14% acao=menu:capitulos como=capitulos
+@botao "Galeria" em=70%,61%,36%,14% acao=ir:galeria como=galeria
+@botao "Configurações" em=30%,80%,36%,14% acao=menu:opcoes como=configuracoes
+@botao "Sair" em=70%,80%,36%,14% acao=menu:sair como=sair
+@clique

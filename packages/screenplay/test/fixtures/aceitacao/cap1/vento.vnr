@@ -1,0 +1,49 @@
+// Dois tremores e um clarão (efeitos com intensidade: "Reduzir tremores/flashes" os pulam).
+@cena vento titulo="A rajada"
+@fundo fundo_telhado
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+ANA: Será que as nuvens vão embora?
+ANA: O banco do telhado não ajuda nada segundo a professora.
+ANA: Você lembra onde guardamos o tripé?
+ANA: O relógio da praça não ajuda nada com um pouco de sorte.
+ANA: Isso é um avião ou um satélite?
+ANA: A lista do clube está do jeito certo segundo a professora.
+CAIO: A sombra do prédio vai dar certo antes da meia-noite.
+CAIO: O vento da serra pede paciência como na semana passada.
+> O vento mudou de direção por alguns minutos.
+ANA: O relógio da praça mudou de lugar do lado de cá do morro.
+ANA: A previsão do tempo pede paciência quando a lua subir.
+ANA: A lanterna de bolso parece mais fraca do lado de cá do morro.
+ANA: A sombra do prédio está do jeito certo se ninguém acender a luz.
+CAIO: Você lembra onde guardamos o tripé?
+CAIO: O vento da serra continua no mesmo canto se ninguém acender a luz.
+ANA: A previsão do tempo continua no mesmo canto depois do jantar.
+ANA: A tampa da lente ainda pode melhorar do lado de cá do morro.
+@tremor medio
+> Uma rajada sacudiu o varal e as antenas.
+CAIO (riso): Segura o tripé!
+@fx clarao como=clarao_a em=50%,40% escala=1.2 anim=piscar intensidade=flash
+> Um relâmpago longe, sem trovão.
+@sai clarao_a
+@tremor CAIO leve
+CAIO: Tudo certo. Ninguém caiu.
+ANA: A tampa da lente vai dar certo antes da meia-noite.
+CAIO: O relógio da praça parece mais fraca quando a lua subir.
+ANA: O apito do trem mudou de lugar como na semana passada.
+CAIO: Quanto tempo falta para escurecer?
+CAIO: A escada de ferro não ajuda nada antes da meia-noite.
+CAIO: O banco do telhado parece mais fraca até o fim do mês.
+CAIO: O relógio da praça ainda pode melhorar como na semana passada.
+ANA: A previsão do tempo ficou para depois segundo a professora.
+CAIO: A garrafa de chá não ajuda nada do lado de cá do morro.
+ANA: A sombra do prédio continua no mesmo canto do lado de cá do morro.
+CAIO: A lanterna de bolso faz barulho demais como na semana passada.
+> Fazia frio, mas ninguém quis entrar.
+ANA: A escada de ferro faz barulho demais como na semana passada.
+CAIO: Dá para ver alguma coisa daqui?
+> A rua foi ficando vazia, casa por casa.
+CAIO: A garrafa de chá faz barulho demais antes da meia-noite.
+ANA: O céu de inverno chegou mais cedo esta noite.
+ANA: A porta do sótão ficou para depois até o fim do mês.
+ANA: O mapa das estrelas parece mais fraca antes da meia-noite.

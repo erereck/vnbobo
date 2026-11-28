@@ -1,0 +1,69 @@
+/*
+ * Menu rápido do player de VN (`quickmenu.ts`): o alvo junto do ❚❚ e a lista. Extraído do `style.css` na F8 (S1,
+ * extração mecânica — mesmas regras, mesma ordem; o `main.ts` importa este arquivo DEPOIS do `style.css`). Dono
+ * depois do S1: F8.05 (o tema).
+ */
+
+/* menu rápido: UM alvo de 44 px junto do ❚❚ (lugar pelo `quickmenu.ts`), fora das vagas e dos objetos `ui` */
+.nvp-quickbtn {
+  position: absolute;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  padding: 0;
+  width: var(--vnbobo-touch-min);
+  height: var(--vnbobo-touch-min);
+  border-radius: 50%;
+  background: var(--vnbobo-hud-bg);
+  border-color: var(--vnbobo-hud-border);
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.nvp-quickbtn.nvp-onstage {
+  opacity: 0.5;
+}
+
+/*
+ * no PC (mouse) o alvo sobre o palco fica mais discreto até o mouse passar (o 16:9 sem faixa não tem lugar fora do
+ * palco; ele nunca cobre vagas, objetos `ui` nem alvos de toque — só cenário)
+ */
+@media (hover: hover) and (pointer: fine) {
+  .nvp-quickbtn.nvp-onstage:not(.nvp-quick-on):not([aria-expanded='true']):not(:hover):not(:focus-visible) {
+    opacity: 0.25;
+  }
+}
+
+.nvp-quickbtn.nvp-quick-on {
+  opacity: 0.95;
+  background: var(--vnbobo-hud-on);
+  border-color: var(--vnbobo-hud-on-border);
+  font-size: 15px;
+}
+
+.nvp-quickbtn[hidden],
+.nvp-root.nvp-paused .nvp-quickbtn,
+.nvp-still .nvp-quickbtn {
+  display: none;
+}
+
+.nvp-quickmenu {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.nvp-quickmenu > .nvp-btn {
+  min-width: 140px;
+  text-align: left;
+  background: var(--vnbobo-quickmenu-bg);
+  border-color: var(--vnbobo-quickmenu-border);
+}
+
+.nvp-quickmenu > .nvp-btn.nvp-primary {
+  background: var(--vnbobo-ui-accent);
+}

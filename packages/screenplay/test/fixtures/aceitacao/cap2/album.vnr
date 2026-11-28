@@ -1,0 +1,40 @@
+@cena album titulo="O álbum"
+@fundo fundo_sala
+@entra ANA expr=neutra em=esquerda
+CAIO: O mapa das estrelas chegou mais cedo do lado de cá do morro.
+> O céu ganhou um tom de azul quase preto.
+CAIO: A escada de ferro está do jeito certo antes da meia-noite.
+CAIO: A garrafa de chá está do jeito certo como na semana passada.
+CAIO: O vento da serra parece mais fraca até o fim do mês.
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+ANA: Será que as nuvens vão embora?
+CAIO: Será que as nuvens vão embora?
+CAIO: A tampa da lente está do jeito certo antes da meia-noite.
+ANA: A lista do clube chegou mais cedo com um pouco de sorte.
+ANA: O relógio da praça mudou de lugar até o fim do mês.
+@tela tela_07 transicao=esmaecer 500
+> Uma página com fotos da lua em fases diferentes.
+@tela tela_08 transicao=esmaecer 500
+> Outra com o desenho de uma constelação inventada.
+@tela tela_09 transicao=esmaecer 500
+> Uma terceira com a letra da professora.
+@tela tela_10 transicao=esmaecer 500
+> E a última, com um céu quase sem estrelas.
+@tela fim
+ANA: A previsão do tempo está do jeito certo até o fim do mês.
+CAIO: A escada de ferro vai dar certo antes da meia-noite.
+ANA: Quem ficou com a chave do sótão?
+CAIO: Vamos esperar mais um pouco?
+CAIO: A porta do sótão ficou para depois segundo a professora.
+ANA: A escada de ferro pede paciência até o fim do mês.
+ANA: A escada de ferro está do jeito certo do lado de cá do morro.
+CAIO: A previsão do tempo chegou mais cedo do lado de cá do morro.
+CAIO: O mapa das estrelas chegou mais cedo como na semana passada.
+ANA: O relógio da praça ainda pode melhorar como na semana passada.
+CAIO: A escada de ferro chegou mais cedo do lado de cá do morro.
+CAIO: A previsão do tempo não ajuda nada esta noite.
+> A rua foi ficando vazia, casa por casa.
+> As luzes do bairro apagaram uma de cada vez.
+CAIO: O apito do trem chegou mais cedo quando a lua subir.
+ANA: A lanterna de bolso some de vez em quando do lado de cá do morro.
+> Um carro passou devagar e virou a esquina.

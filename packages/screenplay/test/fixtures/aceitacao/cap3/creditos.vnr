@@ -1,0 +1,16 @@
+// Créditos (inventados): a última tela cheia e os esboços suaves (as versões de "Reduzir conteúdo sensível").
+@cena creditos titulo="Créditos"
+@fundo fundo_titulo
+@tela tela_20 transicao=esmaecer 600
+> O clube da luneta, numa foto tirada pelo vizinho.
+@tela fim
+@objeto imagem tela_03_suave em=30%,40% larg=24% como=esboco_a
+@objeto imagem tela_11_suave em=70%,40% larg=24% como=esboco_b
+> Esboços guardados na pasta do clube.
+@sai esboco_a
+@sai esboco_b
+@layout nvl
+> O clube da luneta
+> Uma história inventada para testar o VNbobo.
+> Obrigado por jogar.
+@layout padrao

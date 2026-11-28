@@ -1,0 +1,6 @@
+@cena estante_c titulo="A estante amarela"
+@fundo fundo_biblioteca
+@entra CAIO expr=casual/serio em=centro
+CAIO: Dicionários. Muitos dicionários.
+> Mas um deles tinha uma capa diferente.
+-> biblioteca#hub

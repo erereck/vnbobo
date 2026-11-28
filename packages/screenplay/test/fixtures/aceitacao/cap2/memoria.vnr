@@ -1,0 +1,51 @@
+// Cena de memória (@modo memoria).
+@cena memoria titulo="Muito antes"
+@modo memoria
+@fundo fundo_praca transicao=esmaecer-preto 1000
+> Muitos anos antes, numa praça cheia de pombos.
+@entra ANA expr=sorriso em=esquerda
+ANA: Se a gente juntar duas lupas, vira uma luneta?
+@objeto imagem lupa em=30%,70% larg=10% de=ANA como=lupa
+@entra CAIO expr=riso em=direita
+CAIO: Só se a gente tiver muita paciência.
+@sai lupa
+CAIO: O vento da serra chegou mais cedo até o fim do mês.
+ANA: O banco do telhado chegou mais cedo como na semana passada.
+CAIO: O banco do telhado está do jeito certo até o fim do mês.
+CAIO: O apito do trem parece mais fraca do lado de cá do morro.
+> O chá esfriou dentro das canecas.
+ANA: A lista do clube chegou mais cedo esta noite.
+> O vento mudou de direção por alguns minutos.
+CAIO: A escada de ferro faz barulho demais segundo a professora.
+CAIO: O céu de inverno some de vez em quando até o fim do mês.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: A tampa da lente mudou de lugar esta noite.
+> O céu ganhou um tom de azul quase preto.
+ANA: Quanto tempo falta para escurecer?
+CAIO: A escada de ferro chegou mais cedo esta noite.
+CAIO: O tripé novo faz barulho demais até o fim do mês.
+ANA: A porta do sótão está do jeito certo do lado de cá do morro.
+CAIO: A previsão do tempo faz barulho demais quando a lua subir.
+> Fazia frio, mas ninguém quis entrar.
+ANA: O relógio da praça vai dar certo do lado de cá do morro.
+ANA: A sombra do prédio ainda pode melhorar quando a lua subir.
+CAIO: A luz da rua parece mais fraca do lado de cá do morro.
+CAIO: A lanterna de bolso faz barulho demais como na semana passada.
+CAIO: A lista do clube faz barulho demais como na semana passada.
+> Alguém fechou uma janela do outro lado da praça.
+CAIO: A porta do sótão vai dar certo depois do jantar.
+CAIO: A previsão do tempo pede paciência depois do jantar.
+CAIO: O mapa das estrelas faz barulho demais depois do jantar.
+CAIO: Dá para ver alguma coisa daqui?
+ANA: A sombra do prédio some de vez em quando como na semana passada.
+ANA: Você lembra onde guardamos o tripé?
+CAIO: O relógio da praça está do jeito certo segundo a professora.
+ANA: O apito do trem chegou mais cedo depois do jantar.
+CAIO: Vamos esperar mais um pouco?
+CAIO: A porta do sótão ficou para depois esta noite.
+ANA: A lista do clube pede paciência se ninguém acender a luz.
+ANA: A porta do sótão mudou de lugar como na semana passada.
+@fundo cor=#101820 transicao=esmaecer-preto 800
+@sai ANA
+@sai CAIO
+> E a luneta de lupas nunca funcionou direito.

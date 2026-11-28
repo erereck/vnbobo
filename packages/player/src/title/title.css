@@ -1,0 +1,27 @@
+/*
+ * Tela de título nativa (`title.ts`): a oferta de atualização e a linha da versão baixada. Extraído do `style.css` na
+ * F8 (S1, extração mecânica — mesmas regras, mesma ordem; o `main.ts` importa este arquivo DEPOIS do `style.css`).
+ * Dono depois do S1: F8.04.
+ */
+
+/* oferta de atualização (service worker novo esperando) */
+.nvp-update {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+/* W17 (J02): a versão baixada (capítulo de outro build / aberta sem internet) — uma linha no título */
+.nvp-offline-stale {
+  /* fechamento da W17 (verificador do grupo player): centrada como o menu no celular deitado, com respiro embaixo */
+  align-self: center;
+  margin: 4px auto 8px;
+  max-width: 36em;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0.85;
+}

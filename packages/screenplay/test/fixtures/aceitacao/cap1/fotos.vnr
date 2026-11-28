@@ -1,0 +1,51 @@
+// Telas cheias seguidas (a tela 03 tem versão suave: "Reduzir conteúdo sensível").
+@cena fotos titulo="As fotos antigas"
+@fundo fundo_sala
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+CAIO: O relógio da praça some de vez em quando com um pouco de sorte.
+ANA: O tripé novo faz barulho demais depois do jantar.
+ANA: Isso é um avião ou um satélite?
+CAIO: O céu de inverno vai dar certo segundo a professora.
+ANA: A luz da rua ainda pode melhorar como na semana passada.
+> Alguém fechou uma janela do outro lado da praça.
+> A rua foi ficando vazia, casa por casa.
+ANA: O relógio da praça faz barulho demais esta noite.
+ANA: A luz da rua ficou para depois segundo a professora.
+> O céu ganhou um tom de azul quase preto.
+> Um carro passou devagar e virou a esquina.
+ANA: Quem ficou com a chave do sótão?
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+> Fazia frio, mas ninguém quis entrar.
+@tela tela_03 transicao=esmaecer 500
+> A primeira foto do clube, com todo mundo de casaco.
+ANA: A escada de ferro continua no mesmo canto como na semana passada.
+> O chá esfriou dentro das canecas.
+CAIO: A sombra do prédio parece mais fraca depois do jantar.
+ANA: O tripé novo pede paciência do lado de cá do morro.
+@tela tela_04 transicao=esmaecer 500
+> A segunda, tirada no dia em que a luneta chegou.
+> Uma nuvem comprida atravessou o céu sem pressa.
+ANA: A sombra do prédio continua no mesmo canto quando a lua subir.
+CAIO: A escada de ferro chegou mais cedo depois do jantar.
+CAIO: A escada de ferro não ajuda nada antes da meia-noite.
+@tela tela_05 transicao=esmaecer 500
+> A terceira, só com o céu e um borrão de luz.
+@tela fim transicao=esmaecer 400
+ANA: Você trouxe o caderno de anotações?
+CAIO: O relógio da praça está do jeito certo segundo a professora.
+> O vento mudou de direção por alguns minutos.
+CAIO: A lanterna de bolso faz barulho demais segundo a professora.
+CAIO: A lista do clube não ajuda nada depois do jantar.
+CAIO: O céu de inverno faz barulho demais antes da meia-noite.
+ANA: A porta do sótão mudou de lugar quando a lua subir.
+CAIO: O relógio da praça vai dar certo segundo a professora.
+ANA: A previsão do tempo ficou para depois como na semana passada.
+CAIO: A previsão do tempo está do jeito certo depois do jantar.
+ANA: A escada de ferro vai dar certo quando a lua subir.
+ANA: A escada de ferro não ajuda nada depois do jantar.
+CAIO: O banco do telhado parece mais fraca com um pouco de sorte.
+CAIO: A lista do clube ficou para depois como na semana passada.
+CAIO: A tampa da lente some de vez em quando esta noite.
+ANA: O apito do trem ainda pode melhorar até o fim do mês.
+ANA: A lista do clube vai dar certo antes da meia-noite.

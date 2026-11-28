@@ -1,0 +1,158 @@
+{
+  "format": "novelo/1",
+  "chapter": "cap1",
+  "section": "abertura",
+  "slides": [
+    {
+      "id": "cap1.s1",
+      "name": "Abertura",
+      "kind": "cutscene",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "kind": "linear",
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          {
+            "color": "#2B2D5C",
+            "pos": 0
+          },
+          {
+            "color": "#7A4F9A",
+            "pos": 1
+          }
+        ]
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "cap1.s1/2",
+          "name": "Título",
+          "kind": "shape",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 120,
+          "fill": {
+            "type": "none"
+          },
+          "geometry": {
+            "preset": "rect"
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 10,
+              "l": 14,
+              "r": 14,
+              "t": 10
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#FFFFFF",
+                    "font": "Comic Sans MS",
+                    "size": 60,
+                    "text": "Minha novela"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          }
+        },
+        {
+          "id": "cap1.s1/3",
+          "name": "Toque para começar",
+          "kind": "shape",
+          "x": 230,
+          "y": 380,
+          "w": 500,
+          "h": 50,
+          "fill": {
+            "type": "none"
+          },
+          "geometry": {
+            "preset": "rect"
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 10,
+              "l": 14,
+              "r": 14,
+              "t": 10
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFFCC",
+                    "font": "Calibri",
+                    "size": 24,
+                    "text": "Toque para começar"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          }
+        }
+      ],
+      "timeline": {
+        "main": [
+          {
+            "effects": [
+              {
+                "behaviors": [
+                  {
+                    "type": "set",
+                    "attr": "style.visibility",
+                    "delay": 0,
+                    "dur": 1,
+                    "fill": "hold",
+                    "to": "visible"
+                  },
+                  {
+                    "type": "animEffect",
+                    "delay": 0,
+                    "dur": 800,
+                    "filter": "fade",
+                    "transition": "in"
+                  }
+                ],
+                "class": "entr",
+                "delay": 600,
+                "presetId": 10,
+                "presetSubtype": 0,
+                "start": "after",
+                "target": {
+                  "object": "cap1.s1/3"
+                }
+              }
+            ],
+            "trigger": "auto"
+          }
+        ]
+      },
+      "transition": {
+        "type": "fade",
+        "ms": 700
+      }
+    }
+  ]
+}

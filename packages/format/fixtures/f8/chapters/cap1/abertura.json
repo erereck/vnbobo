@@ -1,0 +1,371 @@
+{
+  "format": "novelo/1",
+  "chapter": "cap1",
+  "section": "abertura",
+  "slides": [
+    {
+      "id": "cap1.s1",
+      "name": "Abertura — narração sem retrato",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "autoStop": true,
+      "background": {
+        "type": "solid",
+        "color": "#335577"
+      },
+      "hidden": false,
+      "layout": "fala",
+      "line": {
+        "portrait": null,
+        "runs": [
+          {
+            "text": "Sentiu isso?"
+          }
+        ],
+        "speaker": "ana"
+      },
+      "objects": [
+        {
+          "id": "cap1.s1/1",
+          "name": "Palco",
+          "kind": "group",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "children": [
+            {
+              "id": "cap1.s1/2",
+              "name": "Ana",
+              "kind": "image",
+              "x": 200,
+              "y": 150,
+              "w": 160,
+              "h": 300,
+              "identity": "abertura:ana",
+              "image": {
+                "asset": "b0bddbff73a4d537"
+              }
+            },
+            {
+              "id": "cap1.s1/3",
+              "name": "Caio",
+              "kind": "image",
+              "x": 600,
+              "y": 150,
+              "w": 160,
+              "h": 300,
+              "identity": "abertura:caio",
+              "image": {
+                "asset": "b0bddbff73a4d537"
+              }
+            }
+          ]
+        }
+      ],
+      "timeline": {
+        "main": [
+          {
+            "effects": [
+              {
+                "behaviors": [
+                  {
+                    "type": "anim",
+                    "attr": "ppt_x",
+                    "calc": "lin",
+                    "delay": 0,
+                    "dur": 300,
+                    "fill": "hold",
+                    "keyframes": [
+                      {
+                        "t": 0,
+                        "value": "#ppt_x"
+                      },
+                      {
+                        "t": 0.5,
+                        "value": "#ppt_x+0.01"
+                      },
+                      {
+                        "t": 1,
+                        "value": "#ppt_x"
+                      }
+                    ],
+                    "valueType": "num"
+                  }
+                ],
+                "class": "emph",
+                "delay": 0,
+                "intensity": "shake",
+                "start": "with",
+                "target": {
+                  "object": "cap1.s1/1"
+                }
+              }
+            ],
+            "trigger": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cap1.s2",
+      "name": "Abertura — retrato explícito",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "autoHoldMs": 1500,
+      "background": {
+        "type": "none"
+      },
+      "hidden": false,
+      "inherits": {
+        "from": "cap1.s1"
+      },
+      "line": {
+        "portrait": "b0bddbff73a4d537",
+        "runs": [
+          {
+            "text": "Acho que veio do parque."
+          }
+        ],
+        "speaker": "caio"
+      },
+      "objects": []
+    },
+    {
+      "id": "cap1.s3",
+      "name": "Abertura — imagem sensível",
+      "kind": "cutscene",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#000000"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "cap1.s3/1",
+          "name": "Imagem sensível",
+          "kind": "image",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "alt": "Imagem de exemplo marcada como sensível",
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          },
+          "sensitive": {
+            "alt": "b0bddbff73a4d537"
+          }
+        },
+        {
+          "id": "cap1.s3/2",
+          "name": "Efeito com marca flash",
+          "kind": "image",
+          "x": 400,
+          "y": 150,
+          "w": 160,
+          "h": 300,
+          "hidden": false,
+          "identity": "abertura:efeito",
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          }
+        }
+      ],
+      "timeline": {
+        "main": [
+          {
+            "effects": [
+              {
+                "behaviors": [
+                  {
+                    "type": "anim",
+                    "attr": "ppt_x",
+                    "calc": "lin",
+                    "delay": 0,
+                    "dur": 300,
+                    "fill": "hold",
+                    "keyframes": [
+                      {
+                        "t": 0,
+                        "value": "#ppt_x"
+                      },
+                      {
+                        "t": 0.5,
+                        "value": "#ppt_x+0.01"
+                      },
+                      {
+                        "t": 1,
+                        "value": "#ppt_x"
+                      }
+                    ],
+                    "valueType": "num"
+                  }
+                ],
+                "class": "emph",
+                "delay": 0,
+                "intensity": "flash",
+                "start": "with",
+                "target": {
+                  "object": "cap1.s3/2"
+                }
+              }
+            ],
+            "trigger": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cap1.s4",
+      "name": "Abertura — escolha",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#335577"
+      },
+      "choices": {
+        "items": ["cap1.s4/1", "cap1.s4/2"]
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "cap1.s4/1",
+          "name": "Ir ao parque",
+          "kind": "shape",
+          "x": 380,
+          "y": 200,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "name": "simpatia",
+                "do": "setVar",
+                "op": "add",
+                "value": "1"
+              },
+              {
+                "do": "goto",
+                "slide": "cap1.s5"
+              }
+            ]
+          },
+          "tags": ["choice"],
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Ir ao parque"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "cap1.s4/2",
+          "name": "Ficar em casa",
+          "kind": "shape",
+          "x": 380,
+          "y": 260,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "cap1.s6"
+              }
+            ]
+          },
+          "tags": ["choice"],
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Ficar em casa"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    }
+  ]
+}

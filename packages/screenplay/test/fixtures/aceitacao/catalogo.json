@@ -1,0 +1,132 @@
+{
+  "_leia": "Catálogo SINTÉTICO: só o que é de mão (arquivo e regiões). As imagens são GERADAS por mundo.ts e o --catalogar grava SHA-256, tamanho, alfa e arte útil.",
+  "formato": "catalogo/0",
+  "imagens": {
+    "fundo_titulo": {
+      "arquivo": "imagens/fundo_titulo.png"
+    },
+    "fundo_rua": {
+      "arquivo": "imagens/fundo_rua.png"
+    },
+    "fundo_telhado": {
+      "arquivo": "imagens/fundo_telhado.png"
+    },
+    "fundo_sala": {
+      "arquivo": "imagens/fundo_sala.png"
+    },
+    "fundo_praca": {
+      "arquivo": "imagens/fundo_praca.png"
+    },
+    "fundo_observatorio": {
+      "arquivo": "imagens/fundo_observatorio.png",
+      "regioes": {
+        "luneta": [80, 140, 200, 220],
+        "mapa": [330, 60, 220, 150],
+        "relogio": [600, 40, 130, 130],
+        "janela": [700, 260, 200, 200]
+      }
+    },
+    "ana_neutra": {
+      "arquivo": "imagens/ana_neutra.png"
+    },
+    "ana_sorriso": {
+      "arquivo": "imagens/ana_sorriso.png"
+    },
+    "ana_surpresa": {
+      "arquivo": "imagens/ana_surpresa.png"
+    },
+    "ana_pensativa": {
+      "arquivo": "imagens/ana_pensativa.png"
+    },
+    "caio_serio": {
+      "arquivo": "imagens/caio_serio.png"
+    },
+    "caio_riso": {
+      "arquivo": "imagens/caio_riso.png"
+    },
+    "caio_cansado": {
+      "arquivo": "imagens/caio_cansado.png"
+    },
+    "tela_01": {
+      "arquivo": "imagens/tela_01.png"
+    },
+    "tela_02": {
+      "arquivo": "imagens/tela_02.png"
+    },
+    "tela_03": {
+      "arquivo": "imagens/tela_03.png"
+    },
+    "tela_04": {
+      "arquivo": "imagens/tela_04.png"
+    },
+    "tela_05": {
+      "arquivo": "imagens/tela_05.png"
+    },
+    "tela_06": {
+      "arquivo": "imagens/tela_06.png"
+    },
+    "tela_07": {
+      "arquivo": "imagens/tela_07.png"
+    },
+    "tela_08": {
+      "arquivo": "imagens/tela_08.png"
+    },
+    "tela_09": {
+      "arquivo": "imagens/tela_09.png"
+    },
+    "tela_10": {
+      "arquivo": "imagens/tela_10.png"
+    },
+    "tela_11": {
+      "arquivo": "imagens/tela_11.png"
+    },
+    "tela_12": {
+      "arquivo": "imagens/tela_12.png"
+    },
+    "tela_13": {
+      "arquivo": "imagens/tela_13.png"
+    },
+    "tela_14": {
+      "arquivo": "imagens/tela_14.png"
+    },
+    "tela_15": {
+      "arquivo": "imagens/tela_15.png"
+    },
+    "tela_16": {
+      "arquivo": "imagens/tela_16.png"
+    },
+    "tela_17": {
+      "arquivo": "imagens/tela_17.png"
+    },
+    "tela_18": {
+      "arquivo": "imagens/tela_18.png"
+    },
+    "tela_19": {
+      "arquivo": "imagens/tela_19.png"
+    },
+    "tela_20": {
+      "arquivo": "imagens/tela_20.png"
+    },
+    "tela_03_suave": {
+      "arquivo": "imagens/tela_03_suave.png"
+    },
+    "tela_11_suave": {
+      "arquivo": "imagens/tela_11_suave.png"
+    },
+    "lembranca": {
+      "arquivo": "imagens/lembranca.png"
+    },
+    "clarao": {
+      "arquivo": "imagens/clarao.png"
+    },
+    "estrela": {
+      "arquivo": "imagens/estrela.png"
+    },
+    "mapa_celeste": {
+      "arquivo": "imagens/mapa_celeste.png"
+    },
+    "lupa": {
+      "arquivo": "imagens/lupa.png"
+    }
+  }
+}

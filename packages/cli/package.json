@@ -1,0 +1,37 @@
+{
+  "name": "@vnbobo/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Linha de comando: vnbobo import | build | preview | verify | fidelity | report | export | deploy | roteiro | snapshot | revisao | caminhos.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vnbobo": "./src/bin.ts",
+    "novelo": "./src/bin.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./site": "./src/site.ts",
+    "./screenplay": "./src/screenplay/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/assets": "*",
+    "@vnbobo/deploy": "*",
+    "@vnbobo/fidelity": "*",
+    "@vnbobo/fonts": "*",
+    "@vnbobo/format": "*",
+    "@vnbobo/importer": "*",
+    "@vnbobo/player": "*",
+    "@vnbobo/runtime": "*",
+    "@vnbobo/screenplay": "*",
+    "@vnbobo/verify": "*",
+    "fflate": "0.8.3",
+    "happy-dom": "21.0.1",
+    "sharp": "0.35.5",
+    "vite": "8.3.4"
+  },
+  "devDependencies": {}
+}

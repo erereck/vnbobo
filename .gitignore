@@ -1,0 +1,21 @@
+# Dependências e saídas
+node_modules/
+dist/
+coverage/
+.cache/
+*.tsbuildinfo
+*.log
+# temporários na raiz (W18): o código usa `os.tmpdir()`, que vira `<repo>/tmp` quando TMP/TEMP apontam para cá
+/tmp/
+
+# PRIVADO: análise, protótipo, renders, projetos importados e builds dos jogos.
+# Nunca entra no repositório da engine (DECISOES #15).
+local/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

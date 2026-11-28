@@ -1,0 +1,6 @@
+@cena estante_a titulo="A estante azul"
+@fundo fundo_biblioteca
+@entra LIA expr=neutra em=centro
+LIA: Aqui só tem atlas e mapas antigos.
+@var pista_mapa = true
+-> biblioteca#hub

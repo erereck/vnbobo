@@ -1,0 +1,25 @@
+// Memória: @modo memoria; infância como arco próprio; inserto com dono; transição pelo preto; silêncio (@clique),
+// parada do Auto (@parada) e o Auto que segura (@segura).
+@cena lembranca titulo="Muito antes"
+@meta fonte="rascunho 2" estado=rascunho
+@modo memoria
+@fundo fundo_praia transicao=esmaecer-preto 1200
+> Muito antes daquela manhã.
+@entra ANA expr=infancia/sorriso em=esquerda
+@objeto imagem bola_01 em=26%,70%,8%,14% de=ANA como=bola
+> Ana corria pela areia atrás de uma bola listrada.
+@entra CAIO expr=infancia/riso em=direita
+CAIO: Joga pra cá!
+@sai bola
+@tela ilustracao_02 transicao=esmaecer 600
+> Os dois riram até a maré subir.
+@tela fim transicao=esmaecer-preto 1000
+@sai ANA
+@sai CAIO
+@fundo cor=#101820
+> Naquele verão, a família de Caio mudou de cidade.
+@clique
+@parada
+> E as férias nunca mais foram iguais.
+@segura 1500
+> Até hoje.

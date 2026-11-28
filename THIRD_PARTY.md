@@ -1,0 +1,861 @@
+# Licenças de terceiros
+
+A engine VNbobo é MIT (`LICENSE`). Esta lista das dependências e das licenças delas é GERADA do
+`package-lock.json` (sha256 `d2d77fe4db24607a`) por `node tools/privacy/src/cli.ts third-party` —
+não edite à mão. Os jogos e os assets deles não fazem parte deste repositório.
+
+## Resumo
+
+- 771 pacotes: 355 de execução (podem ir no site publicado, no editor ou no pacote portátil) e 416 só de desenvolvimento (build e testes; nunca distribuídos).
+- Por licença (execução): MIT 259, OFL-1.1 23, Apache-2.0 21, ISC 19, MPL-2.0 12, LGPL-3.0-or-later 10, BSD-3-Clause 4, Apache-2.0 AND LGPL-3.0-or-later 3, BSD-2-Clause 2, 0BSD 1, Apache-2.0 AND LGPL-3.0-or-later AND MIT 1.
+- Por licença (desenvolvimento): MIT 353, Apache-2.0 29, ISC 15, BlueOak-1.0.0 8, BSD-2-Clause 3, BSD-3-Clause 3, (MIT OR CC0-1.0) 1, BSD 1, CC-BY-4.0 1, GPL-3.0-or-later 1, Unlicense 1.
+- Fora do npm: o pacote portátil do editor leva o `node.exe` oficial do Node.js com o `LICENSE` oficial da MESMA versão em `node/LICENSE` (cópia versionada em `packages/editor/launcher/licenses/`; sem ela o empacotador falha).
+- Avisos gerados no build (W15): `LICENSES.txt` na raiz de todo site publicado (o player: o MIT do VNbobo + fflate e Workbox), `app/web/THIRD_PARTY.txt` (o editor), `app/THIRD_PARTY.txt` (o servidor do portátil e o índice) e `app/node_modules/THIRD_PARTY.txt` (sharp, libvips e fontes); os arquivos de licença de cada pacote copiado vão junto.
+
+## Avisos
+
+- `ffmpeg-static`: GPL-3.0-or-later: só FERRAMENTA de build (converte a música), roda como programa separado e nunca entra no site publicado nem no pacote portátil (DECISOES #20).
+- `@img/sharp-libvips-darwin-arm64`, `@img/sharp-libvips-darwin-x64`, `@img/sharp-libvips-linux-arm` e mais 7: LGPL-3.0-or-later (libvips): biblioteca dinâmica do `sharp`, vai no pacote portátil do editor. O LGPL permite distribuir; o código-fonte está em https://github.com/libvips/libvips (a compilação: https://github.com/lovell/sharp-libvips). No pacote, `app/node_modules/THIRD_PARTY.txt` traz a tabela das bibliotecas da libvips (o README do `@img/sharp-*`), as versões e os textos oficiais da LGPL-3.0 e da GPL-3.0.
+- `@fontsource/anton`, `@fontsource/archivo-black`, `@fontsource/arimo` e mais 21: Fontes livres (OFL-1.1/Apache-2.0) copiadas para o site publicado e o pacote portátil, com o arquivo de licença de cada uma (DECISOES #7: nunca fontes da Microsoft).
+- Sem licença declarada no pacote (conferir à mão): `type-fest@0.16.0`.
+
+## Pacotes de execução
+
+### MIT (259)
+
+- `@babel/runtime` 7.29.10
+- `@borewit/text-codec` 0.2.2
+- `@codemirror/autocomplete` 6.20.3
+- `@codemirror/commands` 6.11.1
+- `@codemirror/lang-javascript` 6.2.5
+- `@codemirror/language` 6.12.4
+- `@codemirror/lint` 6.9.7
+- `@codemirror/search` 6.7.2
+- `@codemirror/state` 6.7.6
+- `@codemirror/view` 6.43.13
+- `@dnd-kit/accessibility` 3.1.1
+- `@dnd-kit/core` 6.3.1
+- `@dnd-kit/sortable` 10.0.0
+- `@dnd-kit/utilities` 3.2.2
+- `@emnapi/runtime` 1.11.3 (opcional)
+- `@emotion/hash` 0.9.2
+- `@floating-ui/core` 1.8.0
+- `@floating-ui/devtools` 0.2.3
+- `@floating-ui/dom` 1.8.0
+- `@floating-ui/utils` 0.2.12
+- `@fluentui/keyboard-keys` 9.0.9
+- `@fluentui/priority-overflow` 9.4.3
+- `@fluentui/react-accordion` 9.12.4
+- `@fluentui/react-alert` 9.0.2-beta.1
+- `@fluentui/react-aria` 9.17.15
+- `@fluentui/react-avatar` 9.11.8
+- `@fluentui/react-badge` 9.5.6
+- `@fluentui/react-breadcrumb` 9.4.6
+- `@fluentui/react-button` 9.11.1
+- `@fluentui/react-card` 9.7.3
+- `@fluentui/react-carousel` 9.9.14
+- `@fluentui/react-checkbox` 9.6.5
+- `@fluentui/react-color-picker` 9.3.1
+- `@fluentui/react-combobox` 9.17.7
+- `@fluentui/react-components` 9.74.9
+- `@fluentui/react-context-selector` 9.2.20
+- `@fluentui/react-dialog` 9.18.5
+- `@fluentui/react-divider` 9.7.5
+- `@fluentui/react-drawer` 9.13.4
+- `@fluentui/react-field` 9.5.5
+- `@fluentui/react-icons` 2.0.344
+- `@fluentui/react-image` 9.4.5
+- `@fluentui/react-infobutton` 9.0.1-beta.1
+- `@fluentui/react-infolabel` 9.4.27
+- `@fluentui/react-input` 9.8.7
+- `@fluentui/react-jsx-runtime` 9.4.6
+- `@fluentui/react-label` 9.4.5
+- `@fluentui/react-link` 9.8.5
+- `@fluentui/react-list` 9.6.19
+- `@fluentui/react-menu` 9.25.6
+- `@fluentui/react-message-bar` 9.7.7
+- `@fluentui/react-motion` 9.16.4
+- `@fluentui/react-motion-components-preview` 0.15.9
+- `@fluentui/react-nav` 9.4.7
+- `@fluentui/react-overflow` 9.9.4
+- `@fluentui/react-persona` 9.7.10
+- `@fluentui/react-popover` 9.14.9
+- `@fluentui/react-portal` 9.8.16
+- `@fluentui/react-positioning` 9.23.3
+- `@fluentui/react-progress` 9.5.6
+- `@fluentui/react-provider` 9.22.21
+- `@fluentui/react-radio` 9.6.6
+- `@fluentui/react-rating` 9.4.6
+- `@fluentui/react-search` 9.4.7
+- `@fluentui/react-select` 9.5.6
+- `@fluentui/react-shared-contexts` 9.26.4
+- `@fluentui/react-skeleton` 9.7.6
+- `@fluentui/react-slider` 9.6.6
+- `@fluentui/react-spinbutton` 9.6.7
+- `@fluentui/react-spinner` 9.8.6
+- `@fluentui/react-swatch-picker` 9.6.2
+- `@fluentui/react-switch` 9.7.6
+- `@fluentui/react-table` 9.19.22
+- `@fluentui/react-tabs` 9.12.5
+- `@fluentui/react-tabster` 9.26.18
+- `@fluentui/react-tag-picker` 9.10.5
+- `@fluentui/react-tags` 9.9.7
+- `@fluentui/react-teaching-popover` 9.7.7
+- `@fluentui/react-text` 9.6.20
+- `@fluentui/react-textarea` 9.7.7
+- `@fluentui/react-theme` 9.2.2
+- `@fluentui/react-toast` 9.8.4
+- `@fluentui/react-toolbar` 9.8.5
+- `@fluentui/react-tooltip` 9.10.7
+- `@fluentui/react-tree` 9.16.8
+- `@fluentui/react-utilities` 9.26.7
+- `@fluentui/react-virtualizer` 9.0.0-alpha.116
+- `@fluentui/tokens` 1.0.0-alpha.24
+- `@griffel/core` 1.21.4
+- `@griffel/react` 1.7.8
+- `@griffel/style-types` 1.4.3
+- `@img/colour` 1.1.0
+- `@jridgewell/gen-mapping` 0.3.13 (opcional)
+- `@jridgewell/resolve-uri` 3.1.2 (opcional)
+- `@jridgewell/source-map` 0.3.11 (opcional)
+- `@jridgewell/sourcemap-codec` 1.6.0 (opcional)
+- `@jridgewell/trace-mapping` 0.3.31 (opcional)
+- `@lezer/common` 1.5.3
+- `@lezer/highlight` 1.2.5
+- `@lezer/javascript` 1.5.5
+- `@lezer/lr` 1.4.10
+- `@marijn/find-cluster-break` 1.0.4
+- `@oxc-project/types` 0.153.0
+- `@rolldown/binding-android-arm-eabi` 1.2.13 (opcional)
+- `@rolldown/binding-android-arm64` 1.2.13 (opcional)
+- `@rolldown/binding-darwin-arm64` 1.2.13 (opcional)
+- `@rolldown/binding-darwin-x64` 1.2.13 (opcional)
+- `@rolldown/binding-freebsd-x64` 1.2.13 (opcional)
+- `@rolldown/binding-linux-arm-gnueabihf` 1.2.13 (opcional)
+- `@rolldown/binding-linux-arm64-gnu` 1.2.13 (opcional)
+- `@rolldown/binding-linux-arm64-musl` 1.2.13 (opcional)
+- `@rolldown/binding-linux-ppc64-gnu` 1.2.13 (opcional)
+- `@rolldown/binding-linux-s390x-gnu` 1.2.13 (opcional)
+- `@rolldown/binding-linux-x64-gnu` 1.2.13 (opcional)
+- `@rolldown/binding-linux-x64-musl` 1.2.13 (opcional)
+- `@rolldown/binding-openharmony-arm64` 1.2.13 (opcional)
+- `@rolldown/binding-win32-arm64-msvc` 1.2.13 (opcional)
+- `@rolldown/binding-win32-x64-msvc` 1.2.13 (opcional)
+- `@rolldown/pluginutils` 1.0.1
+- `@tiptap/core` 3.31.4
+- `@tiptap/extension-blockquote` 3.31.4
+- `@tiptap/extension-bold` 3.31.4
+- `@tiptap/extension-bubble-menu` 3.31.4 (opcional)
+- `@tiptap/extension-bullet-list` 3.31.4
+- `@tiptap/extension-code` 3.31.4
+- `@tiptap/extension-code-block` 3.31.4
+- `@tiptap/extension-document` 3.31.4
+- `@tiptap/extension-dropcursor` 3.31.4
+- `@tiptap/extension-floating-menu` 3.31.4 (opcional)
+- `@tiptap/extension-gapcursor` 3.31.4
+- `@tiptap/extension-hard-break` 3.31.4
+- `@tiptap/extension-heading` 3.31.4
+- `@tiptap/extension-horizontal-rule` 3.31.4
+- `@tiptap/extension-italic` 3.31.4
+- `@tiptap/extension-link` 3.31.4
+- `@tiptap/extension-list` 3.31.4
+- `@tiptap/extension-list-item` 3.31.4
+- `@tiptap/extension-list-keymap` 3.31.4
+- `@tiptap/extension-ordered-list` 3.31.4
+- `@tiptap/extension-paragraph` 3.31.4
+- `@tiptap/extension-strike` 3.31.4
+- `@tiptap/extension-text` 3.31.4
+- `@tiptap/extension-text-align` 3.31.4
+- `@tiptap/extension-text-style` 3.31.4
+- `@tiptap/extension-underline` 3.31.4
+- `@tiptap/extensions` 3.31.4
+- `@tiptap/pm` 3.31.4
+- `@tiptap/react` 3.31.4
+- `@tiptap/starter-kit` 3.31.4
+- `@tokenizer/inflate` 0.4.1
+- `@tokenizer/token` 0.3.0
+- `@types/d3-color` 3.1.3
+- `@types/d3-drag` 3.0.7
+- `@types/d3-interpolate` 3.0.4
+- `@types/d3-selection` 3.0.12
+- `@types/d3-transition` 3.0.9
+- `@types/d3-zoom` 3.0.9
+- `@types/node` 26.6.5
+- `@types/react` 19.3.0
+- `@types/react-dom` 19.3.0
+- `@types/trusted-types` 2.0.7
+- `@types/use-sync-external-store` 0.0.6
+- `@types/whatwg-mimetype` 3.0.2
+- `@types/ws` 8.18.2
+- `@xyflow/react` 12.12.0
+- `@xyflow/system` 0.0.83
+- `acorn` 8.19.0 (opcional)
+- `ansi-regex` 5.0.1
+- `ansi-styles` 4.3.0
+- `buffer-from` 1.1.2 (opcional)
+- `buffer-image-size` 0.6.4
+- `camelcase` 5.3.1
+- `classcat` 5.0.5
+- `codemirror` 6.0.2
+- `color-convert` 2.0.1
+- `color-name` 1.1.4
+- `commander` 2.20.3 (opcional)
+- `content-type` 3.1.1
+- `crelt` 1.0.7
+- `csstype` 3.2.3
+- `debug` 4.4.3
+- `decamelize` 1.2.0
+- `dijkstrajs` 1.0.3
+- `embla-carousel` 8.6.0
+- `embla-carousel-autoplay` 8.6.0
+- `embla-carousel-fade` 8.6.0
+- `emoji-regex` 8.0.0
+- `fast-equals` 5.4.4
+- `fdir` 6.5.0
+- `fflate` 0.8.3
+- `file-type` 22.1.1
+- `find-up` 4.1.0
+- `fsevents` 2.3.3 (opcional)
+- `happy-dom` 21.0.1
+- `immer` 11.1.21
+- `is-fullwidth-code-point` 3.0.0
+- `keyborg` 2.14.1
+- `keyborg` 3.498.0
+- `linkifyjs` 4.3.3
+- `locate-path` 5.0.0
+- `media-typer` 2.0.0
+- `ms` 2.1.3
+- `music-metadata` 12.1.1
+- `nanoid` 3.3.20
+- `orderedmap` 2.1.1
+- `p-limit` 2.3.0
+- `p-locate` 4.1.0
+- `p-try` 2.2.0
+- `path-exists` 4.0.0
+- `picomatch` 4.0.7
+- `pngjs` 5.0.0
+- `pngjs` 7.0.0
+- `postcss` 8.5.29
+- `prosemirror-changeset` 2.4.4
+- `prosemirror-commands` 1.7.2
+- `prosemirror-dropcursor` 1.8.4
+- `prosemirror-gapcursor` 1.4.1
+- `prosemirror-history` 1.5.1
+- `prosemirror-inputrules` 1.5.1
+- `prosemirror-keymap` 1.2.3
+- `prosemirror-model` 1.25.12
+- `prosemirror-schema-list` 1.5.1
+- `prosemirror-state` 1.4.4
+- `prosemirror-tables` 1.8.5
+- `prosemirror-transform` 1.12.2
+- `prosemirror-view` 1.42.6
+- `qrcode` 1.5.4
+- `react` 19.3.0
+- `react-dom` 19.3.0
+- `react-resizable-panels` 4.14.4
+- `require-directory` 2.1.1
+- `rolldown` 1.2.13
+- `rope-sequence` 1.3.4
+- `rtl-css-js` 1.16.1
+- `scheduler` 0.28.0
+- `source-map-support` 0.5.21 (opcional)
+- `string-width` 4.2.3
+- `strip-ansi` 6.0.1
+- `strtok3` 10.4.0
+- `style-mod` 4.1.4
+- `stylis` 4.4.0
+- `tabster` 8.8.1
+- `tinyglobby` 0.2.17
+- `token-types` 6.1.2
+- `uint8array-extras` 1.6.0
+- `undici-types` 8.9.0
+- `use-sync-external-store` 1.7.0
+- `vite` 8.3.4
+- `w3c-keyname` 2.2.8
+- `whatwg-mimetype` 3.0.0
+- `win-guid` 0.2.1
+- `workbox-core` 7.4.1
+- `workbox-window` 7.4.1
+- `wrap-ansi` 6.2.0
+- `ws` 8.22.0
+- `xmlchars` 2.2.0
+- `yargs` 15.4.1
+- `zustand` 4.5.7
+- `zustand` 5.0.15
+
+### OFL-1.1 (23)
+
+- `@fontsource/anton` 5.3.0
+- `@fontsource/archivo-black` 5.3.0
+- `@fontsource/arimo` 5.3.0
+- `@fontsource/barlow` 5.3.0
+- `@fontsource/barlow-condensed` 5.3.0
+- `@fontsource/caladea` 5.3.0
+- `@fontsource/carlito` 5.3.0
+- `@fontsource/cascadia-mono` 5.3.0
+- `@fontsource/cinzel-decorative` 5.3.0
+- `@fontsource/comic-relief` 5.3.0
+- `@fontsource/eb-garamond` 5.3.0
+- `@fontsource/fira-sans` 5.3.0
+- `@fontsource/gelasio` 5.3.0
+- `@fontsource/inconsolata` 5.3.0
+- `@fontsource/noto-sans-symbols-2` 5.3.0
+- `@fontsource/nunito` 5.3.0
+- `@fontsource/open-sans` 5.3.0
+- `@fontsource/patrick-hand` 5.3.0
+- `@fontsource/pinyon-script` 5.3.0
+- `@fontsource/pt-sans` 5.3.0
+- `@fontsource/rubik` 5.3.0
+- `@fontsource/saira-condensed` 5.3.0
+- `@fontsource/tinos` 5.3.0
+
+### Apache-2.0 (21)
+
+- `@fontsource/chewy` 5.3.0
+- `@img/sharp-darwin-arm64` 0.35.5 (opcional)
+- `@img/sharp-darwin-x64` 0.35.5 (opcional)
+- `@img/sharp-freebsd-wasm32` 0.35.5 (opcional)
+- `@img/sharp-linux-arm` 0.35.5 (opcional)
+- `@img/sharp-linux-arm64` 0.35.5 (opcional)
+- `@img/sharp-linux-ppc64` 0.35.5 (opcional)
+- `@img/sharp-linux-riscv64` 0.35.5 (opcional)
+- `@img/sharp-linux-s390x` 0.35.5 (opcional)
+- `@img/sharp-linux-x64` 0.35.5 (opcional)
+- `@img/sharp-linuxmusl-arm64` 0.35.5 (opcional)
+- `@img/sharp-linuxmusl-x64` 0.35.5 (opcional)
+- `@img/sharp-webcontainers-wasm32` 0.35.5 (opcional)
+- `@swc/helpers` 0.5.23
+- `adler-32` 1.3.1
+- `cfb` 1.2.2
+- `crc-32` 1.2.2
+- `detect-libc` 2.1.2
+- `dexie` 4.4.6
+- `playwright-core` 1.64.0
+- `sharp` 0.35.5
+
+### ISC (19)
+
+- `cliui` 6.0.0
+- `d3-color` 3.1.0
+- `d3-dispatch` 3.0.1
+- `d3-drag` 3.0.0
+- `d3-interpolate` 3.0.1
+- `d3-selection` 3.0.0
+- `d3-timer` 3.0.1
+- `d3-transition` 3.0.1
+- `d3-zoom` 3.0.0
+- `get-caller-file` 2.0.5
+- `picocolors` 1.1.1
+- `pixelmatch` 8.0.0
+- `require-main-filename` 2.0.0
+- `saxes` 6.0.0
+- `semver` 7.8.5
+- `set-blocking` 2.0.0
+- `which-module` 2.0.1
+- `y18n` 4.0.3
+- `yargs-parser` 18.1.3
+
+### MPL-2.0 (12)
+
+- `lightningcss` 1.33.0
+- `lightningcss-android-arm64` 1.33.0 (opcional)
+- `lightningcss-darwin-arm64` 1.33.0 (opcional)
+- `lightningcss-darwin-x64` 1.33.0 (opcional)
+- `lightningcss-freebsd-x64` 1.33.0 (opcional)
+- `lightningcss-linux-arm-gnueabihf` 1.33.0 (opcional)
+- `lightningcss-linux-arm64-gnu` 1.33.0 (opcional)
+- `lightningcss-linux-arm64-musl` 1.33.0 (opcional)
+- `lightningcss-linux-x64-gnu` 1.33.0 (opcional)
+- `lightningcss-linux-x64-musl` 1.33.0 (opcional)
+- `lightningcss-win32-arm64-msvc` 1.33.0 (opcional)
+- `lightningcss-win32-x64-msvc` 1.33.0 (opcional)
+
+### LGPL-3.0-or-later (10)
+
+- `@img/sharp-libvips-darwin-arm64` 1.3.4 (opcional)
+- `@img/sharp-libvips-darwin-x64` 1.3.4 (opcional)
+- `@img/sharp-libvips-linux-arm` 1.3.4 (opcional)
+- `@img/sharp-libvips-linux-arm64` 1.3.4 (opcional)
+- `@img/sharp-libvips-linux-ppc64` 1.3.4 (opcional)
+- `@img/sharp-libvips-linux-riscv64` 1.3.4 (opcional)
+- `@img/sharp-libvips-linux-s390x` 1.3.4 (opcional)
+- `@img/sharp-libvips-linux-x64` 1.3.4 (opcional)
+- `@img/sharp-libvips-linuxmusl-arm64` 1.3.4 (opcional)
+- `@img/sharp-libvips-linuxmusl-x64` 1.3.4 (opcional)
+
+### BSD-3-Clause (4)
+
+- `d3-ease` 3.0.1
+- `ieee754` 1.2.1
+- `source-map` 0.6.1 (opcional)
+- `source-map-js` 1.2.2
+
+### Apache-2.0 AND LGPL-3.0-or-later (3)
+
+- `@img/sharp-win32-arm64` 0.35.5 (opcional)
+- `@img/sharp-win32-ia32` 0.35.5 (opcional)
+- `@img/sharp-win32-x64` 0.35.5 (opcional)
+
+### BSD-2-Clause (2)
+
+- `entities` 7.0.1
+- `terser` 5.51.2 (opcional)
+
+### 0BSD (1)
+
+- `tslib` 2.8.1
+
+### Apache-2.0 AND LGPL-3.0-or-later AND MIT (1)
+
+- `@img/sharp-wasm32` 0.35.5 (opcional)
+
+## Pacotes só de desenvolvimento
+
+### MIT (353)
+
+- `@apideck/better-ajv-errors` 0.3.7
+- `@babel/code-frame` 7.29.7
+- `@babel/compat-data` 7.29.7
+- `@babel/core` 7.29.7
+- `@babel/generator` 7.29.8
+- `@babel/helper-annotate-as-pure` 7.29.7
+- `@babel/helper-compilation-targets` 7.29.7
+- `@babel/helper-create-class-features-plugin` 7.29.7
+- `@babel/helper-create-regexp-features-plugin` 7.29.10
+- `@babel/helper-define-polyfill-provider` 0.6.8
+- `@babel/helper-globals` 7.29.7
+- `@babel/helper-member-expression-to-functions` 7.29.7
+- `@babel/helper-module-imports` 7.29.7
+- `@babel/helper-module-transforms` 7.29.7
+- `@babel/helper-optimise-call-expression` 7.29.7
+- `@babel/helper-plugin-utils` 7.29.7
+- `@babel/helper-remap-async-to-generator` 7.29.7
+- `@babel/helper-replace-supers` 7.29.7
+- `@babel/helper-skip-transparent-expression-wrappers` 7.29.7
+- `@babel/helper-string-parser` 7.29.7
+- `@babel/helper-validator-identifier` 7.29.7
+- `@babel/helper-validator-option` 7.29.7
+- `@babel/helper-wrap-function` 7.29.7
+- `@babel/helpers` 7.29.10
+- `@babel/parser` 7.29.9
+- `@babel/plugin-bugfix-firefox-class-in-computed-class-key` 7.29.7
+- `@babel/plugin-bugfix-safari-class-field-initializer-scope` 7.29.7
+- `@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression` 7.29.7
+- `@babel/plugin-bugfix-safari-rest-destructuring-rhs-array` 7.29.7
+- `@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining` 7.29.7
+- `@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly` 7.29.7
+- `@babel/plugin-proposal-private-property-in-object` 7.21.0-placeholder-for-preset-env.2
+- `@babel/plugin-syntax-import-assertions` 7.29.7
+- `@babel/plugin-syntax-import-attributes` 7.29.7
+- `@babel/plugin-syntax-unicode-sets-regex` 7.18.6
+- `@babel/plugin-transform-arrow-functions` 7.29.7
+- `@babel/plugin-transform-async-generator-functions` 7.29.7
+- `@babel/plugin-transform-async-to-generator` 7.29.7
+- `@babel/plugin-transform-block-scoped-functions` 7.29.7
+- `@babel/plugin-transform-block-scoping` 7.29.7
+- `@babel/plugin-transform-class-properties` 7.29.7
+- `@babel/plugin-transform-class-static-block` 7.29.7
+- `@babel/plugin-transform-classes` 7.29.7
+- `@babel/plugin-transform-computed-properties` 7.29.7
+- `@babel/plugin-transform-destructuring` 7.29.7
+- `@babel/plugin-transform-dotall-regex` 7.29.7
+- `@babel/plugin-transform-duplicate-keys` 7.29.7
+- `@babel/plugin-transform-duplicate-named-capturing-groups-regex` 7.29.7
+- `@babel/plugin-transform-dynamic-import` 7.29.7
+- `@babel/plugin-transform-explicit-resource-management` 7.29.7
+- `@babel/plugin-transform-exponentiation-operator` 7.29.7
+- `@babel/plugin-transform-export-namespace-from` 7.29.7
+- `@babel/plugin-transform-for-of` 7.29.7
+- `@babel/plugin-transform-function-name` 7.29.7
+- `@babel/plugin-transform-json-strings` 7.29.7
+- `@babel/plugin-transform-literals` 7.29.7
+- `@babel/plugin-transform-logical-assignment-operators` 7.29.7
+- `@babel/plugin-transform-member-expression-literals` 7.29.7
+- `@babel/plugin-transform-modules-amd` 7.29.7
+- `@babel/plugin-transform-modules-commonjs` 7.29.7
+- `@babel/plugin-transform-modules-systemjs` 7.29.8
+- `@babel/plugin-transform-modules-umd` 7.29.7
+- `@babel/plugin-transform-named-capturing-groups-regex` 7.29.7
+- `@babel/plugin-transform-new-target` 7.29.7
+- `@babel/plugin-transform-nullish-coalescing-operator` 7.29.7
+- `@babel/plugin-transform-numeric-separator` 7.29.7
+- `@babel/plugin-transform-object-rest-spread` 7.29.7
+- `@babel/plugin-transform-object-super` 7.29.7
+- `@babel/plugin-transform-optional-catch-binding` 7.29.7
+- `@babel/plugin-transform-optional-chaining` 7.29.7
+- `@babel/plugin-transform-parameters` 7.29.7
+- `@babel/plugin-transform-private-methods` 7.29.7
+- `@babel/plugin-transform-private-property-in-object` 7.29.7
+- `@babel/plugin-transform-property-literals` 7.29.7
+- `@babel/plugin-transform-regenerator` 7.29.8
+- `@babel/plugin-transform-regexp-modifiers` 7.29.7
+- `@babel/plugin-transform-reserved-words` 7.29.7
+- `@babel/plugin-transform-shorthand-properties` 7.29.7
+- `@babel/plugin-transform-spread` 7.29.8
+- `@babel/plugin-transform-sticky-regex` 7.29.7
+- `@babel/plugin-transform-template-literals` 7.29.7
+- `@babel/plugin-transform-typeof-symbol` 7.29.7
+- `@babel/plugin-transform-unicode-escapes` 7.29.7
+- `@babel/plugin-transform-unicode-property-regex` 7.29.7
+- `@babel/plugin-transform-unicode-regex` 7.29.7
+- `@babel/plugin-transform-unicode-sets-regex` 7.29.7
+- `@babel/preset-env` 7.29.7
+- `@babel/preset-modules` 0.1.6-no-external-plugins
+- `@babel/template` 7.29.7
+- `@babel/traverse` 7.29.10
+- `@babel/types` 7.29.8
+- `@bcoe/v8-coverage` 1.0.2
+- `@derhuerst/http-basic` 8.2.4
+- `@jridgewell/remapping` 2.3.5
+- `@napi-rs/lzma-linux-x64-gnu` 1.5.1 (opcional)
+- `@rollup/plugin-babel` 6.1.0
+- `@rollup/plugin-node-resolve` 16.0.3
+- `@rollup/plugin-replace` 6.0.3
+- `@rollup/plugin-terser` 1.0.0
+- `@rollup/pluginutils` 5.4.0
+- `@rollup/rollup-android-arm-eabi` 4.64.5 (opcional)
+- `@rollup/rollup-android-arm64` 4.64.5 (opcional)
+- `@rollup/rollup-darwin-arm64` 4.64.5 (opcional)
+- `@rollup/rollup-darwin-x64` 4.64.5 (opcional)
+- `@rollup/rollup-freebsd-arm64` 4.64.5 (opcional)
+- `@rollup/rollup-freebsd-x64` 4.64.5 (opcional)
+- `@rollup/rollup-linux-arm-gnueabihf` 4.64.5 (opcional)
+- `@rollup/rollup-linux-arm-musleabihf` 4.64.5 (opcional)
+- `@rollup/rollup-linux-arm64-gnu` 4.64.5 (opcional)
+- `@rollup/rollup-linux-arm64-musl` 4.64.5 (opcional)
+- `@rollup/rollup-linux-loong64-gnu` 4.64.5 (opcional)
+- `@rollup/rollup-linux-loong64-musl` 4.64.5 (opcional)
+- `@rollup/rollup-linux-ppc64-gnu` 4.64.5 (opcional)
+- `@rollup/rollup-linux-ppc64-musl` 4.64.5 (opcional)
+- `@rollup/rollup-linux-riscv64-gnu` 4.64.5 (opcional)
+- `@rollup/rollup-linux-riscv64-musl` 4.64.5 (opcional)
+- `@rollup/rollup-linux-s390x-gnu` 4.64.5 (opcional)
+- `@rollup/rollup-linux-x64-gnu` 4.64.5 (opcional)
+- `@rollup/rollup-linux-x64-musl` 4.64.5 (opcional)
+- `@rollup/rollup-openbsd-x64` 4.64.5 (opcional)
+- `@rollup/rollup-openharmony-arm64` 4.64.5 (opcional)
+- `@rollup/rollup-win32-arm64-msvc` 4.64.5 (opcional)
+- `@rollup/rollup-win32-ia32-msvc` 4.64.5 (opcional)
+- `@rollup/rollup-win32-x64-gnu` 4.64.5 (opcional)
+- `@rollup/rollup-win32-x64-msvc` 4.64.5 (opcional)
+- `@testing-library/dom` 10.4.2
+- `@testing-library/react` 16.3.3
+- `@testing-library/user-event` 14.6.7
+- `@types/aria-query` 5.0.4
+- `@types/chai` 5.2.3
+- `@types/deep-eql` 4.0.2
+- `@types/estree` 1.0.9
+- `@types/node` 10.17.60
+- `@types/pngjs` 6.0.5
+- `@types/qrcode` 1.5.6
+- `@types/resolve` 1.20.2
+- `@vitejs/plugin-react` 6.1.2
+- `@vitest/coverage-v8` 5.0.3
+- `@vitest/istanbul-lib-coverage` 1.0.2
+- `@vitest/istanbul-lib-report` 1.0.2
+- `@vitest/mocker` 5.0.3
+- `@vitest/spy` 5.0.3
+- `agent-base` 6.0.2
+- `ajv` 8.20.0
+- `ansi-styles` 5.2.0
+- `array-buffer-byte-length` 1.0.2
+- `arraybuffer.prototype.slice` 1.0.4
+- `assertion-error` 2.0.1
+- `ast-v8-to-istanbul` 1.0.7
+- `async` 3.2.6
+- `async-function` 1.0.0
+- `available-typed-arrays` 1.0.7
+- `babel-plugin-polyfill-corejs2` 0.4.17
+- `babel-plugin-polyfill-corejs3` 0.14.2
+- `babel-plugin-polyfill-regenerator` 0.6.8
+- `balanced-match` 1.0.2
+- `balanced-match` 4.0.4
+- `brace-expansion` 2.1.7
+- `brace-expansion` 5.0.12
+- `browserslist` 4.29.3
+- `call-bind` 1.0.9
+- `call-bind-apply-helpers` 1.0.2
+- `call-bound` 1.0.4
+- `chai` 6.3.0
+- `colord` 2.10.0
+- `common-tags` 1.8.2
+- `concat-stream` 2.0.0
+- `convert-source-map` 2.0.0
+- `core-js-compat` 3.50.0
+- `cross-spawn` 7.0.6
+- `crypto-random-string` 2.0.0
+- `data-view-buffer` 1.0.2
+- `data-view-byte-length` 1.0.2
+- `data-view-byte-offset` 1.0.1
+- `deepmerge` 4.3.1
+- `define-data-property` 1.1.4
+- `define-properties` 1.2.1
+- `dequal` 2.0.3
+- `dom-accessibility-api` 0.5.16
+- `dunder-proto` 1.0.1
+- `env-paths` 2.2.1
+- `es-abstract` 1.24.2
+- `es-abstract-get` 1.0.0
+- `es-define-property` 1.0.1
+- `es-errors` 1.3.0
+- `es-module-lexer` 2.3.2
+- `es-object-atoms` 1.1.2
+- `es-set-tostringtag` 2.1.0
+- `es-to-primitive` 1.3.4
+- `escalade` 3.2.0
+- `estree-walker` 2.0.2
+- `estree-walker` 3.0.3
+- `eta` 4.6.0
+- `fast-deep-equal` 3.1.3
+- `fast-json-stable-stringify` 2.1.0
+- `for-each` 0.3.5
+- `fs-extra` 9.1.0
+- `function-bind` 1.1.2
+- `function.prototype.name` 1.2.0
+- `functions-have-names` 1.2.3
+- `generator-function` 2.0.1
+- `gensync` 1.0.0-beta.2
+- `get-intrinsic` 1.3.0
+- `get-proto` 1.0.1
+- `get-symbol-description` 1.1.0
+- `globalthis` 1.0.4
+- `gopd` 1.2.0
+- `has-bigints` 1.1.0
+- `has-property-descriptors` 1.0.2
+- `has-proto` 1.2.0
+- `has-symbols` 1.1.0
+- `has-tostringtag` 1.0.2
+- `hasown` 2.0.4
+- `http-response-object` 3.0.2
+- `https-proxy-agent` 5.0.1
+- `internal-slot` 1.1.0
+- `is-array-buffer` 3.0.5
+- `is-async-function` 2.1.1
+- `is-bigint` 1.1.0
+- `is-boolean-object` 1.2.2
+- `is-callable` 1.2.7
+- `is-core-module` 2.17.0
+- `is-data-view` 1.0.2
+- `is-date-object` 1.1.0
+- `is-document.all` 1.0.0
+- `is-finalizationregistry` 1.1.1
+- `is-generator-function` 1.1.2
+- `is-map` 2.0.3
+- `is-module` 1.0.0
+- `is-negative-zero` 2.0.3
+- `is-number-object` 1.1.1
+- `is-obj` 1.0.1
+- `is-regex` 1.2.1
+- `is-regexp` 1.0.0
+- `is-set` 2.0.3
+- `is-shared-array-buffer` 1.0.4
+- `is-stream` 2.0.1
+- `is-string` 1.1.1
+- `is-symbol` 1.1.1
+- `is-typed-array` 1.1.15
+- `is-weakmap` 2.0.2
+- `is-weakref` 1.1.1
+- `is-weakset` 2.0.4
+- `isarray` 2.0.5
+- `js-tokens` 10.0.0
+- `js-tokens` 4.0.0
+- `jsesc` 3.1.0
+- `json-schema-traverse` 1.0.0
+- `json5` 2.2.3
+- `jsonfile` 6.2.1
+- `jsonpointer` 5.0.1
+- `leven` 3.1.0
+- `lodash.debounce` 4.0.8
+- `lz-string` 1.5.0
+- `magic-string` 0.30.21
+- `magic-string` 1.4.3
+- `magicast` 0.5.5
+- `math-intrinsics` 1.1.0
+- `modern-idoc` 0.12.4
+- `modern-openxml` 1.13.4
+- `modern-path2d` 1.8.8
+- `nanoid` 5.1.16
+- `node-releases` 2.0.58
+- `object-inspect` 1.13.4
+- `object-keys` 1.1.1
+- `object.assign` 4.1.7
+- `obug` 2.2.1
+- `own-keys` 1.0.2
+- `path-key` 3.1.1
+- `path-parse` 1.0.7
+- `polygon-clipping` 0.15.7
+- `possible-typed-array-names` 1.1.0
+- `prettier` 3.9.10
+- `pretty-bytes` 5.6.0
+- `pretty-bytes` 6.1.1
+- `pretty-format` 27.5.1
+- `progress` 2.0.3
+- `react-is` 17.0.2
+- `readable-stream` 3.6.2
+- `reflect.getprototypeof` 1.0.10
+- `regenerate` 1.5.0
+- `regenerate-unicode-properties` 10.3.0
+- `regexp.prototype.flags` 1.5.4
+- `regexpu-core` 6.5.3
+- `regjsgen` 0.8.0
+- `require-from-string` 2.0.2
+- `resolve` 1.22.13
+- `rollup` 4.64.5
+- `safe-array-concat` 1.1.4
+- `safe-buffer` 5.2.1
+- `safe-push-apply` 1.0.0
+- `safe-regex-test` 1.1.0
+- `set-function-length` 1.2.2
+- `set-function-name` 2.0.2
+- `set-proto` 1.0.0
+- `shebang-command` 2.0.0
+- `shebang-regex` 3.0.0
+- `side-channel` 1.1.1
+- `side-channel-list` 1.0.1
+- `side-channel-map` 1.0.1
+- `side-channel-weakmap` 1.0.2
+- `smob` 1.6.2
+- `splaytree` 3.2.3
+- `std-env` 4.3.0
+- `stop-iteration-iterator` 1.1.0
+- `string_decoder` 1.3.0
+- `string.prototype.matchall` 4.1.0
+- `string.prototype.trim` 1.2.11
+- `string.prototype.trimend` 1.0.10
+- `string.prototype.trimstart` 1.0.8
+- `strip-comments` 2.0.1
+- `supports-preserve-symlinks-flag` 1.0.0
+- `temp-dir` 2.0.0
+- `tempy` 0.6.0
+- `tinybench` 6.2.2
+- `tinyexec` 1.3.1
+- `tinyrainbow` 3.2.0
+- `typed-array-buffer` 1.0.3
+- `typed-array-byte-length` 1.0.3
+- `typed-array-byte-offset` 1.0.5
+- `typed-array-length` 1.0.8
+- `typedarray` 0.0.6
+- `unbox-primitive` 1.1.0
+- `unicode-canonical-property-names-ecmascript` 2.0.1
+- `unicode-match-property-ecmascript` 2.0.0
+- `unicode-match-property-value-ecmascript` 2.2.1
+- `unicode-property-aliases-ecmascript` 2.2.0
+- `unique-string` 2.0.0
+- `universalify` 2.0.1
+- `upath` 1.2.0
+- `update-browserslist-db` 1.3.4
+- `util-deprecate` 1.0.2
+- `vite-plugin-pwa` 2.0.0
+- `vitest` 5.0.3
+- `which-boxed-primitive` 1.1.1
+- `which-builtin-type` 1.2.1
+- `which-collection` 1.0.2
+- `which-typed-array` 1.1.24
+- `why-is-node-running` 3.2.1
+- `workbox-background-sync` 7.4.1
+- `workbox-broadcast-update` 7.4.1
+- `workbox-build` 7.4.1
+- `workbox-cacheable-response` 7.4.1
+- `workbox-expiration` 7.4.1
+- `workbox-google-analytics` 7.4.1
+- `workbox-navigation-preload` 7.4.1
+- `workbox-precaching` 7.4.1
+- `workbox-range-requests` 7.4.1
+- `workbox-recipes` 7.4.1
+- `workbox-routing` 7.4.1
+- `workbox-strategies` 7.4.1
+- `workbox-streams` 7.4.1
+- `workbox-sw` 7.4.1
+
+### Apache-2.0 (29)
+
+- `@trickfilm400/rollup-plugin-off-main-thread` 3.0.0-pre1
+- `@typescript/typescript-aix-ppc64` 7.0.2 (opcional)
+- `@typescript/typescript-darwin-arm64` 7.0.2 (opcional)
+- `@typescript/typescript-darwin-x64` 7.0.2 (opcional)
+- `@typescript/typescript-freebsd-arm64` 7.0.2 (opcional)
+- `@typescript/typescript-freebsd-x64` 7.0.2 (opcional)
+- `@typescript/typescript-linux-arm` 7.0.2 (opcional)
+- `@typescript/typescript-linux-arm64` 7.0.2 (opcional)
+- `@typescript/typescript-linux-loong64` 7.0.2 (opcional)
+- `@typescript/typescript-linux-mips64el` 7.0.2 (opcional)
+- `@typescript/typescript-linux-ppc64` 7.0.2 (opcional)
+- `@typescript/typescript-linux-riscv64` 7.0.2 (opcional)
+- `@typescript/typescript-linux-s390x` 7.0.2 (opcional)
+- `@typescript/typescript-linux-x64` 7.0.2 (opcional)
+- `@typescript/typescript-netbsd-arm64` 7.0.2 (opcional)
+- `@typescript/typescript-netbsd-x64` 7.0.2 (opcional)
+- `@typescript/typescript-openbsd-arm64` 7.0.2 (opcional)
+- `@typescript/typescript-openbsd-x64` 7.0.2 (opcional)
+- `@typescript/typescript-sunos-x64` 7.0.2 (opcional)
+- `@typescript/typescript-win32-arm64` 7.0.2 (opcional)
+- `@typescript/typescript-win32-x64` 7.0.2 (opcional)
+- `aria-query` 5.3.0
+- `baseline-browser-mapping` 2.11.28
+- `caseless` 0.12.0
+- `ejs` 3.1.10
+- `expect-type` 1.4.0
+- `filelist` 1.0.6
+- `jake` 10.9.4
+- `typescript` 7.0.2
+
+### ISC (15)
+
+- `at-least-node` 1.0.0
+- `earcut` 3.2.4
+- `electron-to-chromium` 1.5.452
+- `foreground-child` 3.3.1
+- `get-own-enumerable-property-symbols` 3.0.2
+- `graceful-fs` 4.2.11
+- `idb` 7.1.1
+- `inherits` 2.0.4
+- `isexe` 2.0.0
+- `lru-cache` 5.1.1
+- `minimatch` 5.1.9
+- `semver` 6.3.1
+- `signal-exit` 4.1.0
+- `which` 2.0.2
+- `yallist` 3.1.1
+
+### BlueOak-1.0.0 (8)
+
+- `@isaacs/cliui` 9.0.0
+- `glob` 11.1.0
+- `jackspeak` 4.2.3
+- `lru-cache` 11.5.3
+- `minimatch` 10.2.6
+- `minipass` 7.1.3
+- `package-json-from-dist` 1.0.1
+- `path-scurry` 2.0.2
+
+### BSD-2-Clause (3)
+
+- `esutils` 2.0.3
+- `regjsparser` 0.13.4
+- `stringify-object` 3.3.0
+
+### BSD-3-Clause (3)
+
+- `fast-uri` 3.1.8
+- `serialize-javascript` 7.1.2
+- `source-map` 0.8.0
+
+### (MIT OR CC0-1.0) (1)
+
+- `type-fest` 0.16.0
+
+### BSD (1)
+
+- `parse-cache-control` 1.0.1
+
+### CC-BY-4.0 (1)
+
+- `caniuse-lite` 1.0.30001815
+
+### GPL-3.0-or-later (1)
+
+- `ffmpeg-static` 5.3.0
+
+### Unlicense (1)
+
+- `robust-predicates` 3.0.3

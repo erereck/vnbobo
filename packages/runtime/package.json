@@ -1,0 +1,22 @@
+{
+  "name": "@vnbobo/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Motor do jogo: navegação, timeline, transições, ações, variáveis, mundo, saves, áudio, input e módulos.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "fflate": "0.8.3",
+    "@vnbobo/render": "*"
+  },
+  "devDependencies": {}
+}

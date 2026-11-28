@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VNbobo</title>
+    <meta
+      name="description"
+      content="VNbobo: crie visual novels num editor parecido com o PowerPoint e publique como site que roda no celular."
+    />
+    <meta property="og:title" content="VNbobo" />
+    <meta
+      property="og:description"
+      content="Crie visual novels num editor parecido com o PowerPoint e publique como site que roda no celular."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23C43E1C%27/%3E%3Cpath d=%27M4 12V4l8 8V4%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #fbf8f6;
+        --fg: #1f1b18;
+        --muted: #6b625c;
+        --card: #ffffff;
+        --line: #e7dfd9;
+        --accent: #c43e1c;
+        --accent-fg: #ffffff;
+        --code: #f3ede8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #171412;
+          --fg: #f1ebe6;
+          --muted: #b3a8a0;
+          --card: #211d1a;
+          --line: #3a322d;
+          --accent: #e5643f;
+          --accent-fg: #1a0f0b;
+          --code: #2b2521;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.55 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 16px 64px;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin: 0 0 4px;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        color: var(--accent);
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 40px 0 12px;
+      }
+      p.lead {
+        font-size: 1.15rem;
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--accent-fg);
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 1.05rem;
+      }
+      .btn:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--fg);
+        outline-offset: 2px;
+      }
+      .small {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      ol,
+      ul {
+        padding-left: 1.3em;
+      }
+      li {
+        margin: 6px 0;
+      }
+      kbd,
+      code {
+        background: var(--code);
+        border-radius: 5px;
+        padding: 1px 6px;
+        font-size: 0.92em;
+      }
+      a {
+        color: var(--accent);
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+      .grid .card h3 {
+        margin: 0 0 6px;
+        font-size: 1.02rem;
+      }
+      .grid .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      footer {
+        margin-top: 48px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>VN<span>bobo</span></h1>
+      <p class="lead">
+        Crie visual novels num editor parecido com o PowerPoint. O jogo pronto vira um site que roda no celular e no PC.
+      </p>
+
+      <div class="card">
+        <a class="btn" href="https://github.com/erereck/vnbobo/releases/latest/download/VNbobo-portatil.zip"
+          >Baixar o VNbobo para Windows</a
+        >
+        <p class="small">
+          Pacote portátil (.zip, ~60 MB): não precisa instalar nada. Windows 10 ou 11 com o Microsoft Edge. Versões
+          anteriores e o que mudou:
+          <a href="https://github.com/erereck/vnbobo/releases">Releases</a>.
+        </p>
+      </div>
+
+      <h2>Como abrir</h2>
+      <ol>
+        <li>Botão direito no zip › <b>Propriedades</b> › marque <b>Desbloquear</b> › OK (evita avisos do Windows).</li>
+        <li>Botão direito no zip › <b>Extrair Tudo…</b> (por exemplo, na Área de Trabalho).</li>
+        <li>
+          Abra a pasta <b>VNbobo</b> e dê dois cliques em <code>VNbobo.cmd</code>. Se o Windows avisar, clique em
+          <b>Mais informações</b> › <b>Executar assim mesmo</b>.
+        </li>
+        <li>
+          O editor abre numa janela do Edge e uma janela preta <b>"VNbobo"</b> fica minimizada na barra de tarefas: é o
+          VNbobo funcionando. Feche ela só depois de salvar e fechar o editor.
+        </li>
+      </ol>
+      <p class="small">Seus jogos ficam em <code>Documentos\VNbobo</code>, uma pasta por jogo.</p>
+
+      <h2>Primeiro jogo em 5 minutos</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Novo › Novela visual</h3>
+          <p>Começa com tela de título, caixa de fala, personagens e uma escolha prontos.</p>
+        </div>
+        <div class="card">
+          <h3>2. Aba Fala</h3>
+          <p>Escreva as falas e escolha quem fala; o VNbobo monta os slides.</p>
+        </div>
+        <div class="card">
+          <h3>3. <kbd>F5</kbd> testa</h3>
+          <p>Joga do começo ou do slide atual. <b>Jogar no Celular</b> mostra um QR code.</p>
+        </div>
+        <div class="card">
+          <h3>4. Publicar</h3>
+          <p>Gera o site do jogo (ou um .zip para o itch.io) para mandar o link para quem quiser.</p>
+        </div>
+      </div>
+      <p class="small">
+        Salvar é <kbd>Ctrl</kbd>+<kbd>B</kbd>, como no PowerPoint em português (dá para trocar para <kbd>Ctrl</kbd>+<kbd
+          >S</kbd
+        >
+        em Arquivo › Opções › Teclado).
+      </p>
+
+      <h2>Guia completo</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/erereck/vnbobo/blob/main/docs/COMO_USAR.md">Como usar o VNbobo</a>: editor, falas,
+          escolhas, variáveis sem código, música, animações, capítulos e publicação.
+        </li>
+        <li>
+          <a href="https://github.com/erereck/vnbobo/blob/main/docs/COMO_USAR.md#5-problemas-comuns">Problemas comuns</a
+          >.
+        </li>
+        <li>O editor direto no navegador (sem baixar nada) está a caminho.</li>
+      </ul>
+
+      <h2>Achou um problema ou teve uma ideia?</h2>
+      <p>
+        Mande para o Erick com o que você fez, o que esperava e um print, ou abra uma
+        <a href="https://github.com/erereck/vnbobo/issues">issue no GitHub</a>.
+      </p>
+
+      <footer>
+        VNbobo é software livre (licença MIT) ·
+        <a href="https://github.com/erereck/vnbobo">código no GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

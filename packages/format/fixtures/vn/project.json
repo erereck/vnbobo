@@ -1,0 +1,500 @@
+{
+  "format": "novelo/1",
+  "id": "vn",
+  "title": "Projeto VN (fixture sintética da F5)",
+  "version": "0.0.0",
+  "locale": "pt-BR",
+  "stage": {
+    "w": 960,
+    "h": 540
+  },
+  "start": "cena.s1",
+  "chapters": [
+    {
+      "id": "cena",
+      "title": "Cena",
+      "start": "cena.s1",
+      "sections": [
+        {
+          "id": "main",
+          "title": "Principal",
+          "file": "chapters/cena/main.json",
+          "slides": [
+            "cena.s1",
+            "cena.s2",
+            "cena.s3",
+            "cena.s4",
+            "cena.s5",
+            "cena.s6",
+            "cena.s7",
+            "cena.s8",
+            "cena.s9",
+            "cena.s10",
+            "cena.s11",
+            "cena.s12"
+          ]
+        }
+      ],
+      "kind": "story",
+      "onEnd": "endShow"
+    }
+  ],
+  "variables": [],
+  "tables": [],
+  "tracks": [],
+  "characters": [
+    {
+      "id": "ana",
+      "name": "Ana",
+      "color": "#D2486C",
+      "icon": "b0bddbff73a4d537",
+      "sprites": {
+        "feliz": "b0bddbff73a4d537",
+        "ep2/bravo": "b0bddbff73a4d537"
+      },
+      "side": "left"
+    },
+    {
+      "id": "beto",
+      "name": "Beto",
+      "color": "#2F6FDB",
+      "icon": "b0bddbff73a4d537",
+      "side": "right"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "fala",
+      "name": "Fala (ADV)",
+      "behavior": "adv",
+      "objects": [
+        {
+          "id": "layout:fala/1",
+          "name": "Caixa",
+          "kind": "shape",
+          "x": 80,
+          "y": 380,
+          "w": 800,
+          "h": 140,
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#000000CC"
+          },
+          "line": {
+            "width": 3,
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            }
+          }
+        },
+        {
+          "id": "layout:fala/2",
+          "name": "Texto",
+          "kind": "shape",
+          "x": 100,
+          "y": 400,
+          "w": 760,
+          "h": 100,
+          "geometry": {
+            "preset": "rect"
+          },
+          "fill": {
+            "type": "none"
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "t",
+            "wrap": true,
+            "autofit": "normal",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Texto da fala",
+                    "font": "Comic Relief",
+                    "size": 24,
+                    "color": "#FFFFFF"
+                  }
+                ]
+              }
+            ],
+            "role": "dialogue"
+          }
+        },
+        {
+          "id": "layout:fala/3",
+          "name": "Nome",
+          "kind": "shape",
+          "x": 100,
+          "y": 350,
+          "w": 200,
+          "h": 40,
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#444444"
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "ctr",
+            "wrap": true,
+            "autofit": "none",
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "Nome",
+                    "font": "Comic Relief",
+                    "size": 20,
+                    "color": "#FFFFFF",
+                    "bold": true
+                  }
+                ]
+              }
+            ],
+            "role": "speaker"
+          }
+        },
+        {
+          "id": "layout:fala/4",
+          "name": "Retrato à esquerda",
+          "kind": "image",
+          "x": 0,
+          "y": 300,
+          "w": 80,
+          "h": 80,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          }
+        },
+        {
+          "id": "layout:fala/5",
+          "name": "Retrato à direita",
+          "kind": "image",
+          "x": 880,
+          "y": 300,
+          "w": 80,
+          "h": 80,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          }
+        },
+        {
+          "id": "layout:fala/6",
+          "name": "Avançar",
+          "kind": "shape",
+          "x": 836,
+          "y": 484,
+          "w": 30,
+          "h": 30,
+          "rot": 90,
+          "ui": true,
+          "geometry": {
+            "preset": "triangle"
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#FFFFFF"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "next"
+              }
+            ]
+          }
+        }
+      ],
+      "slots": [
+        {
+          "role": "dialogue",
+          "object": "layout:fala/2"
+        },
+        {
+          "role": "box",
+          "object": "layout:fala/1",
+          "tint": "line"
+        },
+        {
+          "role": "speaker",
+          "object": "layout:fala/3",
+          "tint": "fill"
+        },
+        {
+          "role": "portrait",
+          "object": "layout:fala/4",
+          "side": "left"
+        },
+        {
+          "role": "portrait",
+          "object": "layout:fala/5",
+          "side": "right"
+        },
+        {
+          "role": "advance",
+          "object": "layout:fala/6",
+          "tint": "fill"
+        }
+      ],
+      "typewriter": {
+        "letterMs": 25,
+        "effect": "fade",
+        "fadeMs": 250
+      }
+    },
+    {
+      "id": "nvl",
+      "name": "Narração (NVL)",
+      "behavior": "nvl",
+      "objects": [
+        {
+          "id": "layout:nvl/1",
+          "name": "Página",
+          "kind": "shape",
+          "x": 60,
+          "y": 40,
+          "w": 840,
+          "h": 460,
+          "geometry": {
+            "preset": "rect"
+          },
+          "fill": {
+            "type": "none"
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "t",
+            "wrap": true,
+            "autofit": "none",
+            "paragraphs": [
+              {
+                "spaceAfter": {
+                  "pt": 12
+                },
+                "runs": [
+                  {
+                    "text": "Narração",
+                    "font": "Comic Relief",
+                    "size": 22,
+                    "color": "#FFFFFF"
+                  }
+                ]
+              }
+            ],
+            "role": "dialogue"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "role": "dialogue",
+          "object": "layout:nvl/1"
+        }
+      ],
+      "typewriter": {
+        "letterMs": 20
+      }
+    },
+    {
+      "id": "chat",
+      "name": "Celular (chat)",
+      "behavior": "chat",
+      "objects": [
+        {
+          "id": "layout:chat/1",
+          "name": "Tela do celular",
+          "kind": "shape",
+          "x": 330,
+          "y": 20,
+          "w": 300,
+          "h": 500,
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#111111"
+          }
+        },
+        {
+          "id": "layout:chat/2",
+          "name": "Mensagem",
+          "kind": "shape",
+          "x": 350,
+          "y": 420,
+          "w": 200,
+          "h": 60,
+          "geometry": {
+            "preset": "wedgeRoundRectCallout"
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#2B2B2B"
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "t",
+            "wrap": true,
+            "autofit": "none",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Mensagem",
+                    "font": "Comic Relief",
+                    "size": 16,
+                    "color": "#FFFFFF"
+                  }
+                ]
+              }
+            ],
+            "role": "dialogue"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "role": "dialogue",
+          "object": "layout:chat/2",
+          "tint": "fill"
+        }
+      ],
+      "area": {
+        "x": 340,
+        "y": 40,
+        "w": 280,
+        "h": 460
+      },
+      "gap": 8
+    },
+    {
+      "id": "balao",
+      "name": "Balão",
+      "behavior": "balloon",
+      "objects": [
+        {
+          "id": "layout:balao/1",
+          "name": "Balão",
+          "kind": "shape",
+          "x": 360,
+          "y": 40,
+          "w": 240,
+          "h": 90,
+          "geometry": {
+            "preset": "wedgeRoundRectCallout"
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#FFFFFF"
+          },
+          "line": {
+            "width": 2,
+            "fill": {
+              "type": "solid",
+              "color": "#000000"
+            }
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "ctr",
+            "wrap": true,
+            "autofit": "none",
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "Balão",
+                    "font": "Comic Relief",
+                    "size": 18,
+                    "color": "#000000"
+                  }
+                ]
+              }
+            ],
+            "role": "dialogue"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "role": "dialogue",
+          "object": "layout:balao/1"
+        }
+      ],
+      "typewriter": {
+        "letterMs": 30
+      }
+    }
+  ],
+  "fonts": {
+    "substitutions": {}
+  },
+  "player": {
+    "kiosk": true,
+    "dialogueTapAdvance": true,
+    "typewriterSpeed": 1,
+    "pauseEverywhere": true,
+    "saveSlots": 3,
+    "autosave": true,
+    "orientation": "landscape",
+    "minTouchPx": 44,
+    "reduceFlashes": false,
+    "storyMode": false,
+    "preload": {
+      "slidesAhead": 3,
+      "maxDecodedMB": 150
+    }
+  },
+  "assets": {
+    "b0bddbff73a4d537": {
+      "kind": "image",
+      "mime": "image/png",
+      "file": "assets/b0bddbff73a4d537.png",
+      "bytes": 118,
+      "w": 4,
+      "h": 4,
+      "hasAlpha": false,
+      "originalName": "image1.png",
+      "origin": [
+        {
+          "file": "fixture.pptx",
+          "part": "ppt/media/image1.png"
+        }
+      ]
+    }
+  },
+  "contentVersion": 1
+}

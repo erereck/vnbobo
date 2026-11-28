@@ -1,0 +1,22 @@
+// Cena de texto: cabeçalho completo, ponto de save, narração com ênfase, fala de quem ainda não entrou (com o arco na
+// expressão), entrada com arco e vaga, troca de expressão no palco, âncora de ID, nome trocado e placa sem retrato.
+@cena abertura titulo="A manhã no parque"
+@meta fonte="rascunho 1" estado=rascunho
+@modo presente
+@estado maleta=fechada
+@ponto "Portão do parque"
+@musica tema_calmo
+@fundo fundo_parque transicao=esmaecer 800
+> O parque abria às sete, e às sete e um já tinha gente correndo.
+@entra ANA expr=casual/surpresa em=esquerda anim=surgir
+> **Ana tinha chegado cedo demais.** ^cedo
+CAIO (casual/serio): Achei que você ia dormir até tarde.
+@entra CAIO expr=casual/riso em=direita
+> Caio vinha com dois copos de suco na mão.
+@expr ANA neutra
+ANA: Que horas são?
+@nome CAIO "???"
+CAIO [sem-retrato]: Hora de aproveitar o dia.
+@nome CAIO padrao
+@som sino
+CAIO: O sino da capela acabou de tocar.

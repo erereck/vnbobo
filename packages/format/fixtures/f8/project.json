@@ -1,0 +1,409 @@
+{
+  "format": "novelo/1",
+  "id": "f8",
+  "title": "Projeto F8 (fixture sintética)",
+  "assets": {
+    "b0bddbff73a4d537": {
+      "kind": "image",
+      "w": 4,
+      "h": 4,
+      "bytes": 118,
+      "file": "assets/b0bddbff73a4d537.png",
+      "hasAlpha": false,
+      "mime": "image/png",
+      "origin": [],
+      "originalName": "sintetica.png"
+    }
+  },
+  "chapters": [
+    {
+      "id": "menu",
+      "title": "Menu",
+      "kind": "launcher",
+      "sections": [
+        {
+          "id": "main",
+          "title": "Título",
+          "file": "chapters/menu/main.json",
+          "slides": ["menu.s1"]
+        }
+      ],
+      "start": "menu.s1"
+    },
+    {
+      "id": "cap1",
+      "title": "O parque",
+      "kind": "story",
+      "contentWarning": "Aviso de exemplo: este capítulo tem tremores e luz piscando.",
+      "sections": [
+        {
+          "id": "abertura",
+          "title": "Abertura",
+          "file": "chapters/cap1/abertura.json",
+          "slides": ["cap1.s1", "cap1.s2", "cap1.s3", "cap1.s4"]
+        },
+        {
+          "id": "parque",
+          "title": "Parque",
+          "file": "chapters/cap1/parque.json",
+          "slides": ["cap1.s5", "cap1.s6"]
+        }
+      ],
+      "start": "cap1.s1"
+    },
+    {
+      "id": "cap2",
+      "title": "A conversa",
+      "kind": "story",
+      "lockedTitle": "Capítulo 2",
+      "sections": [
+        {
+          "id": "main",
+          "title": "Principal",
+          "file": "chapters/cap2/main.json",
+          "slides": ["cap2.s1"]
+        }
+      ],
+      "start": "cap2.s1",
+      "unlockWhen": "completed(\"cap1\")"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ana",
+      "name": "Ana",
+      "color": "#D2486C",
+      "icon": "b0bddbff73a4d537",
+      "side": "left",
+      "sprites": {
+        "feliz": "b0bddbff73a4d537"
+      }
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "color": "#2F6FDB",
+      "icon": "b0bddbff73a4d537",
+      "side": "right"
+    }
+  ],
+  "contentVersion": 1,
+  "fonts": {
+    "substitutions": {}
+  },
+  "layouts": [
+    {
+      "id": "fala",
+      "name": "Fala (ADV)",
+      "behavior": "adv",
+      "objects": [
+        {
+          "id": "layout:fala/1",
+          "name": "Caixa",
+          "kind": "shape",
+          "x": 80,
+          "y": 380,
+          "w": 800,
+          "h": 140,
+          "fill": {
+            "type": "solid",
+            "color": "#000000CC"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "line": {
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "width": 3
+          }
+        },
+        {
+          "id": "layout:fala/2",
+          "name": "Texto",
+          "kind": "shape",
+          "x": 100,
+          "y": 400,
+          "w": 760,
+          "h": 100,
+          "fill": {
+            "type": "none"
+          },
+          "geometry": {
+            "preset": "rect"
+          },
+          "text": {
+            "anchor": "t",
+            "autofit": "normal",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Comic Relief",
+                    "size": 24,
+                    "text": "Texto da fala"
+                  }
+                ]
+              }
+            ],
+            "role": "dialogue",
+            "wrap": true
+          }
+        },
+        {
+          "id": "layout:fala/3",
+          "name": "Nome",
+          "kind": "shape",
+          "x": 100,
+          "y": 350,
+          "w": 200,
+          "h": 40,
+          "fill": {
+            "type": "solid",
+            "color": "#444444"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#FFFFFF",
+                    "font": "Comic Relief",
+                    "size": 20,
+                    "text": "Nome"
+                  }
+                ]
+              }
+            ],
+            "role": "speaker",
+            "wrap": true
+          }
+        },
+        {
+          "id": "layout:fala/4",
+          "name": "Retrato à esquerda",
+          "kind": "image",
+          "x": 0,
+          "y": 300,
+          "w": 80,
+          "h": 80,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          }
+        },
+        {
+          "id": "layout:fala/5",
+          "name": "Retrato à direita",
+          "kind": "image",
+          "x": 880,
+          "y": 300,
+          "w": 80,
+          "h": 80,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          }
+        },
+        {
+          "id": "layout:fala/6",
+          "name": "Avançar",
+          "kind": "shape",
+          "x": 836,
+          "y": 484,
+          "w": 30,
+          "h": 30,
+          "rot": 90,
+          "fill": {
+            "type": "solid",
+            "color": "#FFFFFF"
+          },
+          "geometry": {
+            "preset": "triangle"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "next"
+              }
+            ]
+          },
+          "ui": true
+        }
+      ],
+      "slots": [
+        {
+          "object": "layout:fala/2",
+          "role": "dialogue"
+        },
+        {
+          "object": "layout:fala/1",
+          "role": "box",
+          "tint": "line"
+        },
+        {
+          "object": "layout:fala/3",
+          "role": "speaker",
+          "tint": "fill"
+        },
+        {
+          "object": "layout:fala/4",
+          "role": "portrait",
+          "side": "left"
+        },
+        {
+          "object": "layout:fala/5",
+          "role": "portrait",
+          "side": "right"
+        },
+        {
+          "object": "layout:fala/6",
+          "role": "advance",
+          "tint": "fill"
+        }
+      ],
+      "typewriter": {
+        "effect": "fade",
+        "fadeMs": 250,
+        "letterMs": 25
+      }
+    }
+  ],
+  "locale": "pt-BR",
+  "player": {
+    "autoFitSpeech": true,
+    "autosave": true,
+    "dialogueTapAdvance": true,
+    "idleHintMs": 4000,
+    "kiosk": true,
+    "lastChapterEnd": "title",
+    "letterboxColor": "#000000",
+    "minBoxOpacity": 0.6,
+    "minTouchPx": 44,
+    "options": [
+      {
+        "id": "reduzir_intensidade",
+        "default": false,
+        "group": "Leitura",
+        "label": "Reduzir intensidade"
+      },
+      {
+        "id": "conteudo_suave",
+        "default": false,
+        "group": "Conteúdo",
+        "label": "Reduzir conteúdo sensível",
+        "role": "sensitive"
+      }
+    ],
+    "orientation": "landscape",
+    "pauseEverywhere": true,
+    "preload": {
+      "maxDecodedMB": 150,
+      "slidesAhead": 3
+    },
+    "reduceFlashes": false,
+    "saveSlots": 24,
+    "storyMode": false,
+    "theme": {
+      "colors": {
+        "accent": "#E0A43A",
+        "bg": "#101820",
+        "contrast": {
+          "accent": "#FFD400",
+          "bg": "#000000",
+          "danger": "#FF6B6B",
+          "focus": "#FFFF00",
+          "surface": "#000000",
+          "surfaceRaised": "#1A1A1A",
+          "text": "#FFFFFF",
+          "textMuted": "#E6E6E6"
+        },
+        "danger": "#E5484D",
+        "focus": "#FFD166",
+        "surface": "#1B2A3A",
+        "surfaceRaised": "#25384D",
+        "text": "#F4F1EA",
+        "textMuted": "#C9C3B6"
+      },
+      "fonts": {
+        "title": "Nunito",
+        "reading": "Gelasio",
+        "ui": "Nunito"
+      },
+      "images": {
+        "button": {
+          "disabled": "b0bddbff73a4d537",
+          "focus": "b0bddbff73a4d537",
+          "hover": "b0bddbff73a4d537",
+          "normal": "b0bddbff73a4d537",
+          "pressed": "b0bddbff73a4d537"
+        },
+        "icons": {
+          "load": "b0bddbff73a4d537",
+          "save": "b0bddbff73a4d537"
+        },
+        "panel": "b0bddbff73a4d537",
+        "slotFrame": "b0bddbff73a4d537"
+      },
+      "radius": 12
+    },
+    "typewriterSpeed": 1
+  },
+  "stage": {
+    "w": 960,
+    "h": 540
+  },
+  "start": "menu.s1",
+  "tables": [],
+  "titleSlide": "menu.s1",
+  "tracks": [],
+  "variables": [
+    {
+      "name": "simpatia",
+      "type": "number",
+      "initial": 0,
+      "scope": "series"
+    },
+    {
+      "name": "conchas",
+      "type": "list",
+      "initial": [],
+      "scope": "series"
+    },
+    {
+      "name": "total_conchas",
+      "type": "number",
+      "initial": 3,
+      "scope": "series"
+    },
+    {
+      "chapter": "cap1",
+      "section": "parque",
+      "name": "tentativas",
+      "type": "number",
+      "initial": 0,
+      "scope": "section"
+    }
+  ],
+  "version": "0.0.0"
+}

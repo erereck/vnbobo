@@ -1,0 +1,19 @@
+{
+  "name": "@vnbobo/screenplay",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Roteiro em texto (.vnr) → projeto VNbobo: analisador, compilador, travamento de IDs, contrato de extensão, regras de continuidade como dados e relatórios (F8). Puro: sem Node nem DOM.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*"
+  },
+  "devDependencies": {}
+}

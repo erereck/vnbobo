@@ -1,0 +1,158 @@
+{
+  "format": "novelo/1",
+  "chapter": "jogo",
+  "section": "hud",
+  "slides": [
+    {
+      "id": "jogo.s10",
+      "name": "HUD",
+      "kind": "system",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": true,
+      "objects": [
+        {
+          "id": "jogo.s10/1",
+          "name": "Contador",
+          "kind": "group",
+          "x": 20,
+          "y": 16,
+          "w": 180,
+          "h": 50,
+          "children": [
+            {
+              "id": "jogo.s10/2",
+              "name": "Fundo",
+              "kind": "shape",
+              "x": 20,
+              "y": 16,
+              "w": 180,
+              "h": 50,
+              "component": {
+                "type": "counter",
+                "part": "background",
+                "version": 1
+              },
+              "fill": {
+                "type": "solid",
+                "color": "#000000A0"
+              },
+              "geometry": {
+                "preset": "roundRect"
+              }
+            },
+            {
+              "id": "jogo.s10/3",
+              "name": "Placar",
+              "kind": "control",
+              "x": 30,
+              "y": 22,
+              "w": 160,
+              "h": 38,
+              "component": {
+                "type": "counter",
+                "part": "value",
+                "version": 1
+              },
+              "control": {
+                "type": "label",
+                "style": {
+                  "color": "#FFFFFF",
+                  "font": "Arimo",
+                  "size": 22
+                },
+                "text": "{Placar} pts"
+              }
+            }
+          ],
+          "component": {
+            "type": "counter",
+            "params": {
+              "style": "pill"
+            },
+            "version": 1
+          }
+        },
+        {
+          "id": "jogo.s10/4",
+          "name": "Vida",
+          "kind": "control",
+          "x": 220,
+          "y": 26,
+          "w": 180,
+          "h": 30,
+          "control": {
+            "type": "meter",
+            "fill": {
+              "type": "solid",
+              "color": "#E03C31"
+            },
+            "label": "{Vida}/3",
+            "max": "3",
+            "min": "0",
+            "segments": 3,
+            "track": {
+              "type": "solid",
+              "color": "#40404080"
+            },
+            "value": "Vida"
+          }
+        },
+        {
+          "id": "jogo.s10/5",
+          "name": "Mochila",
+          "kind": "shape",
+          "x": 740,
+          "y": 10,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "call",
+                "slide": "jogo.s9"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Mochila"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    }
+  ]
+}

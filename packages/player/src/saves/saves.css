@@ -1,0 +1,112 @@
+/*
+ * Telas de saves (`saves/**`): slots, código do save, colar código. Extraído do `style.css` na F8 (S1, extração
+ * mecânica — mesmas regras, mesma ordem; o `main.ts` importa este arquivo DEPOIS do `style.css`). Dono depois do S1:
+ * F8.06.
+ */
+
+/* slots: nome na 1ª linha, seção/data/tempo na 2ª; duas colunas com o celular deitado */
+.nvp-slots {
+  max-width: min(760px, 94vw);
+}
+
+.nvp-slots .nvp-list .nvp-btn {
+  white-space: pre-line;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.25;
+  padding: 6px 12px;
+}
+
+@media (min-width: 600px) {
+  .nvp-slots > .nvp-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+}
+
+/* slots com o botão "Código" ao lado */
+.nvp-slot {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.nvp-slot > .nvp-btn:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.nvp-slot > .nvp-btn + .nvp-btn {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+
+/* código de save: texto longo, quebra em qualquer ponto */
+.nvp-code {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 72px;
+  font:
+    13px/1.3 ui-monospace,
+    monospace;
+  word-break: break-all;
+  resize: none;
+}
+
+.nvp-error {
+  color: var(--vnbobo-danger);
+  opacity: 1;
+  min-height: 1em;
+}
+
+/* F8.06: miniatura do momento à esquerda do slot (a variante pequena do build; some se não carregar) */
+.nvp-slot-thumb {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 44px;
+  object-fit: cover;
+  align-self: center;
+  border-radius: calc(var(--vnbobo-radius) / 2);
+  border: 1px solid var(--vnbobo-btn-border);
+}
+
+/* F8.06: páginas de 12 slots */
+.nvp-pager {
+  justify-content: center;
+  align-items: center;
+}
+
+.nvp-page {
+  min-width: 8em;
+  text-align: center;
+}
+
+/* F8.06: diálogo de confirmação (apagar, sobrescrever) — por cima da tela que o abriu */
+.nvp-confirm {
+  /* PE31: a confirmação do jogo (`confirm.ts`) mora direto na camada de interface (`.nvp-ui`, sem toque) */
+  pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: var(--vnbobo-veil-solid);
+}
+
+.nvp-confirm-box {
+  max-width: min(460px, 92vw);
+  padding: 16px 18px;
+  border-radius: var(--vnbobo-radius);
+  border: 1px solid var(--vnbobo-btn-border);
+  /* opaca: com o fundo translúcido, o texto da tela de slots atrás aparecia por dentro da caixa (F8.05) */
+  background: var(--vnbobo-screen-opaque);
+  color: var(--vnbobo-ui-fg);
+}
+
+.nvp-confirm .nvp-btn.nvp-danger {
+  border-color: var(--vnbobo-danger);
+  color: var(--vnbobo-danger);
+}

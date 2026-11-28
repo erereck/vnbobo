@@ -1,0 +1,854 @@
+{
+  "format": "novelo/1",
+  "chapter": "jogo",
+  "section": "main",
+  "slides": [
+    {
+      "id": "jogo.s1",
+      "name": "Centro",
+      "kind": "exploration",
+      "advance": {
+        "onClick": true,
+        "when": "visited(\"jogo.s2\") and visited(\"jogo.s3\")"
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "jogo.s1/1",
+          "name": "Lugar A",
+          "kind": "shape",
+          "x": 140,
+          "y": 200,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "jogo.s2"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Lugar A"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "jogo.s1/2",
+          "name": "Lugar B",
+          "kind": "shape",
+          "x": 620,
+          "y": 200,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "jogo.s3"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Lugar B"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    },
+    {
+      "id": "jogo.s2",
+      "name": "Lugar A",
+      "kind": "exploration",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "jogo.s2/1",
+          "name": "Aro",
+          "kind": "shape",
+          "x": 380,
+          "y": 150,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "name": "Placar",
+                "do": "setVar",
+                "op": "add",
+                "value": "1"
+              },
+              {
+                "do": "giveItem",
+                "item": "\"chave\"",
+                "list": "Itens"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Aro"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "jogo.s2/2",
+          "name": "Salvar",
+          "kind": "shape",
+          "x": 380,
+          "y": 260,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "save",
+                "label": "Lugar A",
+                "slot": "quick"
+              },
+              {
+                "do": "message",
+                "style": "toast",
+                "text": "Jogo salvo"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Salvar"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "jogo.s2/3",
+          "name": "Voltar",
+          "kind": "shape",
+          "x": 380,
+          "y": 400,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "jogo.s1"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Voltar"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    },
+    {
+      "id": "jogo.s3",
+      "name": "Lugar B",
+      "kind": "exploration",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "jogo.s3/1",
+          "name": "Mapa",
+          "kind": "image",
+          "x": 420,
+          "y": 150,
+          "w": 120,
+          "h": 120,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "giveItem",
+                "item": "\"mapa\"",
+                "list": "Itens"
+              }
+            ]
+          },
+          "ui": true
+        },
+        {
+          "id": "jogo.s3/2",
+          "name": "Voltar",
+          "kind": "shape",
+          "x": 380,
+          "y": 400,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "jogo.s1"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Voltar"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ],
+      "watches": [
+        {
+          "id": "w1",
+          "actions": [
+            {
+              "do": "goto",
+              "slide": "jogo.s5"
+            }
+          ],
+          "when": "Placar >= 3"
+        },
+        {
+          "id": "w2",
+          "actions": [
+            {
+              "do": "message",
+              "style": "toast",
+              "text": "Vida: {Vida}"
+            }
+          ],
+          "vars": ["Vida"]
+        }
+      ]
+    },
+    {
+      "id": "jogo.s4",
+      "name": "Reação",
+      "kind": "exploration",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "jogo.s4/1",
+          "name": "Tempo",
+          "kind": "control",
+          "x": 180,
+          "y": 40,
+          "w": 600,
+          "h": 24,
+          "control": {
+            "type": "meter",
+            "direction": "left",
+            "fill": {
+              "type": "solid",
+              "color": "#FFC000"
+            },
+            "max": "3000",
+            "radius": 6,
+            "track": {
+              "type": "solid",
+              "color": "#404040"
+            },
+            "value": "max(0, 3000 - slideTime())"
+          }
+        },
+        {
+          "id": "jogo.s4/2",
+          "name": "Alvo",
+          "kind": "shape",
+          "x": 380,
+          "y": 240,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "jogo.s5"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Alvo"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ],
+      "timers": [
+        {
+          "id": "t1",
+          "actions": [
+            {
+              "do": "goto",
+              "slide": "jogo.s6"
+            }
+          ],
+          "afterMs": 3000
+        },
+        {
+          "id": "t2",
+          "actions": [
+            {
+              "do": "message",
+              "ms": 400,
+              "style": "toast",
+              "text": "Rápido!"
+            }
+          ],
+          "afterMs": 1000,
+          "repeat": true,
+          "when": "slideTime() < 2500"
+        }
+      ]
+    },
+    {
+      "id": "jogo.s5",
+      "name": "Bônus",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "jogo.s5/1",
+          "name": "Seguir",
+          "kind": "shape",
+          "x": 380,
+          "y": 400,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "next"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Seguir"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ],
+      "showWhen": "Placar >= 3"
+    },
+    {
+      "id": "jogo.s6",
+      "name": "Falhou",
+      "kind": "system",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "hud": "hide",
+      "objects": [
+        {
+          "id": "jogo.s6/1",
+          "name": "Tentar de novo",
+          "kind": "shape",
+          "x": 380,
+          "y": 300,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "retry"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Tentar de novo"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    },
+    {
+      "id": "jogo.s7",
+      "name": "Minigame",
+      "kind": "minigame",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "hud": "show",
+      "module": {
+        "module": "heli",
+        "onLose": [
+          {
+            "do": "goto",
+            "slide": "jogo.s6"
+          }
+        ],
+        "onWin": [
+          {
+            "do": "goto",
+            "slide": "jogo.s8"
+          }
+        ]
+      },
+      "objects": []
+    },
+    {
+      "id": "jogo.s8",
+      "name": "Fim",
+      "kind": "cutscene",
+      "advance": {
+        "onClick": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": false,
+      "hud": "hide",
+      "objects": [
+        {
+          "id": "jogo.s8/1",
+          "name": "Fim",
+          "kind": "shape",
+          "x": 380,
+          "y": 400,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "next"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Fim"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ],
+      "onEnter": [
+        {
+          "do": "runScript",
+          "args": [1, "fim"],
+          "fn": "bonus",
+          "module": "heli"
+        }
+      ]
+    },
+    {
+      "id": "jogo.s9",
+      "name": "Mochila",
+      "kind": "system",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "hidden": true,
+      "objects": [
+        {
+          "id": "jogo.s9/1",
+          "name": "Casa 1",
+          "kind": "image",
+          "x": 120,
+          "y": 180,
+          "w": 200,
+          "h": 200,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          },
+          "imageExpr": "table(\"itens\", at(Itens, 0), \"imagem\")",
+          "visibleWhen": "len(Itens) > 0"
+        },
+        {
+          "id": "jogo.s9/2",
+          "name": "Casa 2",
+          "kind": "image",
+          "x": 380,
+          "y": 180,
+          "w": 200,
+          "h": 200,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          },
+          "imageExpr": "table(\"itens\", at(Itens, 1), \"imagem\")",
+          "visibleWhen": "len(Itens) > 1"
+        },
+        {
+          "id": "jogo.s9/3",
+          "name": "Casa 3",
+          "kind": "image",
+          "x": 640,
+          "y": 180,
+          "w": 200,
+          "h": 200,
+          "image": {
+            "asset": "b0bddbff73a4d537"
+          },
+          "imageExpr": "table(\"itens\", at(Itens, 2), \"imagem\")",
+          "visibleWhen": "len(Itens) > 2"
+        },
+        {
+          "id": "jogo.s9/9",
+          "name": "Voltar",
+          "kind": "shape",
+          "x": 380,
+          "y": 420,
+          "w": 200,
+          "h": 66,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "return"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Arimo",
+                    "size": 20,
+                    "text": "Voltar"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    }
+  ]
+}

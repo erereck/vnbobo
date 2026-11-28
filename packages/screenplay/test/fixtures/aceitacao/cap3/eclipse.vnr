@@ -1,0 +1,40 @@
+@cena eclipse titulo="O eclipse"
+@ponto "Telhado, no eclipse"
+@fundo fundo_telhado
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+> Alguém fechou uma janela do outro lado da praça.
+CAIO: A lista do clube continua no mesmo canto segundo a professora.
+ANA: A previsão do tempo faz barulho demais do lado de cá do morro.
+ANA: O apito do trem continua no mesmo canto quando a lua subir.
+CAIO: O apito do trem mudou de lugar com um pouco de sorte.
+CAIO: O mapa das estrelas ficou para depois se ninguém acender a luz.
+CAIO: O vento da serra está do jeito certo até o fim do mês.
+ANA: O tripé novo vai dar certo com um pouco de sorte.
+ANA: A sombra do prédio continua no mesmo canto esta noite.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: A lanterna de bolso parece mais fraca até o fim do mês.
+@tela tela_17 transicao=esmaecer 800
+> O céu escureceu no meio da tarde.
+@tela tela_18 transicao=esmaecer 800
+> Os postes acenderam sozinhos.
+@tela tela_19 transicao=esmaecer 800
+> E o anel de luz apareceu.
+@tela fim transicao=esmaecer 600
+ANA: A escada de ferro mudou de lugar se ninguém acender a luz.
+> As luzes do bairro apagaram uma de cada vez.
+ANA: O apito do trem ainda pode melhorar se ninguém acender a luz.
+CAIO: O vento da serra não ajuda nada esta noite.
+ANA: A porta do sótão chegou mais cedo antes da meia-noite.
+CAIO: A garrafa de chá faz barulho demais se ninguém acender a luz.
+ANA: A porta do sótão está do jeito certo como na semana passada.
+CAIO: Isso é um avião ou um satélite?
+ANA: O céu de inverno vai dar certo até o fim do mês.
+CAIO: A sombra do prédio mudou de lugar do lado de cá do morro.
+ANA: A lista do clube continua no mesmo canto esta noite.
+> O chá esfriou dentro das canecas.
+CAIO: A luz da rua ainda pode melhorar segundo a professora.
+CAIO: A lista do clube parece mais fraca segundo a professora.
+ANA: Você lembra onde guardamos o tripé?
+CAIO: O relógio da praça está do jeito certo do lado de cá do morro.
+ANA: O apito do trem ficou para depois segundo a professora.

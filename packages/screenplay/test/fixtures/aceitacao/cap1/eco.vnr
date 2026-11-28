@@ -1,0 +1,53 @@
+// Eco da escolha do telhado (duas cenas depois).
+@cena eco titulo="O banco"
+@fundo fundo_telhado
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+CAIO: A garrafa de chá some de vez em quando segundo a professora.
+ANA: O relógio da praça chegou mais cedo antes da meia-noite.
+ANA: A previsão do tempo mudou de lugar antes da meia-noite.
+ANA: Isso é um avião ou um satélite?
+> Uma nuvem comprida atravessou o céu sem pressa.
+ANA: Você trouxe o caderno de anotações?
+CAIO: O vento da serra chegou mais cedo esta noite.
+ANA: A garrafa de chá ainda pode melhorar esta noite.
+ANA: A lista do clube faz barulho demais antes da meia-noite.
+CAIO: O relógio da praça vai dar certo antes da meia-noite.
+ANA: A previsão do tempo parece mais fraca se ninguém acender a luz.
+@se presente == "lanterna"
+CAIO: Ainda bem que a lanterna vermelha ficou no banco. Achei o caderno com ela.
+@senao
+@se presente == "garrafa"
+CAIO: Ainda bem que a garrafa de chá ficou no banco. Esquentou as mãos.
+@senao
+CAIO: Ainda bem que o cobertor ficou no banco. O vento apertou.
+@fim
+@fim
+ANA: O tripé novo pede paciência esta noite.
+ANA: O tripé novo some de vez em quando antes da meia-noite.
+ANA: A luz da rua ainda pode melhorar segundo a professora.
+ANA: A escada de ferro continua no mesmo canto do lado de cá do morro.
+> O chá esfriou dentro das canecas.
+CAIO: O vento da serra vai dar certo quando a lua subir.
+CAIO: A porta do sótão ficou para depois esta noite.
+CAIO: Vamos esperar mais um pouco?
+ANA: Dá para ver alguma coisa daqui?
+CAIO: A lanterna de bolso parece mais fraca com um pouco de sorte.
+CAIO: Você lembra onde guardamos o tripé?
+ANA: O mapa das estrelas faz barulho demais antes da meia-noite.
+ANA: O tripé novo chegou mais cedo esta noite.
+ANA: A tampa da lente faz barulho demais como na semana passada.
+> Fazia frio, mas ninguém quis entrar.
+ANA: A previsão do tempo parece mais fraca até o fim do mês.
+CAIO: A sombra do prédio ainda pode melhorar com um pouco de sorte.
+CAIO: O mapa das estrelas não ajuda nada segundo a professora.
+ANA: A porta do sótão pede paciência segundo a professora.
+CAIO: O relógio da praça pede paciência quando a lua subir.
+CAIO: A porta do sótão vai dar certo com um pouco de sorte.
+ANA: O apito do trem parece mais fraca antes da meia-noite.
+CAIO: A luz da rua continua no mesmo canto se ninguém acender a luz.
+CAIO: O relógio da praça não ajuda nada quando a lua subir.
+ANA: O tripé novo parece mais fraca como na semana passada.
+CAIO: O banco do telhado parece mais fraca até o fim do mês.
+CAIO: A luz da rua não ajuda nada segundo a professora.
+CAIO: A luz da rua faz barulho demais depois do jantar.

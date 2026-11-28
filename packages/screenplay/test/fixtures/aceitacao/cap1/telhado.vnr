@@ -1,0 +1,70 @@
+@cena telhado titulo="O telhado"
+@ponto "Telhado"
+@fundo fundo_telhado transicao=esmaecer 600
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+> O telhado tinha um banco, um varal vazio e muito vento.
+CAIO: O banco do telhado some de vez em quando esta noite.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: O tripé novo mudou de lugar com um pouco de sorte.
+CAIO: A sombra do prédio não ajuda nada antes da meia-noite.
+CAIO: A sombra do prédio está do jeito certo se ninguém acender a luz.
+CAIO: O relógio da praça ainda pode melhorar até o fim do mês.
+ANA: A sombra do prédio mudou de lugar antes da meia-noite.
+ANA: A porta do sótão está do jeito certo quando a lua subir.
+ANA: A sombra do prédio ficou para depois esta noite.
+ANA: A luz da rua não ajuda nada antes da meia-noite.
+CAIO: A porta do sótão pede paciência se ninguém acender a luz.
+ANA: O relógio da praça não ajuda nada antes da meia-noite.
+CAIO: A garrafa de chá faz barulho demais até o fim do mês.
+CAIO: A lista do clube está do jeito certo esta noite.
+ANA: A garrafa de chá pede paciência como na semana passada.
+CAIO: O vento da serra faz barulho demais até o fim do mês.
+ANA: O vento da serra não ajuda nada quando a lua subir.
+CAIO: Vamos esperar mais um pouco?
+ANA: O banco do telhado pede paciência com um pouco de sorte.
+> Um carro passou devagar e virou a esquina.
+ANA: A previsão do tempo pede paciência quando a lua subir.
+ANA: O apito do trem mudou de lugar depois do jantar.
+ANA: A tampa da lente continua no mesmo canto se ninguém acender a luz.
+ANA: O céu de inverno ficou para depois esta noite.
+CAIO: A escada de ferro continua no mesmo canto quando a lua subir.
+CAIO: O mapa das estrelas pede paciência antes da meia-noite.
+CAIO: A previsão do tempo some de vez em quando como na semana passada.
+ANA: O banco do telhado faz barulho demais até o fim do mês.
+CAIO: A porta do sótão continua no mesmo canto se ninguém acender a luz.
+CAIO: A porta do sótão continua no mesmo canto até o fim do mês.
+ANA: Dá para ver alguma coisa daqui?
+CAIO: A lanterna de bolso não ajuda nada segundo a professora.
+> O céu ganhou um tom de azul quase preto.
+ANA: Vamos esperar mais um pouco?
+CAIO: Será que as nuvens vão embora?
+> As luzes do bairro apagaram uma de cada vez.
+ANA: Quanto tempo falta para escurecer?
+ANA: A luz da rua está do jeito certo até o fim do mês.
+ANA: A lanterna de bolso continua no mesmo canto como na semana passada.
+@tela tela_02
+> Do alto, o bairro parecia uma maquete iluminada.
+@tela fim
+CAIO: Antes de começar, o que a gente deixa pronto aqui em cima?
+@escolha rotulo="Eco: volta duas cenas depois."
+  * A lanterna vermelha. -> #lanterna {presente = "lanterna"}
+  * A garrafa de chá. -> #garrafa {presente = "garrafa"}
+  * O cobertor xadrez. -> #cobertor {presente = "cobertor"}
+#lanterna
+ANA: A lanterna vermelha não atrapalha a vista. Fica aqui no banco.
+@junta
+#garrafa
+ANA: Chá quente para depois. Fica aqui no banco.
+@junta
+#cobertor
+ANA: O cobertor fica dobrado aqui no banco.
+@junta
+CAIO: A sombra do prédio parece mais fraca como na semana passada.
+> O vento mudou de direção por alguns minutos.
+CAIO: A porta do sótão ficou para depois até o fim do mês.
+CAIO: A garrafa de chá mudou de lugar com um pouco de sorte.
+ANA: A garrafa de chá pede paciência até o fim do mês.
+ANA: O relógio da praça pede paciência quando a lua subir.
+ANA: A escada de ferro parece mais fraca com um pouco de sorte.
+CAIO: Quem ficou com a chave do sótão?

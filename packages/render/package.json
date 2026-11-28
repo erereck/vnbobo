@@ -1,0 +1,21 @@
+{
+  "name": "@vnbobo/render",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Renderizador DOM/SVG compartilhado entre player e editor.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "@vnbobo/geometry": "*",
+    "@vnbobo/fonts": "*"
+  },
+  "devDependencies": {}
+}

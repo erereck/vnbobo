@@ -1,0 +1,37 @@
+// Escolha: multidão na camada própria, tela cheia, pensamento, a mesma variável nas duas opções, ramos com @junta,
+// eco na mesma cena com @se, quem sai do palco sai DEPOIS da junção.
+@cena parque titulo="O passeio"
+@meta estado=rascunho
+@fundo fundo_parque
+@objeto imagem multidao_01 em=14%,62% alt=56% camada=multidao como=ciclistas
+@entra ANA expr=casual/neutra em=esquerda
+@entra CAIO expr=casual/serio em=direita
+> Um grupo de ciclistas passou rindo.
+@entra LIA expr=neutra em=centro
+LIA: Bom dia! Vocês viram um postal azul por aí?
+@tela ilustracao_01 transicao=esmaecer 600
+> Ana apontou para o banco perto do coreto.
+@layout pensamento
+ANA: Aquele postal estava ali desde ontem.
+@layout padrao
+ANA (sorriso): Está ali, no banco.
+@escolha rotulo="Muda o caminho da tarde."
+  * Pelo coreto. -> #coreto {passeio = "coreto"}
+  * Pela praia. -> #praia {passeio = "praia"; simpatia += 1}
+#coreto
+@meta origem=escolha escolha=passeio
+LIA (sorriso): Então vou pelo coreto também.
+@meta origem=texto
+@junta
+#praia
+@meta origem=escolha escolha=passeio
+LIA (sorriso): A praia fica linda de manhã.
+@meta origem=texto
+@junta
+@var simpatia += (passeio == "praia" ? 1 : 0)
+@tela fim transicao=esmaecer 500
+@sai LIA
+@se passeio == "praia"
+> Ana guardou a ideia de voltar à praia.
+@fim
+> O sol já estava alto.

@@ -1,0 +1,525 @@
+{
+  "format": "novelo/1",
+  "chapter": "demo",
+  "section": "main",
+  "slides": [
+    {
+      "id": "demo.s256",
+      "origin": {
+        "file": "fixture.pptx",
+        "index": 1,
+        "sldId": 256,
+        "layout": "slideLayout7.xml"
+      },
+      "name": "Título",
+      "hidden": false,
+      "kind": "system",
+      "background": {
+        "type": "solid",
+        "color": "#1F2A44"
+      },
+      "objects": [
+        {
+          "id": "demo.s256/2",
+          "name": "Logo",
+          "kind": "image",
+          "x": 380,
+          "y": 60,
+          "w": 200,
+          "h": 200,
+          "image": {
+            "asset": "b0bddbff73a4d537",
+            "crop": {
+              "l": 0,
+              "t": 0,
+              "r": 0.25,
+              "b": 0
+            },
+            "alpha": 0.9
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#FFFFFF"
+          },
+          "origin": {
+            "shapeId": 2,
+            "name": "Logo",
+            "element": "pic"
+          }
+        },
+        {
+          "id": "demo.s256/3",
+          "name": "Começar",
+          "kind": "shape",
+          "x": 380,
+          "y": 320,
+          "w": 200,
+          "h": 60,
+          "geometry": {
+            "preset": "roundRect",
+            "adjust": {
+              "adj": 16667
+            }
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "line": {
+            "width": 1.5,
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            }
+          },
+          "effects": {
+            "outerShadow": {
+              "color": "#00000066",
+              "blur": 4,
+              "dist": 3,
+              "dir": 45
+            }
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "ctr",
+            "wrap": true,
+            "autofit": "none",
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "Começar",
+                    "font": "Trebuchet MS",
+                    "size": 20,
+                    "bold": true,
+                    "color": "#FFFFFF"
+                  }
+                ]
+              }
+            ]
+          },
+          "on": {
+            "click": [
+              {
+                "do": "setVar",
+                "name": "seenIntro",
+                "op": "set",
+                "value": "true"
+              },
+              {
+                "do": "goto",
+                "slide": "demo.s257"
+              }
+            ]
+          },
+          "origin": {
+            "shapeId": 3,
+            "name": "Começar",
+            "element": "sp",
+            "macro": "PassarSld"
+          },
+          "ui": true
+        }
+      ],
+      "advance": {
+        "onClick": false
+      },
+      "bgm": null
+    },
+    {
+      "id": "demo.s257",
+      "origin": {
+        "file": "fixture.pptx",
+        "index": 2,
+        "sldId": 257
+      },
+      "hidden": false,
+      "kind": "dialogue",
+      "background": {
+        "type": "image",
+        "image": {
+          "asset": "b0bddbff73a4d537"
+        },
+        "mode": "stretch"
+      },
+      "transition": {
+        "type": "fade",
+        "ms": 100
+      },
+      "objects": [
+        {
+          "id": "demo.s257/5",
+          "name": "Caixa de fala",
+          "kind": "shape",
+          "x": 40,
+          "y": 380,
+          "w": 880,
+          "h": 130,
+          "geometry": {
+            "preset": "rect"
+          },
+          "fill": {
+            "type": "solid",
+            "color": "#00000080"
+          },
+          "text": {
+            "insets": {
+              "l": 14,
+              "t": 10,
+              "r": 14,
+              "b": 10
+            },
+            "anchor": "t",
+            "wrap": true,
+            "autofit": "none",
+            "role": "dialogue",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Ana: ",
+                    "font": "Comic Sans MS",
+                    "size": 20,
+                    "bold": true,
+                    "color": "#00B0F0"
+                  },
+                  {
+                    "text": "Isto é uma fala de teste.\nSegunda linha.",
+                    "font": "Comic Sans MS",
+                    "size": 20,
+                    "color": "#FFFFFF"
+                  }
+                ]
+              }
+            ]
+          },
+          "origin": {
+            "shapeId": 5,
+            "name": "Caixa de fala",
+            "element": "sp"
+          }
+        },
+        {
+          "id": "demo.s257/7",
+          "name": "Next",
+          "kind": "group",
+          "x": 880,
+          "y": 470,
+          "w": 40,
+          "h": 30,
+          "children": [
+            {
+              "id": "demo.s257/8",
+              "name": "Seta",
+              "kind": "shape",
+              "x": 5,
+              "y": -5,
+              "w": 30,
+              "h": 40,
+              "flipH": true,
+              "rot": 90,
+              "geometry": {
+                "preset": "notchedRightArrow"
+              },
+              "fill": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "on": {
+                "click": [
+                  {
+                    "do": "next"
+                  }
+                ]
+              },
+              "origin": {
+                "shapeId": 8,
+                "name": "Seta",
+                "element": "sp",
+                "macro": "PassarDlg"
+              },
+              "ui": true,
+              "tags": ["advance-button"]
+            }
+          ],
+          "origin": {
+            "shapeId": 7,
+            "name": "Next",
+            "element": "grpSp"
+          }
+        },
+        {
+          "id": "demo.s257/9",
+          "name": "Forma livre",
+          "kind": "shape",
+          "x": 20,
+          "y": 20,
+          "w": 100,
+          "h": 50,
+          "geometry": {
+            "custom": {
+              "paths": [
+                {
+                  "w": 200,
+                  "h": 100,
+                  "commands": [["M", 0, 100], ["L", 100, 0], ["C", 150, 0, 200, 50, 200, 100], ["Z"]]
+                }
+              ]
+            }
+          },
+          "fill": {
+            "type": "gradient",
+            "kind": "linear",
+            "angle": 90,
+            "stops": [
+              {
+                "pos": 0,
+                "color": "#FF0000"
+              },
+              {
+                "pos": 1,
+                "color": "#0000FF80"
+              }
+            ]
+          },
+          "hidden": true
+        }
+      ],
+      "timeline": {
+        "main": [
+          {
+            "trigger": "auto",
+            "effects": [
+              {
+                "id": 5,
+                "target": {
+                  "object": "demo.s257/5"
+                },
+                "class": "entr",
+                "presetId": 23,
+                "presetSubtype": 16,
+                "start": "with",
+                "delay": 0,
+                "iterate": {
+                  "type": "letter",
+                  "interval": {
+                    "fraction": 0.1
+                  }
+                },
+                "behaviors": [
+                  {
+                    "type": "set",
+                    "attr": "style.visibility",
+                    "to": "visible",
+                    "delay": 0,
+                    "dur": 1,
+                    "fill": "hold"
+                  },
+                  {
+                    "type": "anim",
+                    "attr": "ppt_w",
+                    "calc": "lin",
+                    "valueType": "num",
+                    "delay": 0,
+                    "dur": 100,
+                    "fill": "hold",
+                    "keyframes": [
+                      {
+                        "t": 0,
+                        "value": 0
+                      },
+                      {
+                        "t": 1,
+                        "value": "#ppt_w"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "anim",
+                    "attr": "ppt_h",
+                    "calc": "lin",
+                    "valueType": "num",
+                    "delay": 0,
+                    "dur": 100,
+                    "fill": "hold",
+                    "keyframes": [
+                      {
+                        "t": 0,
+                        "value": 0
+                      },
+                      {
+                        "t": 1,
+                        "value": "#ppt_h"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "build": {
+          "demo.s257/5": {
+            "animBg": true
+          }
+        }
+      },
+      "advance": {
+        "onClick": false,
+        "tapAnywhere": true,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo.s258",
+      "origin": {
+        "file": "fixture.pptx",
+        "index": 3,
+        "sldId": 258
+      },
+      "hidden": true,
+      "kind": "minigame",
+      "background": {
+        "type": "solid",
+        "color": "#000000"
+      },
+      "transition": {
+        "type": "morph",
+        "ms": 2000,
+        "msSource": "typeDefault",
+        "morph": "object"
+      },
+      "objects": [],
+      "challenge": {
+        "title": "Batalha de teste",
+        "description": "Minigame ainda não portado.",
+        "module": "battle",
+        "onWin": [
+          {
+            "do": "setVar",
+            "name": "money",
+            "op": "add",
+            "value": "200"
+          },
+          {
+            "do": "giveItem",
+            "list": "cards",
+            "item": "\"CartaA\"",
+            "max": 7,
+            "onFull": [
+              {
+                "do": "message",
+                "text": "Deck cheio!"
+              }
+            ]
+          },
+          {
+            "do": "goto",
+            "slide": "demo.s259"
+          }
+        ],
+        "onLose": [
+          {
+            "do": "gameOver"
+          }
+        ]
+      },
+      "advance": {
+        "onClick": false
+      }
+    },
+    {
+      "id": "demo.s259",
+      "origin": {
+        "file": "fixture.pptx",
+        "index": 4,
+        "sldId": 259
+      },
+      "hidden": false,
+      "kind": "cutscene",
+      "background": {
+        "type": "solid",
+        "color": "#000000"
+      },
+      "objects": [
+        {
+          "id": "demo.s259/2",
+          "name": "Fim",
+          "kind": "shape",
+          "x": 280,
+          "y": 220,
+          "w": 400,
+          "h": 100,
+          "geometry": {
+            "preset": "rect"
+          },
+          "fill": {
+            "type": "none"
+          },
+          "text": {
+            "insets": {
+              "l": 7.2,
+              "t": 3.6,
+              "r": 7.2,
+              "b": 3.6
+            },
+            "anchor": "ctr",
+            "wrap": true,
+            "autofit": "shape",
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "text": "CAPÍTULO CONCLUÍDO — {money} C",
+                    "font": "Calibri",
+                    "size": 28,
+                    "color": "#FFFFFF"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "onEnter": [
+        {
+          "do": "if",
+          "cond": "money >= 200 && has(cards, \"CartaA\")",
+          "then": [
+            {
+              "do": "save",
+              "slot": "auto"
+            }
+          ],
+          "else": [
+            {
+              "do": "message",
+              "text": "Você tem {money} C."
+            }
+          ]
+        }
+      ],
+      "advance": {
+        "onClick": false,
+        "afterMs": 3000
+      },
+      "onExit": [
+        {
+          "do": "endShow"
+        }
+      ]
+    }
+  ]
+}

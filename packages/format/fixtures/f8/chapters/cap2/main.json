@@ -1,0 +1,57 @@
+{
+  "format": "novelo/1",
+  "chapter": "cap2",
+  "section": "main",
+  "slides": [
+    {
+      "id": "cap2.s1",
+      "name": "Capítulo 2",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "endShow"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#553344"
+      },
+      "hidden": false,
+      "layout": "fala",
+      "line": {
+        "expression": "feliz",
+        "runs": [
+          {
+            "text": "Outro dia, outra conversa."
+          }
+        ],
+        "speaker": "ana"
+      },
+      "objects": [
+        {
+          "id": "cap2.s1/1",
+          "name": "Lembrança",
+          "kind": "control",
+          "x": 40,
+          "y": 40,
+          "w": 400,
+          "h": 40,
+          "control": {
+            "type": "label",
+            "style": {
+              "color": "#FFFFFF",
+              "font": "Nunito",
+              "size": 18
+            },
+            "text": "Ana lembra do parque."
+          },
+          "visibleWhen": "simpatia >= 1"
+        }
+      ]
+    }
+  ]
+}

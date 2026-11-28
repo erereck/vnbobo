@@ -1,0 +1,59 @@
+@cena chegada titulo="A chegada"
+@ponto "Portão do prédio"
+@fundo fundo_rua transicao=esmaecer 600
+> Era a primeira reunião do clube da luneta no telhado do prédio.
+@entra ANA expr=neutra em=esquerda anim=surgir
+ANA: Cheguei cedo de novo. Ninguém nunca chega na hora.
+@entra CAIO expr=serio em=direita
+CAIO: Eu cheguei. Só que estava do outro lado da rua.
+> O chá esfriou dentro das canecas.
+ANA: O banco do telhado faz barulho demais como na semana passada.
+CAIO: A previsão do tempo não ajuda nada do lado de cá do morro.
+ANA: A sombra do prédio continua no mesmo canto até o fim do mês.
+ANA: A luz da rua parece mais fraca se ninguém acender a luz.
+CAIO: O céu de inverno não ajuda nada depois do jantar.
+CAIO: A escada de ferro vai dar certo quando a lua subir.
+CAIO: A lanterna de bolso mudou de lugar depois do jantar.
+CAIO: A sombra do prédio está do jeito certo depois do jantar.
+ANA: O apito do trem pede paciência segundo a professora.
+CAIO: Dá para ver alguma coisa daqui?
+CAIO: O vento da serra ficou para depois com um pouco de sorte.
+> Fazia frio, mas ninguém quis entrar.
+ANA: O mapa das estrelas vai dar certo como na semana passada.
+ANA: A lanterna de bolso ainda pode melhorar com um pouco de sorte.
+CAIO: A lanterna de bolso vai dar certo depois do jantar.
+ANA: A lista do clube chegou mais cedo do lado de cá do morro.
+ANA: Quanto tempo falta para escurecer?
+ANA: O vento da serra está do jeito certo esta noite.
+CAIO: O vento da serra some de vez em quando antes da meia-noite.
+CAIO: O apito do trem faz barulho demais depois do jantar.
+> Uma nuvem comprida atravessou o céu sem pressa.
+ANA: A tampa da lente chegou mais cedo depois do jantar.
+ANA: A sombra do prédio está do jeito certo se ninguém acender a luz.
+> A rua foi ficando vazia, casa por casa.
+CAIO: Isso é um avião ou um satélite?
+CAIO: Você trouxe o caderno de anotações?
+CAIO: O tripé novo chegou mais cedo depois do jantar.
+CAIO: A previsão do tempo ainda pode melhorar segundo a professora.
+CAIO: O vento da serra não ajuda nada antes da meia-noite.
+CAIO: O tripé novo faz barulho demais do lado de cá do morro.
+ANA: A luz da rua continua no mesmo canto antes da meia-noite.
+ANA: A garrafa de chá não ajuda nada como na semana passada.
+CAIO: A lista do clube pede paciência esta noite.
+ANA: O apito do trem parece mais fraca como na semana passada.
+CAIO: Vamos esperar mais um pouco?
+ANA: A lanterna de bolso continua no mesmo canto com um pouco de sorte.
+CAIO: O tripé novo vai dar certo se ninguém acender a luz.
+CAIO: A previsão do tempo faz barulho demais até o fim do mês.
+CAIO: A escada de ferro some de vez em quando como na semana passada.
+ANA: Será que as nuvens vão embora?
+@tela tela_01 transicao=esmaecer 500
+> A rua inteira cabia no reflexo da vitrine da padaria.
+> As luzes do bairro apagaram uma de cada vez.
+CAIO: Você lembra onde guardamos o tripé?
+ANA: A porta do sótão está do jeito certo quando a lua subir.
+CAIO: O apito do trem continua no mesmo canto esta noite.
+CAIO: O relógio da praça ainda pode melhorar depois do jantar.
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+@tela fim transicao=esmaecer 400
+ANA: Vamos subir antes que o porteiro mude de ideia.

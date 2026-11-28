@@ -1,0 +1,9 @@
+{
+  "_leia": "Palco SINTÉTICO (pt, palco 960 × 540): as três vagas padrão.",
+  "vagas": {
+    "esquerda": { "x": 240, "olhos": 150, "alturaUtil": 400 },
+    "centro": { "x": 480, "olhos": 150, "alturaUtil": 400 },
+    "direita": { "x": 720, "olhos": 150, "alturaUtil": 400 }
+  },
+  "camadas": ["fundo", "cenario", "multidao", "personagens", "insertos", "efeitos", "tela", "interface"]
+}

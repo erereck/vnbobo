@@ -1,0 +1,18 @@
+/*
+ * R1 (F7): "Versão nova do jogo — Atualizar" no jogo (service worker novo esperando), só fora de slide de fala e sem
+ * pausa aberta (`recovery.ts`). Discreto, no alto e no centro, longe do ❚❚ e dos controles de toque; alvo ≥ 44 px.
+ */
+.nvp-version-pill {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.nvp-version-pill .nvp-btn {
+  background: var(--vnbobo-hint-bg);
+  font-size: 15px;
+  white-space: nowrap;
+}

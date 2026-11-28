@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.cache/
+local/
+package-lock.json
+packages/geometry/src/presets.data.ts
+*.generated.*

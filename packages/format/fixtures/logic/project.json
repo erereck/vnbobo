@@ -1,0 +1,145 @@
+{
+  "format": "novelo/1",
+  "id": "logica",
+  "title": "Lógica da F6 (fixture sintética)",
+  "assets": {
+    "b0bddbff73a4d537": {
+      "kind": "image",
+      "w": 4,
+      "h": 4,
+      "bytes": 118,
+      "file": "assets/b0bddbff73a4d537.png",
+      "hasAlpha": false,
+      "mime": "image/png",
+      "origin": [
+        {
+          "file": "fixture.pptx"
+        }
+      ],
+      "originalName": "quadrado.png"
+    }
+  },
+  "chapters": [
+    {
+      "id": "jogo",
+      "title": "Jogo",
+      "kind": "story",
+      "hud": {
+        "slide": "jogo.s10"
+      },
+      "onEnd": "endShow",
+      "sections": [
+        {
+          "id": "main",
+          "title": "Principal",
+          "conditional": {
+            "jogo.s5": "Placar >= 3"
+          },
+          "file": "chapters/jogo/main.json",
+          "hidden": ["jogo.s9"],
+          "slides": ["jogo.s1", "jogo.s2", "jogo.s3", "jogo.s4", "jogo.s5", "jogo.s6", "jogo.s7", "jogo.s8", "jogo.s9"]
+        },
+        {
+          "id": "hud",
+          "title": "HUD",
+          "file": "chapters/jogo/hud.json",
+          "hidden": ["jogo.s10"],
+          "slides": ["jogo.s10"]
+        }
+      ],
+      "start": "jogo.s1",
+      "watches": [
+        {
+          "id": "cw1",
+          "actions": [
+            {
+              "do": "gameOver",
+              "offerRetry": true,
+              "slide": "jogo.s6"
+            }
+          ],
+          "when": "Vida <= 0"
+        }
+      ]
+    }
+  ],
+  "characters": [],
+  "contentVersion": 1,
+  "fonts": {
+    "substitutions": {}
+  },
+  "locale": "pt-BR",
+  "modules": [
+    {
+      "id": "heli",
+      "title": "Heli (script de exemplo)",
+      "entry": "scripts/heli.ts"
+    }
+  ],
+  "player": {
+    "autosave": true,
+    "dialogueTapAdvance": true,
+    "kiosk": true,
+    "minTouchPx": 44,
+    "orientation": "landscape",
+    "pauseEverywhere": true,
+    "preload": {
+      "maxDecodedMB": 150,
+      "slidesAhead": 3
+    },
+    "reduceFlashes": false,
+    "saveSlots": 3,
+    "storyMode": false,
+    "typewriterSpeed": 1
+  },
+  "stage": {
+    "w": 960,
+    "h": 540
+  },
+  "start": "jogo.s1",
+  "tables": [
+    {
+      "id": "itens",
+      "columns": [
+        {
+          "name": "nome",
+          "type": "string"
+        },
+        {
+          "name": "imagem",
+          "type": "asset"
+        }
+      ],
+      "description": "Itens da mochila",
+      "file": "data/itens.json"
+    }
+  ],
+  "tracks": [],
+  "variables": [
+    {
+      "name": "Placar",
+      "type": "number",
+      "description": "Pontos do jogador",
+      "initial": 0,
+      "scope": "series"
+    },
+    {
+      "chapter": "jogo",
+      "name": "Vida",
+      "type": "number",
+      "description": "Vida (0 a 3)",
+      "initial": 3,
+      "scope": "chapter"
+    },
+    {
+      "name": "Itens",
+      "type": "list",
+      "description": "Mochila",
+      "initial": [],
+      "itemTable": "itens",
+      "max": 8,
+      "scope": "series"
+    }
+  ],
+  "version": "0.0.0"
+}

@@ -1,0 +1,51 @@
+@cena conversa titulo="Conversa no banco"
+@fundo fundo_praca
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+> Fazia frio, mas ninguém quis entrar.
+CAIO: Dá para ver alguma coisa daqui?
+CAIO: A porta do sótão está do jeito certo quando a lua subir.
+CAIO: O apito do trem ainda pode melhorar do lado de cá do morro.
+CAIO: A tampa da lente está do jeito certo se ninguém acender a luz.
+ANA: O apito do trem mudou de lugar depois do jantar.
+> Alguém fechou uma janela do outro lado da praça.
+ANA: O relógio da praça está do jeito certo do lado de cá do morro.
+ANA: O relógio da praça some de vez em quando até o fim do mês.
+CAIO: O relógio da praça ficou para depois como na semana passada.
+CAIO: A tampa da lente chegou mais cedo do lado de cá do morro.
+CAIO: A escada de ferro está do jeito certo segundo a professora.
+CAIO: Você lembra onde guardamos o tripé?
+CAIO: A lanterna de bolso ficou para depois se ninguém acender a luz.
+CAIO: A tampa da lente mudou de lugar segundo a professora.
+CAIO: O tripé novo está do jeito certo se ninguém acender a luz.
+ANA: A garrafa de chá some de vez em quando depois do jantar.
+> O céu ganhou um tom de azul quase preto.
+CAIO: O céu de inverno mudou de lugar segundo a professora.
+CAIO: A lista do clube mudou de lugar esta noite.
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+ANA: A porta do sótão continua no mesmo canto depois do jantar.
+ANA: O apito do trem some de vez em quando esta noite.
+ANA: A lista do clube mudou de lugar depois do jantar.
+CAIO: O banco do telhado some de vez em quando como na semana passada.
+ANA: Dá para ver alguma coisa daqui?
+> Um carro passou devagar e virou a esquina.
+CAIO: A porta do sótão mudou de lugar do lado de cá do morro.
+ANA: O tripé novo vai dar certo depois do jantar.
+CAIO: A sombra do prédio mudou de lugar quando a lua subir.
+ANA: A previsão do tempo ficou para depois esta noite.
+ANA: O tripé novo faz barulho demais do lado de cá do morro.
+CAIO: O tripé novo chegou mais cedo como na semana passada.
+ANA: Será que as nuvens vão embora?
+CAIO: A lista do clube continua no mesmo canto antes da meia-noite.
+CAIO: A lanterna de bolso vai dar certo com um pouco de sorte.
+ANA: A sombra do prédio mudou de lugar antes da meia-noite.
+ANA: O tripé novo vai dar certo esta noite.
+CAIO: A previsão do tempo mudou de lugar quando a lua subir.
+CAIO: O mapa das estrelas ainda pode melhorar do lado de cá do morro.
+ANA: O mapa das estrelas continua no mesmo canto esta noite.
+CAIO: O tripé novo chegou mais cedo antes da meia-noite.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: O céu de inverno ficou para depois antes da meia-noite.
+CAIO: O apito do trem faz barulho demais esta noite.
+ANA: O apito do trem pede paciência até o fim do mês.
+ANA: A previsão do tempo mudou de lugar quando a lua subir.

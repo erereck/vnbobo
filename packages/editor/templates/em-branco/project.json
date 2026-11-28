@@ -1,0 +1,60 @@
+{
+  "format": "novelo/1",
+  "id": "projeto",
+  "title": "Novo projeto",
+  "assets": {},
+  "chapters": [
+    {
+      "id": "cap1",
+      "title": "Capítulo 1",
+      "sections": [
+        {
+          "id": "principal",
+          "title": "Principal",
+          "file": "chapters/cap1/principal.json",
+          "slides": ["cap1.s1"]
+        }
+      ],
+      "start": "cap1.s1"
+    }
+  ],
+  "characters": [],
+  "fonts": {
+    "substitutions": {
+      "Calibri": {
+        "family": "Carlito",
+        "metricCompatible": true
+      },
+      "Comic Sans MS": {
+        "family": "Comic Relief",
+        "metricCompatible": true
+      }
+    }
+  },
+  "locale": "pt-BR",
+  "player": {
+    "autosave": true,
+    "dialogueTapAdvance": true,
+    "kiosk": true,
+    "letterboxColor": "#000000",
+    "minTouchPx": 44,
+    "orientation": "landscape",
+    "pauseEverywhere": true,
+    "preload": {
+      "maxDecodedMB": 150,
+      "slidesAhead": 3
+    },
+    "reduceFlashes": false,
+    "saveSlots": 3,
+    "storyMode": false,
+    "typewriterSpeed": 1
+  },
+  "stage": {
+    "w": 960,
+    "h": 540
+  },
+  "start": "cap1.s1",
+  "tables": [],
+  "tracks": [],
+  "variables": []
+}

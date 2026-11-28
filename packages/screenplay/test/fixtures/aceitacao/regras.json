@@ -1,0 +1,18 @@
+{
+  "_leia": "Regras de continuidade SINTÉTICAS da aceitação (inventadas). O roteiro limpo dá 0 violação; os testes plantam uma de cada.",
+  "janelas": [
+    { "imagens": ["lembranca"], "desde": "lampejo", "ate": "lampejo", "motivo": "a lembrança só aparece no lampejo" },
+    {
+      "imagens": ["tela_20"],
+      "desde": "creditos",
+      "ate": null,
+      "quando": "capitulo != 'extras'",
+      "motivo": "a foto do clube é dos créditos"
+    }
+  ],
+  "proibicoes": [{ "quando": "modo == 'memoria'", "imagens": ["caio_cansado"], "motivo": "na memória ele é criança" }],
+  "sem_espelhar": ["ana_*", "caio_*"],
+  "termos": [{ "termo": "eclipse", "desde": "fim2" }],
+  "sequencias": [{ "imagens": ["tela_12", "tela_13", "tela_14", "tela_15", "tela_16"] }],
+  "verificacoes": { "mesma_pessoa": "erro", "rosto_coberto": "aviso", "figurino": "desligada" }
+}

@@ -1,0 +1,38 @@
+// Fecho: a pergunta com "tentar de novo" (o erro volta à pergunta), uma escolha ANINHADA dentro do ramo certo, com
+// @junta próprio, e @junta manter.
+@cena quiz titulo="Onde estava o almanaque?"
+@fundo fundo_biblioteca
+@entra ANA expr=casual/neutra em=esquerda
+@entra CAIO expr=casual/serio em=direita
+@var local erros = 0
+#pergunta
+ANA: Em qual estante estava o almanaque?
+@escolha pergunta="Escolha a estante." volta="Tente outra estante."
+  * Na azul. -> #errou {palpites += "azul"}
+  * Na verde. -> #errou {palpites += "verde"}
+  * Na amarela. -> #certo {palpites += "amarela"}
+#errou
+@var erros += 1
+CAIO (casual/serio): Não pode ser. Vamos pensar de novo.
+-> #pergunta
+#certo
+@sai CAIO
+ANA (sorriso): No dicionário de capa diferente!
+@escolha
+  * Devolver o almanaque. -> #devolver {passeio = "devolver"}
+  * Levar emprestado. -> #levar {passeio = "levar"}
+#devolver
+@entra LIA expr=sorriso em=direita
+LIA: Obrigada! Ninguém achava esse almanaque.
+@junta manter
+#levar
+@entra LIA expr=neutra em=direita
+LIA: Então anote aqui o seu nome.
+@junta manter
+> A biblioteca fechou às seis em ponto.
+@se visto(#devolver)
+> Ana saiu com as mãos vazias e o dia cheio.
+@senao
+> Ana saiu com o almanaque debaixo do braço.
+@fim
+@desbloqueia extra:bonus2

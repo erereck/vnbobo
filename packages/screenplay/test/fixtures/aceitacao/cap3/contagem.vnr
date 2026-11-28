@@ -1,0 +1,52 @@
+// Contagem com template e variável de seção para tentar de novo.
+@cena contagem titulo="A contagem"
+@fundo fundo_observatorio
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+@var local tentativas = 0
+@var anotadas = 0
+@objeto imagem mapa_celeste em=50%,40% larg=34% como=mapa
+@quadro anotadas "Anotadas: {anotadas} de 3 · tentativas: {tentativas}"
+> O céu ganhou um tom de azul quase preto.
+ANA: O relógio da praça chegou mais cedo até o fim do mês.
+> A rua foi ficando vazia, casa por casa.
+ANA: O céu de inverno vai dar certo do lado de cá do morro.
+> Alguém fechou uma janela do outro lado da praça.
+ANA: O relógio da praça vai dar certo segundo a professora.
+CAIO: Quem ficou com a chave do sótão?
+CAIO: A tampa da lente faz barulho demais como na semana passada.
+#pergunta
+CAIO: Qual destas é a estrela mais brilhante da lista?
+@escolha pergunta="Escolha a estrela." volta="Tente outra vez."
+  * A estrela do norte. -> #errou_norte se !aqui(#errou_norte)
+  * A estrela da ponta. -> #certo {anotadas += 1}
+  * A estrela do meio. -> #errou_meio se !aqui(#errou_meio)
+#errou_norte
+@var tentativas += 1
+ANA: Não é essa. A do norte é bonita, mas é fraquinha.
+-> #pergunta
+#errou_meio
+@var tentativas += 1
+ANA: Não é essa. A do meio quase não aparece.
+-> #pergunta
+#certo
+ANA (sorriso): Essa mesma. Primeira anotada.
+@var anotadas += 1
+ANA: Segunda anotada: a vizinha dela.
+@var anotadas += 1
+ANA: Terceira anotada: a mais apagada do grupo.
+@quadro anotadas fim
+ANA: A garrafa de chá mudou de lugar depois do jantar.
+CAIO: O banco do telhado ficou para depois antes da meia-noite.
+ANA: A porta do sótão chegou mais cedo esta noite.
+CAIO: O relógio da praça parece mais fraca até o fim do mês.
+ANA: Você lembra onde guardamos o tripé?
+ANA: Quem ficou com a chave do sótão?
+ANA: O mapa das estrelas está do jeito certo até o fim do mês.
+CAIO: A escada de ferro parece mais fraca quando a lua subir.
+ANA: A tampa da lente faz barulho demais esta noite.
+ANA: A tampa da lente ainda pode melhorar do lado de cá do morro.
+CAIO: A sombra do prédio faz barulho demais segundo a professora.
+> O chá esfriou dentro das canecas.
+CAIO: Quanto tempo falta para escurecer?
+CAIO: O céu de inverno mudou de lugar do lado de cá do morro.

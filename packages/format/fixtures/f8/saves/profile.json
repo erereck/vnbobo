@@ -1,0 +1,19 @@
+{
+  "completedChapters": ["cap1"],
+  "flags": {
+    "conteudo_suave": true
+  },
+  "formatVersion": 1,
+  "prefs": {
+    "boxOpacity": 0.8,
+    "contentWarnings": false,
+    "fullscreen": true,
+    "highContrast": true,
+    "reduceMotion": true,
+    "reduceShake": true,
+    "vibrate": false
+  },
+  "projectId": "f8",
+  "seen": ["cap1.s1"],
+  "warningsSeen": ["cap1"]
+}

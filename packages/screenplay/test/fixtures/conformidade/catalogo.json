@@ -1,0 +1,111 @@
+{
+  "_leia": "Catálogo SINTÉTICO: os testes geram o SHA-256 (e, na CLI, as imagens) por código. Retratos com margem transparente (arteUtil) e linha dos olhos calibrada em alguns.",
+  "formato": "catalogo/0",
+  "imagens": {
+    "fundo_parque": { "arquivo": "imagens/fundo_parque.png", "largura": 1920, "altura": 1080, "alfa": false },
+    "fundo_praia": { "arquivo": "imagens/fundo_praia.png", "largura": 1920, "altura": 1080, "alfa": false },
+    "fundo_casa": { "arquivo": "imagens/fundo_casa.png", "largura": 1920, "altura": 1080, "alfa": false },
+    "fundo_estacao": { "arquivo": "imagens/fundo_estacao.png", "largura": 1920, "altura": 1080, "alfa": false },
+    "fundo_biblioteca": {
+      "arquivo": "imagens/fundo_biblioteca.png",
+      "largura": 1920,
+      "altura": 1080,
+      "alfa": false,
+      "regioes": { "estante": [200, 300, 400, 500] },
+      "luz": "dia"
+    },
+    "ilustracao_01": { "arquivo": "imagens/ilustracao_01.png", "largura": 1920, "altura": 1080, "alfa": false },
+    "ilustracao_02": { "arquivo": "imagens/ilustracao_02.png", "largura": 1920, "altura": 1080, "alfa": false },
+    "multidao_01": {
+      "arquivo": "imagens/multidao_01.png",
+      "largura": 640,
+      "altura": 900,
+      "alfa": true,
+      "arteUtil": [40, 60, 560, 840]
+    },
+    "postal_01": {
+      "arquivo": "imagens/postal_01.png",
+      "largura": 800,
+      "altura": 600,
+      "alfa": true,
+      "arteUtil": [20, 20, 760, 560]
+    },
+    "bola_01": {
+      "arquivo": "imagens/bola_01.png",
+      "largura": 300,
+      "altura": 300,
+      "alfa": true,
+      "arteUtil": [30, 30, 240, 240]
+    },
+    "brilho_01": { "arquivo": "imagens/brilho_01.png", "largura": 400, "altura": 400, "alfa": true },
+    "estrela_01": { "arquivo": "imagens/estrela_01.png", "largura": 120, "altura": 120, "alfa": true },
+    "ana_casual_neutra": {
+      "arquivo": "imagens/ana_casual_neutra.png",
+      "largura": 800,
+      "altura": 1000,
+      "alfa": true,
+      "arteUtil": [200, 100, 400, 900],
+      "olhos": 260
+    },
+    "ana_casual_sorriso": {
+      "arquivo": "imagens/ana_casual_sorriso.png",
+      "largura": 800,
+      "altura": 1000,
+      "alfa": true,
+      "arteUtil": [200, 100, 400, 900],
+      "olhos": 260
+    },
+    "ana_casual_surpresa": {
+      "arquivo": "imagens/ana_casual_surpresa.png",
+      "largura": 900,
+      "altura": 1100,
+      "alfa": true,
+      "arteUtil": [250, 150, 400, 900],
+      "olhos": 310
+    },
+    "ana_infancia_sorriso": {
+      "arquivo": "imagens/ana_infancia_sorriso.png",
+      "largura": 700,
+      "altura": 800,
+      "alfa": true,
+      "arteUtil": [150, 100, 400, 700]
+    },
+    "caio_casual_serio": {
+      "arquivo": "imagens/caio_casual_serio.png",
+      "largura": 800,
+      "altura": 1000,
+      "alfa": true,
+      "arteUtil": [180, 80, 440, 920]
+    },
+    "caio_casual_riso": {
+      "arquivo": "imagens/caio_casual_riso.png",
+      "largura": 800,
+      "altura": 1000,
+      "alfa": true,
+      "arteUtil": [180, 80, 440, 920]
+    },
+    "caio_infancia_riso": {
+      "arquivo": "imagens/caio_infancia_riso.png",
+      "largura": 700,
+      "altura": 800,
+      "alfa": true,
+      "arteUtil": [160, 120, 380, 680]
+    },
+    "lia_neutra": {
+      "arquivo": "imagens/lia_neutra.png",
+      "largura": 800,
+      "altura": 1000,
+      "alfa": true,
+      "arteUtil": [200, 90, 400, 910]
+    },
+    "lia_sorriso": {
+      "arquivo": "imagens/lia_sorriso.png",
+      "largura": 800,
+      "altura": 1000,
+      "alfa": true,
+      "arteUtil": [200, 90, 400, 910]
+    },
+    "sino": { "arquivo": "sons/sino.ogg" },
+    "tema_calmo": { "arquivo": "sons/tema_calmo.ogg" }
+  }
+}

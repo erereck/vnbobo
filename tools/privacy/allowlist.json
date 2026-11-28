@@ -1,0 +1,71 @@
+{
+  "$comment": "Lista de permissões da varredura de privacidade (PLANO_F7 L1, tools/privacy/src/allowlist.ts). Explícita e curta. accepted: autor (aceita pelo autor do projeto), padrao (padrão de uma pergunta do PLANO_F7 §5, vale até o autor responder), regra (decorre de uma regra já escrita), proposta (sugerida pelo L1: o achado CONTINUA bloqueando até o autor aceitar). Termo privado só por entryIds (HMAC com o sal de local/privacy/salt), nunca por extenso.",
+  "format": "novelo-privacy-allowlist/1",
+  "entries": [
+    {
+      "id": "titulos-dos-jogos",
+      "kinds": ["text", "file"],
+      "terms": ["sub teste", "salve a patria", "jantar"],
+      "paths": ["**"],
+      "reason": "Títulos dos jogos (não são conteúdo): docs e comentários podem citá-los.",
+      "accepted": "padrao",
+      "question": 7
+    },
+    {
+      "id": "token-canario",
+      "kinds": ["secret"],
+      "terms": ["github pat vnbobocanario sintetico 0123456789 abcdefghijklmnopqrstuvwxyz abcdefghij"],
+      "paths": ["packages/deploy/**"],
+      "reason": "Token SINTÉTICO do canário (PLANO_F7 regra 3): existe para provar que nenhum token vaza.",
+      "accepted": "regra"
+    },
+    {
+      "id": "vazamentos-plantados",
+      "kinds": ["user-path", "email"],
+      "terms": ["c users joana", "home joana", "joana silva gmail com", "fulana gmail com"],
+      "paths": ["tools/privacy/test/**"],
+      "reason": "Vazamentos SINTÉTICOS plantados nos testes da própria varredura (PLANO_F7 L1, critério (c)): uma pessoa inventada, para provar que a varredura acha caminho de usuário e e-mail.",
+      "accepted": "regra"
+    },
+    {
+      "id": "nome-do-autor",
+      "kinds": ["name"],
+      "terms": ["erick"],
+      "paths": ["**"],
+      "reason": "Nome do autor da engine (LICENSE MIT: \"Erick (EriLab)\"; os docs, o CLAUDE.md e os créditos do README o citam pelo nome). Aceito pelo Erick em 19/10/2026 (docs/DECISOES.md #22).",
+      "accepted": "autor"
+    },
+    {
+      "id": "frases-genericas-de-interface",
+      "kinds": ["text"],
+      "entryIds": ["661718f1d057", "82d7bc2232b6", "081532116664", "43650c277fc6"],
+      "paths": ["**"],
+      "reason": "Quatro frases genéricas de botão/regra (3–4 palavras) que também aparecem num slide; os docs descrevem o comportamento, não citam conteúdo. Pelo ID (HMAC), para a lista não carregar o texto. Aceito pelo Erick em 19/10/2026 (docs/DECISOES.md #22).",
+      "accepted": "autor"
+    },
+    {
+      "id": "rotulos-que-sao-palavras-comuns",
+      "kinds": ["name"],
+      "entryIds": ["7790ba7b4fc4", "62517bc9e700", "5add4066eb18"],
+      "paths": ["**"],
+      "reason": "Três rótulos de falante que são palavras comuns (comida/objeto) usadas como exemplo genérico no código e nos testes (itens de loja/ação) — não identificam pessoa. Aceito pelo Erick em 19/10/2026 (docs/DECISOES.md #22).",
+      "accepted": "autor"
+    },
+    {
+      "id": "palavra-comum-nas-fontes-extras",
+      "kinds": ["name"],
+      "entryIds": ["d841a5fd98b8"],
+      "paths": ["**"],
+      "reason": "Palavra comum do português (o \"memória\" do computador e do filtro do slide) que entrou como nome por uma fonte extra da lista privada em 30/10/2026; os 592 usos (261 arquivos) são da engine desde as primeiras fases. Mesma regra dos rótulos que são palavras comuns (docs/DECISOES.md #22). Plantão PE25–PE37; confirmar com o Erick (passar a \"autor\").",
+      "accepted": "regra"
+    },
+    {
+      "id": "licenca-gelasio",
+      "kinds": ["text"],
+      "entryIds": ["67228552677c"],
+      "paths": ["docs/DEPENDENCIAS.md"],
+      "reason": "Cabeçalho da licença OFL da fonte livre Gelasio (F8.11, DECISOES #21), citado no registro de dependências; a mesma frase está numa cópia da licença numa fonte extra da lista privada (30/10/2026). Não é conteúdo de jogo. Plantão PE25–PE37; confirmar com o Erick.",
+      "accepted": "regra"
+    }
+  ]
+}

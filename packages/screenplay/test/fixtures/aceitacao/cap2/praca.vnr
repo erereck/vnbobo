@@ -1,0 +1,72 @@
+@cena praca titulo="A praça de novo"
+@ponto "Praça"
+@fundo fundo_praca transicao=esmaecer 600
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+CAIO: A tampa da lente vai dar certo do lado de cá do morro.
+ANA: A lanterna de bolso chegou mais cedo com um pouco de sorte.
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+ANA: A garrafa de chá vai dar certo depois do jantar.
+CAIO: O céu de inverno ainda pode melhorar quando a lua subir.
+CAIO: A porta do sótão ficou para depois esta noite.
+ANA: O relógio da praça pede paciência se ninguém acender a luz.
+ANA: Quanto tempo falta para escurecer?
+ANA: Isso é um avião ou um satélite?
+CAIO: O banco do telhado some de vez em quando esta noite.
+ANA: A lanterna de bolso parece mais fraca como na semana passada.
+ANA: A previsão do tempo ficou para depois do lado de cá do morro.
+CAIO: O relógio da praça ficou para depois quando a lua subir.
+CAIO: A lista do clube some de vez em quando se ninguém acender a luz.
+ANA: O banco do telhado chegou mais cedo se ninguém acender a luz.
+ANA: O céu de inverno chegou mais cedo esta noite.
+ANA: A tampa da lente some de vez em quando esta noite.
+CAIO: A sombra do prédio pede paciência segundo a professora.
+ANA: O relógio da praça continua no mesmo canto do lado de cá do morro.
+ANA: A luz da rua ficou para depois com um pouco de sorte.
+> A rua foi ficando vazia, casa por casa.
+ANA: O céu de inverno ficou para depois antes da meia-noite.
+ANA: O banco do telhado vai dar certo depois do jantar.
+CAIO: A escada de ferro chegou mais cedo esta noite.
+CAIO: A escada de ferro ainda pode melhorar com um pouco de sorte.
+ANA: O relógio da praça ficou para depois quando a lua subir.
+ANA: O relógio da praça faz barulho demais segundo a professora.
+ANA: O céu de inverno mudou de lugar quando a lua subir.
+> O chá esfriou dentro das canecas.
+ANA: O mapa das estrelas ainda pode melhorar até o fim do mês.
+ANA: O apito do trem chegou mais cedo como na semana passada.
+ANA: A luz da rua parece mais fraca até o fim do mês.
+CAIO: O céu de inverno faz barulho demais até o fim do mês.
+ANA: A tampa da lente ficou para depois com um pouco de sorte.
+CAIO: A porta do sótão some de vez em quando depois do jantar.
+> Um carro passou devagar e virou a esquina.
+ANA: A porta do sótão chegou mais cedo até o fim do mês.
+ANA: A tampa da lente está do jeito certo como na semana passada.
+> As luzes do bairro apagaram uma de cada vez.
+ANA: Você trouxe o caderno de anotações?
+CAIO: A tampa da lente está do jeito certo como na semana passada.
+@fx estrela como=estrela_a em=20%,15% escala=0.4 anim=flutuar
+> Uma estrela solitária apareceu acima da igreja.
+@sai estrela_a
+// Mais uma ordem livre, com as funções de passagem: aqui() esconde o visto; vezes() libera a saída.
+#banco
+CAIO: Mais uma volta na praça?
+@escolha volta="Mais uma volta?" fecha-vazio -> #sai
+  * O coreto. -> #coreto se !aqui(#coreto)
+  * A fonte. -> #fonte se !aqui(#fonte)
+  * Já chega por hoje. -> #sai se vezes(#banco) > 1
+#coreto
+ANA: O coreto tem uma placa nova, pintada de verde.
+-> #banco
+#fonte
+ANA: A fonte voltou a funcionar depois de anos.
+-> #banco
+#sai
+ANA: Vamos indo, então.
+CAIO: A porta do sótão mudou de lugar como na semana passada.
+CAIO: A porta do sótão faz barulho demais esta noite.
+ANA: A luz da rua está do jeito certo esta noite.
+ANA: A luz da rua continua no mesmo canto segundo a professora.
+CAIO: A luz da rua parece mais fraca se ninguém acender a luz.
+ANA: O apito do trem vai dar certo com um pouco de sorte.
+ANA: O relógio da praça some de vez em quando segundo a professora.
+ANA: A lanterna de bolso some de vez em quando com um pouco de sorte.

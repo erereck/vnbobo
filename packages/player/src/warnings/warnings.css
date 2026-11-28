@@ -1,0 +1,23 @@
+/*
+ * F8.15 — aviso de conteúdo do capítulo (`warnings.ts`). Fundo OPACO: a cena do capítulo não aparece por trás antes
+ * de o jogador decidir. Botões ≥ 44 px (`.nvp-btn`), foco visível (`.nvp-btn:focus-visible` do style.css). Cores do
+ * tema (variáveis da F8.05).
+ */
+.nvp-screen.nvp-warning-screen {
+  background: var(--vnbobo-screen-opaque);
+  backdrop-filter: none;
+  z-index: 5;
+}
+
+.nvp-warning {
+  margin: auto;
+}
+
+.nvp-warning-text {
+  white-space: pre-wrap;
+}
+
+.nvp-warning-row {
+  flex-wrap: wrap;
+  justify-content: center;
+}

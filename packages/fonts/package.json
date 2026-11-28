@@ -1,0 +1,46 @@
+{
+  "name": "@vnbobo/fonts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tabela de substituição de fontes (livres, OFL/Apache) e localização dos arquivos woff2 (Fontsource).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "@fontsource/anton": "5.3.0",
+    "@fontsource/archivo-black": "5.3.0",
+    "@fontsource/arimo": "5.3.0",
+    "@fontsource/barlow": "5.3.0",
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/caladea": "5.3.0",
+    "@fontsource/carlito": "5.3.0",
+    "@fontsource/cascadia-mono": "5.3.0",
+    "@fontsource/chewy": "5.3.0",
+    "@fontsource/cinzel-decorative": "5.3.0",
+    "@fontsource/comic-relief": "5.3.0",
+    "@fontsource/eb-garamond": "5.3.0",
+    "@fontsource/fira-sans": "5.3.0",
+    "@fontsource/gelasio": "5.3.0",
+    "@fontsource/inconsolata": "5.3.0",
+    "@fontsource/noto-sans-symbols-2": "5.3.0",
+    "@fontsource/nunito": "5.3.0",
+    "@fontsource/open-sans": "5.3.0",
+    "@fontsource/patrick-hand": "5.3.0",
+    "@fontsource/pinyon-script": "5.3.0",
+    "@fontsource/pt-sans": "5.3.0",
+    "@fontsource/rubik": "5.3.0",
+    "@fontsource/saira-condensed": "5.3.0",
+    "@fontsource/tinos": "5.3.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.0"
+  }
+}

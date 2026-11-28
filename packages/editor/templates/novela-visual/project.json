@@ -1,0 +1,246 @@
+{
+  "format": "novelo/1",
+  "id": "novela",
+  "title": "Minha novela",
+  "assets": {},
+  "chapters": [
+    {
+      "id": "cap1",
+      "title": "Capítulo 1",
+      "kind": "story",
+      "onEnd": "endShow",
+      "sections": [
+        {
+          "id": "abertura",
+          "title": "Abertura",
+          "file": "chapters/cap1/abertura.json",
+          "slides": ["cap1.s1"]
+        },
+        {
+          "id": "cenas",
+          "title": "Cenas",
+          "file": "chapters/cap1/cenas.json",
+          "slides": ["cap1.s2", "cap1.s3", "cap1.s4", "cap1.s5"]
+        }
+      ],
+      "start": "cap1.s1"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ana",
+      "name": "Ana",
+      "color": "#D2486C"
+    },
+    {
+      "id": "beto",
+      "name": "Beto",
+      "color": "#2F78BE"
+    }
+  ],
+  "cover": {
+    "slide": "cap1.s1"
+  },
+  "description": "Uma novela visual feita no VNbobo.",
+  "fonts": {
+    "substitutions": {
+      "Calibri": {
+        "family": "Carlito",
+        "metricCompatible": true
+      },
+      "Comic Relief": {
+        "family": "Comic Relief",
+        "metricCompatible": true
+      },
+      "Comic Sans MS": {
+        "family": "Comic Relief",
+        "metricCompatible": true
+      }
+    }
+  },
+  "layouts": [
+    {
+      "id": "fala",
+      "name": "Caixa padrão",
+      "behavior": "adv",
+      "objects": [
+        {
+          "id": "layout:fala/1",
+          "name": "Caixa de fala",
+          "kind": "shape",
+          "x": 40,
+          "y": 360,
+          "w": 880,
+          "h": 150,
+          "fill": {
+            "type": "solid",
+            "color": "#FFFFFFEB"
+          },
+          "geometry": {
+            "adjust": {
+              "adj": 10000
+            },
+            "preset": "roundRect"
+          },
+          "line": {
+            "fill": {
+              "type": "solid",
+              "color": "#555555"
+            },
+            "width": 3
+          }
+        },
+        {
+          "id": "layout:fala/2",
+          "name": "Texto",
+          "kind": "shape",
+          "x": 40,
+          "y": 360,
+          "w": 880,
+          "h": 150,
+          "fill": {
+            "type": "none"
+          },
+          "geometry": {
+            "preset": "rect"
+          },
+          "text": {
+            "anchor": "t",
+            "autofit": "normal",
+            "insets": {
+              "b": 14,
+              "l": 22,
+              "r": 50,
+              "t": 26
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "color": "#222222",
+                    "font": "Comic Relief",
+                    "size": 24,
+                    "text": "Texto da fala"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          }
+        },
+        {
+          "id": "layout:fala/3",
+          "name": "Nome",
+          "kind": "shape",
+          "x": 64,
+          "y": 336,
+          "w": 190,
+          "h": 44,
+          "fill": {
+            "type": "solid",
+            "color": "#555555"
+          },
+          "geometry": {
+            "adjust": {
+              "adj": 30000
+            },
+            "preset": "roundRect"
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#FFFFFF",
+                    "font": "Comic Relief",
+                    "size": 22,
+                    "text": "Nome"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          }
+        },
+        {
+          "id": "layout:fala/4",
+          "name": "Avançar",
+          "kind": "shape",
+          "x": 878,
+          "y": 466,
+          "w": 26,
+          "h": 30,
+          "rot": 90,
+          "fill": {
+            "type": "solid",
+            "color": "#555555"
+          },
+          "geometry": {
+            "preset": "triangle"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "object": "layout:fala/2",
+          "role": "dialogue"
+        },
+        {
+          "object": "layout:fala/1",
+          "role": "box",
+          "tint": "line"
+        },
+        {
+          "object": "layout:fala/3",
+          "role": "speaker",
+          "tint": "fill"
+        },
+        {
+          "object": "layout:fala/4",
+          "role": "advance",
+          "tint": "fill"
+        }
+      ],
+      "typewriter": {
+        "letterMs": 35
+      }
+    }
+  ],
+  "locale": "pt-BR",
+  "player": {
+    "autosave": true,
+    "dialogueTapAdvance": true,
+    "kiosk": true,
+    "letterboxColor": "#000000",
+    "minTouchPx": 44,
+    "orientation": "landscape",
+    "pauseEverywhere": true,
+    "preload": {
+      "maxDecodedMB": 150,
+      "slidesAhead": 3
+    },
+    "reduceFlashes": false,
+    "saveSlots": 3,
+    "storyMode": false,
+    "typewriterSpeed": 1
+  },
+  "stage": {
+    "w": 960,
+    "h": 540
+  },
+  "start": "cap1.s1",
+  "tables": [],
+  "tracks": [],
+  "variables": [],
+  "version": "0.1.0"
+}

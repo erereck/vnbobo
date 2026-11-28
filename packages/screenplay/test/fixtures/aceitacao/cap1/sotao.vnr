@@ -1,0 +1,50 @@
+// Exploração: quatro pontos clicáveis sobre regiões nomeadas do fundo, a saída e o contador.
+@cena sotao titulo="O sótão"
+@ponto "Sótão"
+@fundo fundo_observatorio transicao=esmaecer 600
+@entra ANA expr=neutra em=esquerda
+ANA: O sótão guarda as coisas antigas do clube.
+CAIO: A sombra do prédio mudou de lugar até o fim do mês.
+ANA: A previsão do tempo pede paciência antes da meia-noite.
+CAIO: A garrafa de chá parece mais fraca com um pouco de sorte.
+ANA: A escada de ferro parece mais fraca do lado de cá do morro.
+ANA: A lanterna de bolso some de vez em quando depois do jantar.
+CAIO: O mapa das estrelas não ajuda nada esta noite.
+CAIO: A previsão do tempo parece mais fraca até o fim do mês.
+CAIO: O vento da serra faz barulho demais esta noite.
+CAIO: A porta do sótão pede paciência se ninguém acender a luz.
+CAIO: A previsão do tempo some de vez em quando quando a lua subir.
+CAIO: A luz da rua faz barulho demais se ninguém acender a luz.
+ANA: A luz da rua está do jeito certo quando a lua subir.
+ANA: A lanterna de bolso vai dar certo segundo a professora.
+ANA: O céu de inverno pede paciência como na semana passada.
+#menu
+@alvo fundo_observatorio:luneta -> #luneta rotulo="Luneta"
+@alvo fundo_observatorio:mapa -> #mapa rotulo="Mapa"
+@alvo fundo_observatorio:relogio -> #relogio rotulo="Relógio"
+@alvo fundo_observatorio:janela -> #janela rotulo="Janela"
+@alvo sair -> #saida rotulo="Descer"
+@alvo contador
+> O que examinar?
+#luneta
+ANA: A luneta velha ainda tem a lente inteira.
+-> #menu
+#mapa
+ANA: O mapa das estrelas tem anotações a lápis nas bordas.
+-> #menu
+#relogio
+ANA: O relógio de parede parou às três e quinze.
+-> #menu
+#janela
+ANA: Pela janela redonda dá para ver a caixa-d'água.
+-> #menu
+#saida
+ANA: Já vi o bastante por hoje.
+CAIO: O céu de inverno some de vez em quando esta noite.
+ANA: A lanterna de bolso pede paciência como na semana passada.
+> Alguém fechou uma janela do outro lado da praça.
+ANA: Dá para ver alguma coisa daqui?
+ANA: O banco do telhado parece mais fraca até o fim do mês.
+ANA: O apito do trem chegou mais cedo como na semana passada.
+ANA: O vento da serra continua no mesmo canto até o fim do mês.
+ANA: A sombra do prédio faz barulho demais como na semana passada.

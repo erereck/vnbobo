@@ -1,0 +1,32 @@
+{
+  "name": "@vnbobo/importer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Importador .pptx/.pptm para o formato novelo/1 (Node).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./src/worker.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "@vnbobo/geometry": "*",
+    "@vnbobo/fonts": "*",
+    "cfb": "1.2.2",
+    "fflate": "0.8.3",
+    "saxes": "6.0.0",
+    "@vnbobo/assets": "*"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.0",
+    "vite": "8.3.4"
+  }
+}

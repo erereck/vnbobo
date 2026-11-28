@@ -1,0 +1,46 @@
+// Dois tremores e um clarão.
+@cena obra titulo="A obra"
+@fundo fundo_rua
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+ANA: A lista do clube não ajuda nada do lado de cá do morro.
+ANA: O céu de inverno vai dar certo segundo a professora.
+ANA: A lista do clube pede paciência depois do jantar.
+> O chá esfriou dentro das canecas.
+CAIO: A lista do clube faz barulho demais esta noite.
+CAIO: Vamos esperar mais um pouco?
+ANA: A lista do clube chegou mais cedo com um pouco de sorte.
+CAIO: O banco do telhado não ajuda nada até o fim do mês.
+CAIO: A sombra do prédio ficou para depois segundo a professora.
+CAIO: O céu de inverno chegou mais cedo quando a lua subir.
+ANA: A porta do sótão está do jeito certo quando a lua subir.
+ANA: A escada de ferro parece mais fraca antes da meia-noite.
+> A rua foi ficando vazia, casa por casa.
+> Alguém fechou uma janela do outro lado da praça.
+CAIO: O banco do telhado faz barulho demais esta noite.
+CAIO: O céu de inverno parece mais fraca do lado de cá do morro.
+CAIO: O apito do trem está do jeito certo se ninguém acender a luz.
+@tremor forte
+> Uma britadeira começou a trabalhar do outro lado da rua.
+@fx clarao como=clarao_b em=30%,30% escala=0.8 anim=piscar intensidade=flash
+> Uma solda acendeu e apagou na obra.
+@sai clarao_b
+@tremor leve
+ANA: Hoje não dá para pensar aqui.
+ANA: O tripé novo vai dar certo até o fim do mês.
+CAIO: Será que as nuvens vão embora?
+ANA: Será que as nuvens vão embora?
+CAIO: A luz da rua vai dar certo esta noite.
+ANA: A escada de ferro some de vez em quando até o fim do mês.
+> Um carro passou devagar e virou a esquina.
+CAIO: O apito do trem ainda pode melhorar segundo a professora.
+CAIO: O banco do telhado ficou para depois do lado de cá do morro.
+ANA: A lanterna de bolso parece mais fraca como na semana passada.
+CAIO: Você lembra onde guardamos o tripé?
+CAIO: O banco do telhado está do jeito certo esta noite.
+ANA: O banco do telhado some de vez em quando até o fim do mês.
+ANA: A escada de ferro some de vez em quando como na semana passada.
+> O céu ganhou um tom de azul quase preto.
+ANA: Isso é um avião ou um satélite?
+CAIO: O apito do trem faz barulho demais segundo a professora.
+CAIO: A lista do clube continua no mesmo canto quando a lua subir.

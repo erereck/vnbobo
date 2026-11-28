@@ -1,0 +1,1341 @@
+{
+  "cap1/abertura.vnr": [
+    {
+      "l": 3,
+      "t": "@cena",
+      "pos": ["abertura"],
+      "attrs": {
+        "titulo": "A manhã no parque"
+      }
+    },
+    {
+      "l": 4,
+      "t": "@meta",
+      "attrs": {
+        "fonte": "rascunho 1",
+        "estado": "rascunho"
+      }
+    },
+    {
+      "l": 5,
+      "t": "@modo",
+      "pos": ["presente"]
+    },
+    {
+      "l": 6,
+      "t": "@estado",
+      "attrs": {
+        "maleta": "fechada"
+      }
+    },
+    {
+      "l": 7,
+      "t": "@ponto",
+      "pos": [
+        {
+          "texto": "Portão do parque"
+        }
+      ]
+    },
+    {
+      "l": 8,
+      "t": "@musica",
+      "pos": ["tema_calmo"]
+    },
+    {
+      "l": 9,
+      "t": "@fundo",
+      "pos": ["fundo_parque", "800"],
+      "attrs": {
+        "transicao": "esmaecer"
+      }
+    },
+    {
+      "l": 10,
+      "t": "narracao",
+      "texto": "O parque abria às sete, e às sete e um já tinha gente correndo."
+    },
+    {
+      "l": 11,
+      "t": "@entra",
+      "pos": ["ANA"],
+      "attrs": {
+        "expr": "casual/surpresa",
+        "em": "esquerda",
+        "anim": "surgir"
+      }
+    },
+    {
+      "l": 12,
+      "t": "narracao",
+      "texto": "Ana tinha chegado cedo demais.",
+      "ancora": "cedo"
+    },
+    {
+      "l": 13,
+      "t": "fala",
+      "cod": "CAIO",
+      "expr": "casual/serio",
+      "texto": "Achei que você ia dormir até tarde."
+    },
+    {
+      "l": 14,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "expr": "casual/riso",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 15,
+      "t": "narracao",
+      "texto": "Caio vinha com dois copos de suco na mão."
+    },
+    {
+      "l": 16,
+      "t": "@expr",
+      "pos": ["ANA", "neutra"]
+    },
+    {
+      "l": 17,
+      "t": "fala",
+      "cod": "ANA",
+      "texto": "Que horas são?"
+    },
+    {
+      "l": 18,
+      "t": "@nome",
+      "pos": [
+        "CAIO",
+        {
+          "texto": "???"
+        }
+      ]
+    },
+    {
+      "l": 19,
+      "t": "fala",
+      "cod": "CAIO",
+      "marcas": ["sem-retrato"],
+      "texto": "Hora de aproveitar o dia."
+    },
+    {
+      "l": 20,
+      "t": "@nome",
+      "pos": ["CAIO", "padrao"]
+    },
+    {
+      "l": 21,
+      "t": "@som",
+      "pos": ["sino"]
+    },
+    {
+      "l": 22,
+      "t": "fala",
+      "cod": "CAIO",
+      "texto": "O sino da capela acabou de tocar."
+    }
+  ],
+  "cap1/parque.vnr": [
+    {
+      "l": 3,
+      "t": "@cena",
+      "pos": ["parque"],
+      "attrs": {
+        "titulo": "O passeio"
+      }
+    },
+    {
+      "l": 4,
+      "t": "@meta",
+      "attrs": {
+        "estado": "rascunho"
+      }
+    },
+    {
+      "l": 5,
+      "t": "@fundo",
+      "pos": ["fundo_parque"]
+    },
+    {
+      "l": 6,
+      "t": "@objeto",
+      "pos": ["imagem", "multidao_01"],
+      "attrs": {
+        "em": "14%,62%",
+        "alt": "56%",
+        "camada": "multidao",
+        "como": "ciclistas"
+      }
+    },
+    {
+      "l": 7,
+      "t": "@entra",
+      "pos": ["ANA"],
+      "attrs": {
+        "expr": "casual/neutra",
+        "em": "esquerda"
+      }
+    },
+    {
+      "l": 8,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "expr": "casual/serio",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 9,
+      "t": "narracao",
+      "texto": "Um grupo de ciclistas passou rindo."
+    },
+    {
+      "l": 10,
+      "t": "@entra",
+      "pos": ["LIA"],
+      "attrs": {
+        "expr": "neutra",
+        "em": "centro"
+      }
+    },
+    {
+      "l": 11,
+      "t": "fala",
+      "cod": "LIA",
+      "texto": "Bom dia! Vocês viram um postal azul por aí?"
+    },
+    {
+      "l": 12,
+      "t": "@tela",
+      "pos": ["ilustracao_01", "600"],
+      "attrs": {
+        "transicao": "esmaecer"
+      }
+    },
+    {
+      "l": 13,
+      "t": "narracao",
+      "texto": "Ana apontou para o banco perto do coreto."
+    },
+    {
+      "l": 14,
+      "t": "@layout",
+      "pos": ["pensamento"]
+    },
+    {
+      "l": 15,
+      "t": "fala",
+      "cod": "ANA",
+      "texto": "Aquele postal estava ali desde ontem."
+    },
+    {
+      "l": 16,
+      "t": "@layout",
+      "pos": ["padrao"]
+    },
+    {
+      "l": 17,
+      "t": "fala",
+      "cod": "ANA",
+      "expr": "sorriso",
+      "texto": "Está ali, no banco."
+    },
+    {
+      "l": 18,
+      "t": "@escolha",
+      "attrs": {
+        "rotulo": "Muda o caminho da tarde."
+      }
+    },
+    {
+      "l": 19,
+      "t": "opcao",
+      "texto": "Pelo coreto.",
+      "alvo": "#coreto",
+      "atrib": ["passeio = \"coreto\""]
+    },
+    {
+      "l": 20,
+      "t": "opcao",
+      "texto": "Pela praia.",
+      "alvo": "#praia",
+      "atrib": ["passeio = \"praia\"", "simpatia += 1"]
+    },
+    {
+      "l": 21,
+      "t": "rotulo",
+      "nome": "coreto"
+    },
+    {
+      "l": 22,
+      "t": "@meta",
+      "attrs": {
+        "origem": "escolha",
+        "escolha": "passeio"
+      }
+    },
+    {
+      "l": 23,
+      "t": "fala",
+      "cod": "LIA",
+      "expr": "sorriso",
+      "texto": "Então vou pelo coreto também."
+    },
+    {
+      "l": 24,
+      "t": "@meta",
+      "attrs": {
+        "origem": "texto"
+      }
+    },
+    {
+      "l": 25,
+      "t": "@junta"
+    },
+    {
+      "l": 26,
+      "t": "rotulo",
+      "nome": "praia"
+    },
+    {
+      "l": 27,
+      "t": "@meta",
+      "attrs": {
+        "origem": "escolha",
+        "escolha": "passeio"
+      }
+    },
+    {
+      "l": 28,
+      "t": "fala",
+      "cod": "LIA",
+      "expr": "sorriso",
+      "texto": "A praia fica linda de manhã."
+    },
+    {
+      "l": 29,
+      "t": "@meta",
+      "attrs": {
+        "origem": "texto"
+      }
+    },
+    {
+      "l": 30,
+      "t": "@junta"
+    },
+    {
+      "l": 31,
+      "t": "@var",
+      "pos": [
+        "simpatia",
+        "+=",
+        "(passeio",
+        "==",
+        {
+          "texto": "praia"
+        },
+        "?",
+        "1",
+        ":",
+        "0)"
+      ]
+    },
+    {
+      "l": 32,
+      "t": "@tela",
+      "pos": ["fim", "500"],
+      "attrs": {
+        "transicao": "esmaecer"
+      }
+    },
+    {
+      "l": 33,
+      "t": "@sai",
+      "pos": ["LIA"]
+    },
+    {
+      "l": 34,
+      "t": "@se",
+      "pos": [
+        "passeio",
+        "==",
+        {
+          "texto": "praia"
+        }
+      ]
+    },
+    {
+      "l": 35,
+      "t": "narracao",
+      "texto": "Ana guardou a ideia de voltar à praia."
+    },
+    {
+      "l": 36,
+      "t": "@fim"
+    },
+    {
+      "l": 37,
+      "t": "narracao",
+      "texto": "O sol já estava alto."
+    }
+  ],
+  "cap1/recado.vnr": [
+    {
+      "l": 3,
+      "t": "@cena",
+      "pos": ["recado"],
+      "attrs": {
+        "titulo": "O recado"
+      }
+    },
+    {
+      "l": 4,
+      "t": "@meta",
+      "attrs": {
+        "origem": "ligacao",
+        "extra": "bonus1",
+        "estado": "rascunho"
+      }
+    },
+    {
+      "l": 5,
+      "t": "@fundo",
+      "pos": ["fundo_casa", "600"],
+      "attrs": {
+        "transicao": "esmaecer"
+      }
+    },
+    {
+      "l": 6,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "expr": "casual/serio",
+        "em": "esquerda"
+      }
+    },
+    {
+      "l": 7,
+      "t": "@entra",
+      "pos": ["ANA"],
+      "attrs": {
+        "expr": "casual/neutra",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 8,
+      "t": "fala",
+      "cod": "CAIO",
+      "texto": "Tinha um recado preso na geladeira."
+    },
+    {
+      "l": 9,
+      "t": "@objeto",
+      "pos": ["imagem", "postal_01"],
+      "attrs": {
+        "em": "50%,40%",
+        "larg": "26%",
+        "como": "postal"
+      }
+    },
+    {
+      "l": 10,
+      "t": "@objeto",
+      "pos": [
+        "texto",
+        {
+          "texto": "Volto às seis. Reguem as plantas da varanda."
+        }
+      ],
+      "attrs": {
+        "em": "50%,40%,20%,28%",
+        "estilo": "documento",
+        "como": "texto_postal"
+      }
+    },
+    {
+      "l": 11,
+      "t": "fala",
+      "cod": "ANA",
+      "expr": "sorriso",
+      "texto": "Então as plantas são com a gente."
+    },
+    {
+      "l": 12,
+      "t": "@sai",
+      "pos": ["texto_postal"]
+    },
+    {
+      "l": 13,
+      "t": "@sai",
+      "pos": ["postal"]
+    },
+    {
+      "l": 14,
+      "t": "@fx",
+      "pos": ["brilho_01"],
+      "attrs": {
+        "como": "brilho",
+        "em": "70%,30%",
+        "escala": "0.5",
+        "opacidade": "0.8",
+        "anim": "pulsar",
+        "intensidade": "flash"
+      }
+    },
+    {
+      "l": 15,
+      "t": "@fx",
+      "pos": ["estrela_01"],
+      "attrs": {
+        "como": "estrela_a",
+        "em": "30%,20%",
+        "escala": "0.4",
+        "anim": "flutuar"
+      }
+    },
+    {
+      "l": 16,
+      "t": "@fx",
+      "pos": ["estrela_01"],
+      "attrs": {
+        "como": "estrela_b",
+        "em": "40%,26%",
+        "escala": "0.3",
+        "rot": "-8",
+        "anim": "flutuar"
+      }
+    },
+    {
+      "l": 17,
+      "t": "@fx",
+      "pos": ["estrela_01"],
+      "attrs": {
+        "como": "estrela_c",
+        "em": "52%,18%",
+        "escala": "0.35",
+        "opacidade": "0.7",
+        "anim": "flutuar"
+      }
+    },
+    {
+      "l": 18,
+      "t": "narracao",
+      "texto": "Lá fora, as primeiras estrelas apareciam."
+    },
+    {
+      "l": 19,
+      "t": "@sai",
+      "pos": ["brilho"]
+    },
+    {
+      "l": 20,
+      "t": "@sai",
+      "pos": ["estrela_a"]
+    },
+    {
+      "l": 21,
+      "t": "@sai",
+      "pos": ["estrela_b"]
+    },
+    {
+      "l": 22,
+      "t": "@sai",
+      "pos": ["estrela_c"]
+    },
+    {
+      "l": 23,
+      "t": "@desbloqueia",
+      "pos": ["extra:bonus1"]
+    },
+    {
+      "l": 24,
+      "t": "@botao",
+      "pos": [
+        {
+          "texto": "Pausa"
+        }
+      ],
+      "attrs": {
+        "em": "85%,12%",
+        "acao": "menu:pausa",
+        "como": "pausa"
+      }
+    },
+    {
+      "l": 25,
+      "t": "narracao",
+      "texto": "Fim do primeiro dia."
+    }
+  ],
+  "cap2/estacao.vnr": [
+    {
+      "l": 3,
+      "t": "@cena",
+      "pos": ["estacao"],
+      "attrs": {
+        "titulo": "A estação"
+      }
+    },
+    {
+      "l": 4,
+      "t": "@meta",
+      "attrs": {
+        "adaptacao": "nenhuma",
+        "origem": "adaptada",
+        "estado": "rascunho"
+      }
+    },
+    {
+      "l": 5,
+      "t": "@estado",
+      "attrs": {
+        "maleta": "fechada"
+      }
+    },
+    {
+      "l": 6,
+      "t": "@fundo",
+      "pos": ["fundo_estacao", "600"],
+      "attrs": {
+        "transicao": "esmaecer"
+      }
+    },
+    {
+      "l": 7,
+      "t": "narracao",
+      "texto": "O trem das nove estava atrasado."
+    },
+    {
+      "l": 8,
+      "t": "@entra",
+      "pos": ["ANA", "espelhar"],
+      "attrs": {
+        "expr": "casual/neutra",
+        "em": "centro"
+      }
+    },
+    {
+      "l": 9,
+      "t": "narracao",
+      "texto": "Ana olhava o relógio a cada minuto."
+    },
+    {
+      "l": 10,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "expr": "casual/serio",
+        "em": "longe"
+      }
+    },
+    {
+      "l": 11,
+      "t": "fala",
+      "cod": "CAIO",
+      "texto": "Ana! Aqui!"
+    },
+    {
+      "l": 12,
+      "t": "@tremor",
+      "pos": ["medio"]
+    },
+    {
+      "l": 13,
+      "t": "narracao",
+      "texto": "O trem entrou na estação fazendo o chão tremer."
+    },
+    {
+      "l": 14,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "em": "direita"
+      }
+    },
+    {
+      "l": 15,
+      "t": "@tremor",
+      "pos": ["CAIO", "leve"]
+    },
+    {
+      "l": 16,
+      "t": "fala",
+      "cod": "CAIO",
+      "expr": "riso",
+      "texto": "Quase perdi o trem!"
+    },
+    {
+      "l": 17,
+      "t": "@estado",
+      "attrs": {
+        "maleta": "aberta"
+      }
+    },
+    {
+      "l": 18,
+      "t": "narracao",
+      "texto": "Ana abriu a maleta e tirou o postal."
+    },
+    {
+      "l": 19,
+      "t": "@layout",
+      "pos": ["nvl"]
+    },
+    {
+      "l": 20,
+      "t": "narracao",
+      "texto": "Na viagem, ela escreveu tudo o que lembrava."
+    },
+    {
+      "l": 21,
+      "t": "narracao",
+      "texto": "Cada detalhe da praia, cada nome."
+    },
+    {
+      "l": 22,
+      "t": "@limpa"
+    },
+    {
+      "l": 23,
+      "t": "narracao",
+      "texto": "Página nova: a cidade chegando."
+    },
+    {
+      "l": 24,
+      "t": "@layout",
+      "pos": ["balao"],
+      "attrs": {
+        "ancora": "CAIO"
+      }
+    },
+    {
+      "l": 25,
+      "t": "fala",
+      "cod": "CAIO",
+      "texto": "Chegamos!"
+    },
+    {
+      "l": 26,
+      "t": "@layout",
+      "pos": ["padrao"]
+    }
+  ],
+  "cap2/lembranca.vnr": [
+    {
+      "l": 3,
+      "t": "@cena",
+      "pos": ["lembranca"],
+      "attrs": {
+        "titulo": "Muito antes"
+      }
+    },
+    {
+      "l": 4,
+      "t": "@meta",
+      "attrs": {
+        "fonte": "rascunho 2",
+        "estado": "rascunho"
+      }
+    },
+    {
+      "l": 5,
+      "t": "@modo",
+      "pos": ["memoria"]
+    },
+    {
+      "l": 6,
+      "t": "@fundo",
+      "pos": ["fundo_praia", "1200"],
+      "attrs": {
+        "transicao": "esmaecer-preto"
+      }
+    },
+    {
+      "l": 7,
+      "t": "narracao",
+      "texto": "Muito antes daquela manhã."
+    },
+    {
+      "l": 8,
+      "t": "@entra",
+      "pos": ["ANA"],
+      "attrs": {
+        "expr": "infancia/sorriso",
+        "em": "esquerda"
+      }
+    },
+    {
+      "l": 9,
+      "t": "@objeto",
+      "pos": ["imagem", "bola_01"],
+      "attrs": {
+        "em": "26%,70%,8%,14%",
+        "de": "ANA",
+        "como": "bola"
+      }
+    },
+    {
+      "l": 10,
+      "t": "narracao",
+      "texto": "Ana corria pela areia atrás de uma bola listrada."
+    },
+    {
+      "l": 11,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "expr": "infancia/riso",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 12,
+      "t": "fala",
+      "cod": "CAIO",
+      "texto": "Joga pra cá!"
+    },
+    {
+      "l": 13,
+      "t": "@sai",
+      "pos": ["bola"]
+    },
+    {
+      "l": 14,
+      "t": "@tela",
+      "pos": ["ilustracao_02", "600"],
+      "attrs": {
+        "transicao": "esmaecer"
+      }
+    },
+    {
+      "l": 15,
+      "t": "narracao",
+      "texto": "Os dois riram até a maré subir."
+    },
+    {
+      "l": 16,
+      "t": "@tela",
+      "pos": ["fim", "1000"],
+      "attrs": {
+        "transicao": "esmaecer-preto"
+      }
+    },
+    {
+      "l": 17,
+      "t": "@sai",
+      "pos": ["ANA"]
+    },
+    {
+      "l": 18,
+      "t": "@sai",
+      "pos": ["CAIO"]
+    },
+    {
+      "l": 19,
+      "t": "@fundo",
+      "attrs": {
+        "cor": "#101820"
+      }
+    },
+    {
+      "l": 20,
+      "t": "narracao",
+      "texto": "Naquele verão, a família de Caio mudou de cidade."
+    },
+    {
+      "l": 21,
+      "t": "@clique"
+    },
+    {
+      "l": 22,
+      "t": "@parada"
+    },
+    {
+      "l": 23,
+      "t": "narracao",
+      "texto": "E as férias nunca mais foram iguais."
+    },
+    {
+      "l": 24,
+      "t": "@segura",
+      "pos": ["1500"]
+    },
+    {
+      "l": 25,
+      "t": "narracao",
+      "texto": "Até hoje."
+    }
+  ],
+  "cap3/biblioteca.vnr": [
+    {
+      "l": 3,
+      "t": "@cena",
+      "pos": ["biblioteca"],
+      "attrs": {
+        "titulo": "A biblioteca"
+      }
+    },
+    {
+      "l": 4,
+      "t": "@estado",
+      "attrs": {
+        "maleta": "aberta"
+      }
+    },
+    {
+      "l": 5,
+      "t": "@fundo",
+      "pos": ["fundo_biblioteca", "600"],
+      "attrs": {
+        "transicao": "esmaecer"
+      }
+    },
+    {
+      "l": 6,
+      "t": "@entra",
+      "pos": ["ANA"],
+      "attrs": {
+        "expr": "casual/neutra",
+        "em": "esquerda"
+      }
+    },
+    {
+      "l": 7,
+      "t": "@entra",
+      "pos": ["LIA"],
+      "attrs": {
+        "expr": "neutra",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 8,
+      "t": "@objeto",
+      "pos": [
+        "texto",
+        {
+          "texto": "SILÊNCIO, POR FAVOR"
+        }
+      ],
+      "attrs": {
+        "em": "50%,12%,30%,10%",
+        "estilo": "lousa",
+        "como": "aviso"
+      }
+    },
+    {
+      "l": 9,
+      "t": "fala",
+      "cod": "LIA",
+      "texto": "O almanaque que vocês procuram está numa destas estantes."
+    },
+    {
+      "l": 10,
+      "t": "@sai",
+      "pos": ["aviso"]
+    },
+    {
+      "l": 11,
+      "t": "@var",
+      "pos": ["visitadas", "=", "[]"]
+    },
+    {
+      "l": 12,
+      "t": "@var",
+      "pos": ["palpites", "=", "[]"]
+    },
+    {
+      "l": 13,
+      "t": "rotulo",
+      "nome": "hub"
+    },
+    {
+      "l": 14,
+      "t": "@se",
+      "pos": ["len(visitadas)", "==", "3"]
+    },
+    {
+      "l": 15,
+      "t": "salto",
+      "alvo": "quiz#pergunta"
+    },
+    {
+      "l": 16,
+      "t": "@fim"
+    },
+    {
+      "l": 17,
+      "t": "narracao",
+      "texto": "Qual estante olhar agora?"
+    },
+    {
+      "l": 18,
+      "t": "@escolha",
+      "attrs": {
+        "tipo": "interacao"
+      }
+    },
+    {
+      "l": 19,
+      "t": "opcao",
+      "texto": "A estante azul.",
+      "alvo": "estante_a",
+      "se": "!has(visitadas, \"azul\")",
+      "atrib": ["visitadas += \"azul\""]
+    },
+    {
+      "l": 20,
+      "t": "opcao",
+      "texto": "A estante verde.",
+      "alvo": "estante_b",
+      "se": "!has(visitadas, \"verde\")",
+      "atrib": ["visitadas += \"verde\""]
+    },
+    {
+      "l": 21,
+      "t": "opcao",
+      "texto": "A estante amarela.",
+      "alvo": "estante_c",
+      "se": "!has(visitadas, \"amarela\")",
+      "atrib": ["visitadas += \"amarela\""],
+      "ancora": "amarela"
+    }
+  ],
+  "cap3/estante_a.vnr": [
+    {
+      "l": 1,
+      "t": "@cena",
+      "pos": ["estante_a"],
+      "attrs": {
+        "titulo": "A estante azul"
+      }
+    },
+    {
+      "l": 2,
+      "t": "@fundo",
+      "pos": ["fundo_biblioteca"]
+    },
+    {
+      "l": 3,
+      "t": "@entra",
+      "pos": ["LIA"],
+      "attrs": {
+        "expr": "neutra",
+        "em": "centro"
+      }
+    },
+    {
+      "l": 4,
+      "t": "fala",
+      "cod": "LIA",
+      "texto": "Aqui só tem atlas e mapas antigos."
+    },
+    {
+      "l": 5,
+      "t": "@var",
+      "pos": ["pista_mapa", "=", "true"]
+    },
+    {
+      "l": 6,
+      "t": "salto",
+      "alvo": "biblioteca#hub"
+    }
+  ],
+  "cap3/estante_b.vnr": [
+    {
+      "l": 1,
+      "t": "@cena",
+      "pos": ["estante_b"],
+      "attrs": {
+        "titulo": "A estante verde"
+      }
+    },
+    {
+      "l": 2,
+      "t": "@fundo",
+      "pos": ["fundo_biblioteca"]
+    },
+    {
+      "l": 3,
+      "t": "@entra",
+      "pos": ["ANA"],
+      "attrs": {
+        "expr": "casual/neutra",
+        "em": "centro"
+      }
+    },
+    {
+      "l": 4,
+      "t": "narracao",
+      "texto": "A estante verde tinha só revistas de jardinagem."
+    },
+    {
+      "l": 5,
+      "t": "salto",
+      "alvo": "biblioteca#hub"
+    }
+  ],
+  "cap3/estante_c.vnr": [
+    {
+      "l": 1,
+      "t": "@cena",
+      "pos": ["estante_c"],
+      "attrs": {
+        "titulo": "A estante amarela"
+      }
+    },
+    {
+      "l": 2,
+      "t": "@fundo",
+      "pos": ["fundo_biblioteca"]
+    },
+    {
+      "l": 3,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "expr": "casual/serio",
+        "em": "centro"
+      }
+    },
+    {
+      "l": 4,
+      "t": "fala",
+      "cod": "CAIO",
+      "texto": "Dicionários. Muitos dicionários."
+    },
+    {
+      "l": 5,
+      "t": "narracao",
+      "texto": "Mas um deles tinha uma capa diferente."
+    },
+    {
+      "l": 6,
+      "t": "salto",
+      "alvo": "biblioteca#hub"
+    }
+  ],
+  "cap3/quiz.vnr": [
+    {
+      "l": 3,
+      "t": "@cena",
+      "pos": ["quiz"],
+      "attrs": {
+        "titulo": "Onde estava o almanaque?"
+      }
+    },
+    {
+      "l": 4,
+      "t": "@fundo",
+      "pos": ["fundo_biblioteca"]
+    },
+    {
+      "l": 5,
+      "t": "@entra",
+      "pos": ["ANA"],
+      "attrs": {
+        "expr": "casual/neutra",
+        "em": "esquerda"
+      }
+    },
+    {
+      "l": 6,
+      "t": "@entra",
+      "pos": ["CAIO"],
+      "attrs": {
+        "expr": "casual/serio",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 7,
+      "t": "@var",
+      "pos": ["local", "erros", "=", "0"]
+    },
+    {
+      "l": 8,
+      "t": "rotulo",
+      "nome": "pergunta"
+    },
+    {
+      "l": 9,
+      "t": "fala",
+      "cod": "ANA",
+      "texto": "Em qual estante estava o almanaque?"
+    },
+    {
+      "l": 10,
+      "t": "@escolha",
+      "attrs": {
+        "pergunta": "Escolha a estante.",
+        "volta": "Tente outra estante."
+      }
+    },
+    {
+      "l": 11,
+      "t": "opcao",
+      "texto": "Na azul.",
+      "alvo": "#errou",
+      "atrib": ["palpites += \"azul\""]
+    },
+    {
+      "l": 12,
+      "t": "opcao",
+      "texto": "Na verde.",
+      "alvo": "#errou",
+      "atrib": ["palpites += \"verde\""]
+    },
+    {
+      "l": 13,
+      "t": "opcao",
+      "texto": "Na amarela.",
+      "alvo": "#certo",
+      "atrib": ["palpites += \"amarela\""]
+    },
+    {
+      "l": 14,
+      "t": "rotulo",
+      "nome": "errou"
+    },
+    {
+      "l": 15,
+      "t": "@var",
+      "pos": ["erros", "+=", "1"]
+    },
+    {
+      "l": 16,
+      "t": "fala",
+      "cod": "CAIO",
+      "expr": "casual/serio",
+      "texto": "Não pode ser. Vamos pensar de novo."
+    },
+    {
+      "l": 17,
+      "t": "salto",
+      "alvo": "#pergunta"
+    },
+    {
+      "l": 18,
+      "t": "rotulo",
+      "nome": "certo"
+    },
+    {
+      "l": 19,
+      "t": "@sai",
+      "pos": ["CAIO"]
+    },
+    {
+      "l": 20,
+      "t": "fala",
+      "cod": "ANA",
+      "expr": "sorriso",
+      "texto": "No dicionário de capa diferente!"
+    },
+    {
+      "l": 21,
+      "t": "@escolha"
+    },
+    {
+      "l": 22,
+      "t": "opcao",
+      "texto": "Devolver o almanaque.",
+      "alvo": "#devolver",
+      "atrib": ["passeio = \"devolver\""]
+    },
+    {
+      "l": 23,
+      "t": "opcao",
+      "texto": "Levar emprestado.",
+      "alvo": "#levar",
+      "atrib": ["passeio = \"levar\""]
+    },
+    {
+      "l": 24,
+      "t": "rotulo",
+      "nome": "devolver"
+    },
+    {
+      "l": 25,
+      "t": "@entra",
+      "pos": ["LIA"],
+      "attrs": {
+        "expr": "sorriso",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 26,
+      "t": "fala",
+      "cod": "LIA",
+      "texto": "Obrigada! Ninguém achava esse almanaque."
+    },
+    {
+      "l": 27,
+      "t": "@junta",
+      "pos": ["manter"]
+    },
+    {
+      "l": 28,
+      "t": "rotulo",
+      "nome": "levar"
+    },
+    {
+      "l": 29,
+      "t": "@entra",
+      "pos": ["LIA"],
+      "attrs": {
+        "expr": "neutra",
+        "em": "direita"
+      }
+    },
+    {
+      "l": 30,
+      "t": "fala",
+      "cod": "LIA",
+      "texto": "Então anote aqui o seu nome."
+    },
+    {
+      "l": 31,
+      "t": "@junta",
+      "pos": ["manter"]
+    },
+    {
+      "l": 32,
+      "t": "narracao",
+      "texto": "A biblioteca fechou às seis em ponto."
+    },
+    {
+      "l": 33,
+      "t": "@se",
+      "pos": ["visto(#devolver)"]
+    },
+    {
+      "l": 34,
+      "t": "narracao",
+      "texto": "Ana saiu com as mãos vazias e o dia cheio."
+    },
+    {
+      "l": 35,
+      "t": "@senao"
+    },
+    {
+      "l": 36,
+      "t": "narracao",
+      "texto": "Ana saiu com o almanaque debaixo do braço."
+    },
+    {
+      "l": 37,
+      "t": "@fim"
+    },
+    {
+      "l": 38,
+      "t": "@desbloqueia",
+      "pos": ["extra:bonus2"]
+    }
+  ]
+}

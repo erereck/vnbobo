@@ -1,0 +1,18 @@
+{
+  "name": "@vnbobo/verify",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Verificador de fluxo e checagens estáticas de projeto (links mortos, órfãos, becos sem saída, alvos de toque).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*"
+  },
+  "devDependencies": {}
+}

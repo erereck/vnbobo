@@ -1,0 +1,25 @@
+{
+  "name": "@vnbobo/fidelity",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Comparação visual com os renders do PowerPoint (Playwright + Edge + pixelmatch).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "@vnbobo/importer": "*",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.64.0",
+    "pngjs": "7.0.0",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/pngjs": "6.0.5"
+  }
+}

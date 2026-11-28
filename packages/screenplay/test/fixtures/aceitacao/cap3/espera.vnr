@@ -1,0 +1,51 @@
+@cena espera titulo="A espera"
+@fundo fundo_telhado
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+ANA: A tampa da lente mudou de lugar se ninguém acender a luz.
+CAIO: A lanterna de bolso some de vez em quando esta noite.
+CAIO: A previsão do tempo vai dar certo como na semana passada.
+> Fazia frio, mas ninguém quis entrar.
+ANA: Você trouxe o caderno de anotações?
+CAIO: A lista do clube parece mais fraca do lado de cá do morro.
+ANA: O mapa das estrelas chegou mais cedo quando a lua subir.
+CAIO: A tampa da lente pede paciência como na semana passada.
+CAIO: O banco do telhado está do jeito certo quando a lua subir.
+CAIO: O relógio da praça ficou para depois do lado de cá do morro.
+ANA: Quem ficou com a chave do sótão?
+ANA: A lanterna de bolso pede paciência até o fim do mês.
+CAIO: O céu de inverno faz barulho demais antes da meia-noite.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: A tampa da lente ainda pode melhorar quando a lua subir.
+ANA: A tampa da lente não ajuda nada com um pouco de sorte.
+CAIO: O céu de inverno parece mais fraca com um pouco de sorte.
+CAIO: Você trouxe o caderno de anotações?
+ANA: A lanterna de bolso ainda pode melhorar antes da meia-noite.
+CAIO: A previsão do tempo pede paciência até o fim do mês.
+CAIO: Dá para ver alguma coisa daqui?
+CAIO: A porta do sótão mudou de lugar quando a lua subir.
+CAIO: O banco do telhado some de vez em quando com um pouco de sorte.
+CAIO: A garrafa de chá chegou mais cedo até o fim do mês.
+CAIO: A sombra do prédio parece mais fraca antes da meia-noite.
+CAIO: A sombra do prédio está do jeito certo depois do jantar.
+> O chá esfriou dentro das canecas.
+CAIO: O vento da serra chegou mais cedo depois do jantar.
+ANA: A sombra do prédio some de vez em quando se ninguém acender a luz.
+ANA: Vamos esperar mais um pouco?
+ANA: A lanterna de bolso chegou mais cedo depois do jantar.
+CAIO: A lanterna de bolso continua no mesmo canto do lado de cá do morro.
+CAIO: O banco do telhado ficou para depois esta noite.
+CAIO: O tripé novo mudou de lugar até o fim do mês.
+ANA: A escada de ferro pede paciência segundo a professora.
+ANA: O banco do telhado ficou para depois se ninguém acender a luz.
+CAIO: A luz da rua não ajuda nada como na semana passada.
+ANA: O relógio da praça parece mais fraca com um pouco de sorte.
+CAIO: O apito do trem vai dar certo quando a lua subir.
+CAIO: A escada de ferro não ajuda nada com um pouco de sorte.
+ANA: A lanterna de bolso some de vez em quando antes da meia-noite.
+ANA: A porta do sótão mudou de lugar como na semana passada.
+> O vento mudou de direção por alguns minutos.
+CAIO: Você lembra onde guardamos o tripé?
+CAIO: A luz da rua mudou de lugar antes da meia-noite.
+CAIO: A garrafa de chá faz barulho demais segundo a professora.
+ANA: A escada de ferro ainda pode melhorar depois do jantar.

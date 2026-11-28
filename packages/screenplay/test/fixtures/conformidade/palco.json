@@ -1,0 +1,13 @@
+{
+  "_leia": "Palco SINTÉTICO (pt, palco 960 × 540): as três vagas padrão e uma vaga \"longe\" (altura útil menor).",
+  "vagas": {
+    "esquerda": { "x": 240, "olhos": 150, "alturaUtil": 400 },
+    "centro": { "x": 480, "olhos": 150, "alturaUtil": 400 },
+    "direita": { "x": 720, "olhos": 150, "alturaUtil": 400 },
+    "longe": { "x": 820, "olhos": 230, "alturaUtil": 180 }
+  },
+  "camadas": ["fundo", "cenario", "multidao", "personagens", "insertos", "efeitos", "tela", "interface"],
+  "estilos": {
+    "lousa": { "fonte": "Arimo", "tamanho": 20, "cor": "#F2F2F2", "fundo": "#1F3A2B", "alinhamento": "centro" }
+  }
+}

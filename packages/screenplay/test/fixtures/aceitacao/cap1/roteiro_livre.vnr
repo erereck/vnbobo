@@ -1,0 +1,57 @@
+// Menu de ordem livre: cinco assuntos em qualquer ordem; a opção já vista NESTA passagem some (aqui).
+@cena roteiro_livre titulo="O que olhar primeiro"
+@fundo fundo_telhado
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+CAIO: A sombra do prédio não ajuda nada até o fim do mês.
+> O chá esfriou dentro das canecas.
+CAIO: O céu de inverno pede paciência com um pouco de sorte.
+CAIO: A porta do sótão parece mais fraca segundo a professora.
+ANA: O céu de inverno chegou mais cedo depois do jantar.
+ANA: O mapa das estrelas não ajuda nada antes da meia-noite.
+> Fazia frio, mas ninguém quis entrar.
+ANA: O céu de inverno ainda pode melhorar esta noite.
+CAIO: A lanterna de bolso parece mais fraca do lado de cá do morro.
+ANA: A escada de ferro faz barulho demais esta noite.
+CAIO: O apito do trem chegou mais cedo quando a lua subir.
+> O céu ganhou um tom de azul quase preto.
+CAIO: O banco do telhado chegou mais cedo segundo a professora.
+CAIO: A garrafa de chá chegou mais cedo com um pouco de sorte.
+#hub
+CAIO: O que a gente olha agora?
+@escolha volta="E agora, o que falta?" fecha-vazio -> #fim
+  * A lua. -> #lua se !aqui(#lua)
+  * O cometa. -> #cometa se !aqui(#cometa)
+  * As nuvens. -> #nuvens se !aqui(#nuvens)
+  * O farol. -> #farol se !aqui(#farol)
+  * O satélite. -> #satelite se !aqui(#satelite)
+#lua
+ANA: A lua está quase cheia. Dá para ver as crateras da borda.
+CAIO: Anotei: lua, crateras, borda esquerda.
+-> #hub
+#cometa
+ANA: O cometa ainda é só um borrão verde perto do horizonte.
+CAIO: Anotei: cometa, borrão, verde.
+-> #hub
+#nuvens
+ANA: As nuvens estão indo para o leste, bem devagar.
+CAIO: Anotei: nuvens, leste, devagar.
+-> #hub
+#farol
+ANA: O farol da costa pisca a cada seis segundos.
+CAIO: Anotei: farol, seis segundos.
+-> #hub
+#satelite
+ANA: Um ponto andando reto, sem piscar. É um satélite.
+CAIO: Anotei: satélite, sem piscar.
+-> #hub
+#fim
+CAIO: Pronto, olhamos tudo. A lista está completa.
+CAIO: A lanterna de bolso ainda pode melhorar com um pouco de sorte.
+ANA: Dá para ver alguma coisa daqui?
+ANA: Quanto tempo falta para escurecer?
+ANA: O céu de inverno chegou mais cedo com um pouco de sorte.
+CAIO: O apito do trem vai dar certo quando a lua subir.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: A previsão do tempo está do jeito certo do lado de cá do morro.
+CAIO: A luz da rua mudou de lugar se ninguém acender a luz.

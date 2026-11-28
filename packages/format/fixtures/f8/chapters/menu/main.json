@@ -1,0 +1,327 @@
+{
+  "format": "novelo/1",
+  "chapter": "menu",
+  "section": "main",
+  "slides": [
+    {
+      "id": "menu.s1",
+      "name": "Título desenhado",
+      "kind": "system",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1B2A3A"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "menu.s1/1",
+          "name": "Novo jogo",
+          "kind": "shape",
+          "x": 380,
+          "y": 120,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "newGame"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Novo jogo"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "menu.s1/2",
+          "name": "Continuar",
+          "kind": "shape",
+          "x": 380,
+          "y": 180,
+          "w": 200,
+          "h": 48,
+          "enabledWhen": "hasSave()",
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "load",
+                "slot": "latest"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Continuar"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "menu.s1/3",
+          "name": "Capítulos",
+          "kind": "shape",
+          "x": 380,
+          "y": 240,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "menu",
+                "menu": "chapters"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Capítulos"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "menu.s1/4",
+          "name": "Histórico",
+          "kind": "shape",
+          "x": 380,
+          "y": 300,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "menu",
+                "menu": "backlog"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Histórico"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "menu.s1/5",
+          "name": "Sair",
+          "kind": "shape",
+          "x": 380,
+          "y": 360,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "menu",
+                "menu": "quit"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Sair"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "menu.s1/6",
+          "name": "Rever o parque",
+          "kind": "shape",
+          "x": 380,
+          "y": 420,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "chapter": "cap1",
+                "do": "startChapter",
+                "at": "cap1.s5",
+                "mode": "replay",
+                "set": {
+                  "simpatia": 2
+                }
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Rever o parque"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,973 @@
+/*
+ * Estilo BASE do player e as variáveis: palco em tela cheia, faixas pretas, alvos de toque >= 44px.
+ * F8 (S1): o CSS de cada tela extraída mora junto do módulo — `title/title.css`, `saves/saves.css`,
+ * `settings/settings.css`, `chapters/chapters.css` — e o do menu rápido em `quickmenu.css`; o `main.ts` importa
+ * todos DEPOIS deste (as regras deles vêm depois das da base, como antes).
+ */
+:root {
+  --vnbobo-letterbox: #000;
+  /*
+   * F8.05: TODA cor das telas nativas e do menu rápido passa por uma variável (fora deste bloco, 0 cor fixa). O valor
+   * daqui é a aparência de sempre; um tema (`PlayerSettings.theme`) põe o valor final de cada uma no elemento raiz do
+   * player (`theme/apply.ts`; a tabela com o papel de cada uma: `theme/vars.ts` — a mesma ordem).
+   */
+  --vnbobo-ui-fg: #fff;
+  --vnbobo-ui-accent: #4472c4;
+  --vnbobo-on-accent: #fff;
+  --vnbobo-text-muted: #fff;
+  --vnbobo-focus: #fff;
+  --vnbobo-danger: #ffb4a8;
+  --vnbobo-surface: transparent;
+  --vnbobo-radius: 10px;
+  --vnbobo-font-ui: system-ui, sans-serif;
+  --vnbobo-font-title: inherit;
+  --vnbobo-font-reading: inherit;
+  --vnbobo-screen-bg: rgba(0, 0, 0, 0.62);
+  --vnbobo-screen-bg-solid: rgba(0, 0, 0, 0.8);
+  --vnbobo-screen-opaque: #000;
+  --vnbobo-screen-paused: rgba(0, 0, 0, 0.94);
+  --vnbobo-backlog-bg: rgba(0, 0, 0, 0.92);
+  --vnbobo-veil: rgba(0, 0, 0, 0.5);
+  --vnbobo-veil-solid: rgba(0, 0, 0, 0.65);
+  --vnbobo-btn-bg: rgba(255, 255, 255, 0.1);
+  --vnbobo-btn-border: rgba(255, 255, 255, 0.35);
+  --vnbobo-input-border: #888;
+  --vnbobo-divider: rgba(255, 255, 255, 0.15);
+  --vnbobo-chip-bg: rgba(255, 255, 255, 0.18);
+  --vnbobo-toast-bg: rgba(0, 0, 0, 0.82);
+  --vnbobo-busy-bg: rgba(0, 0, 0, 0.6);
+  --vnbobo-hint-bg: rgba(0, 0, 0, 0.78);
+  --vnbobo-sheet-bg: rgba(0, 0, 0, 0.88);
+  --vnbobo-readsheet-bg: #101014;
+  --vnbobo-hud-bg: rgba(0, 0, 0, 0.35);
+  --vnbobo-hud-border: rgba(255, 255, 255, 0.25);
+  --vnbobo-hud-on: rgba(68, 114, 196, 0.85);
+  --vnbobo-hud-on-border: #fff;
+  --vnbobo-quickmenu-bg: rgba(0, 0, 0, 0.8);
+  --vnbobo-quickmenu-border: rgba(255, 255, 255, 0.45);
+  --vnbobo-float-bg: rgba(0, 0, 0, 0.45);
+  --vnbobo-ctl-border: rgba(255, 255, 255, 0.45);
+  --vnbobo-ctl-on: rgba(68, 114, 196, 0.75);
+  --vnbobo-dpad-bg: rgba(0, 0, 0, 0.2);
+  --vnbobo-dpad-ghost-bg: rgba(0, 0, 0, 0.08);
+  --vnbobo-dpad-ghost-arm: rgba(0, 0, 0, 0.18);
+  --vnbobo-zoom-bg: rgba(0, 0, 0, 0.82);
+  --vnbobo-zoom-border: rgba(255, 255, 255, 0.7);
+  --vnbobo-zoom-close-bg: rgba(0, 0, 0, 0.6);
+  --vnbobo-ink-bg: #000;
+  --vnbobo-cursor-ring: #ffffff;
+  --vnbobo-cursor-halo: rgba(0, 0, 0, 0.7);
+  --vnbobo-cursor-inner: rgba(0, 0, 0, 0.35);
+  --vnbobo-cursor-dot: #ff2d55;
+  --vnbobo-glow: #ffffff;
+  --vnbobo-shadow: rgba(0, 0, 0, 0.5);
+  --vnbobo-shadow-strong: rgba(0, 0, 0, 0.6);
+  --vnbobo-dev-bg: rgba(0, 0, 0, 0.8);
+  --vnbobo-touch-min: 44px;
+  --nvp-side: 0px;
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--vnbobo-letterbox);
+  color: var(--vnbobo-ui-fg);
+  font-family: var(--vnbobo-font-ui);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+/*
+ * F8.05: a cor e a fonte da interface RESOLVIDAS no elemento raiz do player (onde o tema põe as variáveis); no
+ * `body` elas usariam o valor do `:root` e o texto herdado (títulos, rótulos, capítulos, falas do histórico)
+ * ficaria com a cor padrão em qualquer tema
+ */
+#app,
+.nvp-root {
+  color: var(--vnbobo-ui-fg);
+  font-family: var(--vnbobo-font-ui);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+/* ---- palco ---- */
+.nvp-host {
+  position: absolute;
+  inset: 0;
+  /*
+   * F5 (P02): o palco é um contexto de layout/pintura à parte — abrir o menu rápido, o histórico ou uma tela do
+   * player não refaz o layout do slide inteiro (medido no Edge, CPU 4×: 66 ms a cada abertura do menu no SUB)
+   */
+  contain: layout paint;
+}
+
+/* ---- camada de interface ---- */
+.nvp-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* flex + `margin: auto` no painel = centro "seguro" (sobrando conteúdo, começa do topo) */
+.nvp-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  background: var(--vnbobo-screen-bg);
+  backdrop-filter: blur(3px);
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+/* aparelho fraco/sem suporte: só escurece */
+@media (prefers-reduced-transparency: reduce) {
+  .nvp-screen {
+    backdrop-filter: none;
+    background: var(--vnbobo-screen-bg-solid);
+  }
+}
+
+.nvp-loading-screen,
+.nvp-tap-screen,
+.nvp-title-menu-screen,
+.nvp-chapters-screen,
+.nvp-error-screen,
+.nvp-start-error-screen,
+/* configurações/slots abertos do título: o menu de trás não aparece através */
+.nvp-title-menu-screen ~ .nvp-screen {
+  background: var(--vnbobo-screen-opaque);
+}
+
+/*
+ * slots/configurações/código abertos com o jogo PAUSADO (a pausa SOBREPOSTA do SUB é um slide com os próprios
+ * botões — "Gerenciar Cartas", "Loja de Cartas"… — e eles apareciam por trás dos "Slot 1/2/3"; W7): quase opaco
+ */
+.nvp-root.nvp-paused .nvp-slots-screen,
+.nvp-root.nvp-paused .nvp-settings-screen,
+.nvp-root.nvp-paused .nvp-savecode-screen,
+.nvp-root.nvp-paused .nvp-paste-screen {
+  /* F8.05: valor fixo pedido por um teste de outro dono (player CONTRACT, F8.05, Pedido 5); o tema troca no fim */
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.nvp-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: min(320px, 90vw);
+  max-width: min(560px, 94vw);
+  max-height: 100%;
+  min-height: 0;
+  margin: auto;
+}
+
+/*
+ * A parte do meio do painel (lista de slots/capítulos, botões, opções) ROLA; o título e o
+ * "Voltar" ficam sempre à vista — celular deitado tem ~360 px de altura. O recuo de 5 px é o
+ * espaço do contorno de foco (`:focus-visible`), que o `overflow` cortaria.
+ */
+.nvp-panel > .nvp-list,
+.nvp-panel > .nvp-col {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  margin: -5px;
+}
+
+.nvp-title {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 6vh, 40px);
+  text-align: center;
+}
+
+.nvp-subtitle {
+  margin: 0;
+  font-size: clamp(18px, 5vh, 28px);
+  text-align: center;
+}
+
+.nvp-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.nvp-small {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+  text-align: center;
+}
+
+.nvp-col,
+.nvp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.nvp-btn {
+  min-height: var(--vnbobo-touch-min);
+  min-width: var(--vnbobo-touch-min);
+  padding: 8px 16px;
+  border: 1px solid var(--vnbobo-btn-border);
+  border-radius: var(--vnbobo-radius);
+  background: var(--vnbobo-btn-bg);
+  color: var(--vnbobo-ui-fg);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.nvp-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.nvp-btn.nvp-primary {
+  background: var(--vnbobo-ui-accent);
+  border-color: var(--vnbobo-ui-accent);
+  color: var(--vnbobo-on-accent);
+}
+
+.nvp-btn:focus-visible {
+  outline: 3px solid var(--vnbobo-focus);
+  outline-offset: 2px;
+}
+
+.nvp-input {
+  min-height: var(--vnbobo-touch-min);
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--vnbobo-input-border);
+  font-size: 18px;
+  user-select: text;
+}
+
+.nvp-toast {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: 80vw;
+  padding: 10px 16px;
+  border-radius: var(--vnbobo-radius);
+  background: var(--vnbobo-toast-bg);
+  font-size: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* "Carregando…" do 1º slide (rede lenta): não pega o toque — o ❚❚ e o Voltar continuam valendo */
+.nvp-busy {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 16px;
+  border-radius: var(--vnbobo-radius);
+  background: var(--vnbobo-busy-bg);
+  font-size: 16px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* com uma tela aberta (pausa durante o carregamento) o aviso some atrás dela */
+.nvp-ui:has(.nvp-screen) .nvp-busy {
+  display: none;
+}
+
+/*
+ * Pausa como SOBREPOSIÇÃO (`Chapter.pauseSlide` montado por cima do slide congelado; a raiz dela
+ * é transparente — render, `RenderContext.overlay`): o slide de baixo escurece e desfoca para os
+ * itens do menu ficarem legíveis (aceitação da F0: o menu do SUB caía em cima da fala). O véu é o
+ * 1º filho pintado da raiz, então fica ATRÁS dos objetos da pausa.
+ * `backdrop-filter` SÓ sem prefixo (aqui e no `.nvp-screen`): o minificador do build põe o
+ * `-webkit-` que o Safari precisa; escrito também à mão, ele ficava só com o prefixado e o Chrome/
+ * Edge ficavam sem desfoque nenhum (conferido no CSS publicado — aceitação da F0).
+ */
+.nvp-root .nv-slide.nv-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* F8.05: valor fixo pedido por um teste de outro dono (player CONTRACT, F8.05, Pedido 5); o tema troca no fim */
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* aparelho fraco/sem suporte: só escurece */
+@media (prefers-reduced-transparency: reduce) {
+  .nvp-root .nv-slide.nv-overlay::before {
+    backdrop-filter: none;
+    background: var(--vnbobo-veil-solid);
+  }
+}
+
+/*
+ * O HUD do capítulo (F6, `Chapter.hud`) também é montado como sobreposição (raiz transparente), mas NÃO é a pausa: sem
+ * o véu (o jogo por baixo continua nítido — o mesmo quadro do palco do editor, critério (h) da L08). O runtime marca a
+ * raiz do HUD com `data-nv-hud`; a regra abaixo vence as duas de cima pela especificidade (W13 onda 2, Pedido 1 da L08).
+ */
+.nvp-root .nv-slide.nv-overlay[data-nv-hud]::before {
+  content: none;
+}
+
+/*
+ * botão de pausa: na faixa lateral quando houver (não tapa o slide); sem faixa (16:9), num canto
+ * LIVRE de objetos com toque do slide (posição calculada no app — `pausespot.ts`; o `top`/`right`
+ * daqui é só o ponto de partida) e mais transparente por cima do palco
+ */
+.nvp-pausebtn {
+  position: absolute;
+  z-index: 9;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(6px, calc((var(--nvp-side) - var(--vnbobo-touch-min)) / 2), env(safe-area-inset-right));
+  padding: 0;
+  width: var(--vnbobo-touch-min);
+  height: var(--vnbobo-touch-min);
+  border-radius: 50%;
+  background: var(--vnbobo-hud-bg);
+  border-color: var(--vnbobo-hud-border);
+  font-size: 14px;
+  letter-spacing: -2px;
+  opacity: 0.7;
+}
+
+.nvp-pausebtn.nvp-onstage {
+  opacity: 0.5;
+}
+
+/*
+ * cursor de TOQUE dos labirintos de hover (G7b — `touchcursor.ts`; o runtime diz onde): anel ≥ 44 px com o PONTO
+ * de teste no centro, contraste em qualquer fundo (branco + sombra escura), sem pegar toque; abaixo dos botões do
+ * player (❚❚, controles) e das telas
+ */
+.nvp-touchcursor {
+  position: absolute;
+  z-index: 8;
+  width: max(44px, var(--vnbobo-touch-min));
+  height: max(44px, var(--vnbobo-touch-min));
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border: 3px solid var(--vnbobo-cursor-ring);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--vnbobo-cursor-halo),
+    inset 0 0 0 2px var(--vnbobo-cursor-inner);
+  pointer-events: none;
+}
+
+.nvp-touchcursor[hidden] {
+  display: none;
+}
+
+.nvp-touchcursor-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--vnbobo-cursor-dot);
+  box-shadow: 0 0 0 1px var(--vnbobo-cursor-ring);
+}
+
+/*
+ * dica de 1ª vez do cursor de toque (W7 — `touchcursor.ts`): faixa curta do lado LONGE do cursor, some no 1º
+ * arrasto; não pega toque (o arrasto pode começar em cima dela)
+ */
+.nvp-touchhint {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(560px, 86vw);
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--vnbobo-hint-bg);
+  color: var(--vnbobo-ui-fg);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 2px 10px var(--vnbobo-shadow);
+  pointer-events: none;
+}
+
+.nvp-touchhint-top {
+  top: max(10px, env(safe-area-inset-top));
+}
+
+.nvp-touchhint-bottom {
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.nvp-touchhint[hidden] {
+  display: none;
+}
+
+/*
+ * toque que não acertou nada num slide que só avança pelos botões dele (W7 — `app.ts#watchMissedTaps`): os alvos
+ * pulsam duas vezes. `scale` (propriedade própria, não mexe no `transform` do objeto; a origem já é o centro)
+ */
+.nvp-root .nvp-pulse {
+  animation: nvp-pulse 0.45s ease-in-out 2;
+}
+
+@keyframes nvp-pulse {
+  50% {
+    scale: 1.22;
+    filter: brightness(1.6) drop-shadow(0 0 6px var(--vnbobo-glow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvp-root .nvp-pulse {
+    animation: nvp-pulse-still 0.9s ease-in-out 1;
+  }
+
+  @keyframes nvp-pulse-still {
+    50% {
+      filter: brightness(1.6) drop-shadow(0 0 6px var(--vnbobo-glow));
+    }
+  }
+}
+
+/* sonda das áreas seguras (o app lê o `padding` calculado) */
+.nvp-safe-probe {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* tela cheia: ícone no canto do título; flutuante na pausa sobreposta (posição pelo app) */
+.nvp-fsbtn {
+  position: absolute;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(6px, env(safe-area-inset-right));
+  padding: 0;
+  width: var(--vnbobo-touch-min);
+  height: var(--vnbobo-touch-min);
+  border-radius: 50%;
+  background: var(--vnbobo-float-bg);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/*
+ * pausa SOBREPOSTA (slide do capítulo, sem lista do player): ⚙ Configurações + ⛶ tela cheia EMPILHADOS num
+ * canto livre dela (posição pelo app — `pausespot.ts`, a regra do ❚❚ com a altura da coluna; `gap` =
+ * `FLOAT_GAP_PX` do app). Somem com uma tela do player por cima (slots, configurações).
+ */
+.nvp-floatbar {
+  position: absolute;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0.85;
+}
+
+.nvp-floatbar > .nvp-btn {
+  position: static;
+  padding: 0;
+  width: var(--vnbobo-touch-min);
+  height: var(--vnbobo-touch-min);
+  border-radius: 50%;
+  background: var(--vnbobo-float-bg);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/*
+ * "dev" (só ?dev=1): abre o painel dev no celular. No canto de CIMA à esquerda (na faixa lateral quando
+ * houver): embaixo ele caía em cima do ↓ do `split` e do direcional depois de uma pausa (pedidos 4 da G3
+ * e 5 da G6); os controles dos minigames ficam embaixo e o ❚❚ o trata como obstáculo (`pausespot.ts`).
+ */
+.nvp-devbtn {
+  position: absolute;
+  z-index: 9;
+  left: max(6px, calc((var(--nvp-side) - var(--vnbobo-touch-min)) / 2), env(safe-area-inset-left));
+  top: max(6px, env(safe-area-inset-top));
+  min-width: var(--vnbobo-touch-min);
+  padding: 0 8px;
+  font:
+    12px/1 ui-monospace,
+    monospace;
+  opacity: 0.6;
+}
+
+/* "Gire o celular" (paisagem obrigatória nos jogos importados) */
+.nvp-root.nvp-landscape.nvp-ingame::after {
+  content: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  /* F5 (P02): no slide de fala, o modo leitura (`reading.ts`) — sem pedir para girar */
+  .nvp-root.nvp-landscape.nvp-ingame:not(.nvp-reading)::after {
+    content: '↻  Gire o celular';
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    background: var(--vnbobo-screen-opaque);
+    color: var(--vnbobo-ui-fg);
+    font-size: 22px;
+  }
+}
+
+/* modo captura: nada além do palco */
+.nvp-still .nvp-ui,
+.nvp-still .nvp-pausebtn {
+  display: none;
+}
+
+.nvp-dev {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  z-index: 30;
+  max-width: 60vw;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--vnbobo-dev-bg);
+  font:
+    12px/1.3 ui-monospace,
+    monospace;
+}
+
+.nvp-dev pre {
+  margin: 0 0 4px;
+  max-height: 30vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/*
+ * Controles de toque (ações extras do slide / minigames — `controls.ts`; só em aparelho de toque).
+ * O contêiner NÃO pega toque (fora dos botões o toque é do palco); cada botão captura o próprio dedo
+ * (multitoque). Escondidos na pausa (os segurados soltam).
+ */
+.nvp-root {
+  --nvp-ctl-size: 64px;
+  --nvp-dpad-arm: 56px;
+}
+
+.nvp-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.nvp-root.nvp-paused .nvp-controls {
+  display: none;
+}
+
+.nvp-ctl-cluster {
+  position: absolute;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.nvp-ctl-left {
+  left: max(10px, env(safe-area-inset-left));
+}
+
+.nvp-ctl-right {
+  right: max(10px, env(safe-area-inset-right));
+}
+
+.nvp-ctl-col,
+.nvp-ctl-rowgrp {
+  display: flex;
+  gap: 10px;
+}
+
+.nvp-ctl-col {
+  flex-direction: column;
+}
+
+.nvp-ctl {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  min-width: 56px;
+  background: var(--vnbobo-float-bg);
+  border-color: var(--vnbobo-ctl-border);
+}
+
+.nvp-ctl.nvp-ctl-round {
+  width: var(--nvp-ctl-size);
+  height: var(--nvp-ctl-size);
+  min-width: var(--nvp-ctl-size);
+  padding: 0;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.nvp-ctl.nvp-ctl-on,
+.nvp-dpad-arm.nvp-ctl-on {
+  background: var(--vnbobo-ctl-on);
+  border-color: var(--vnbobo-hud-on-border);
+}
+
+/* direcional em cruz: um alvo só (a direção sai do ponto do dedo) */
+.nvp-dpad {
+  position: relative;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  width: calc(var(--nvp-dpad-arm) * 3);
+  height: calc(var(--nvp-dpad-arm) * 3);
+  border-radius: 50%;
+  background: var(--vnbobo-dpad-bg);
+}
+
+.nvp-dpad-arm {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--nvp-dpad-arm);
+  height: var(--nvp-dpad-arm);
+  box-sizing: border-box;
+  border: 1px solid var(--vnbobo-ctl-border);
+  border-radius: 10px;
+  background: var(--vnbobo-float-bg);
+  color: var(--vnbobo-ui-fg);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.nvp-dpad-up {
+  left: var(--nvp-dpad-arm);
+  top: 0;
+}
+
+.nvp-dpad-down {
+  left: var(--nvp-dpad-arm);
+  bottom: 0;
+}
+
+.nvp-dpad-left {
+  left: 0;
+  top: var(--nvp-dpad-arm);
+}
+
+.nvp-dpad-right {
+  right: 0;
+  top: var(--nvp-dpad-arm);
+}
+
+.nvp-dpad-off {
+  opacity: 0.25;
+}
+
+/*
+ * direcional fora do conteúdo (W7 — `controlspot.ts`): COMPACTO (braço de 44 px, o alvo mínimo) quando o normal
+ * tapa texto/alvo do slide; sem lugar livre, mais transparente (o texto de baixo continua legível)
+ */
+.nvp-dpad.nvp-dpad-compact {
+  --nvp-dpad-arm: 44px;
+}
+
+.nvp-dpad.nvp-dpad-ghost {
+  background: var(--vnbobo-dpad-ghost-bg);
+  opacity: 0.6;
+}
+
+.nvp-dpad.nvp-dpad-ghost .nvp-dpad-arm {
+  background: var(--vnbobo-dpad-ghost-arm);
+}
+
+/*
+ * Folha de entrada no topo (campo de texto do slide no celular — `textsheet.ts`): fica acima de onde
+ * o teclado virtual sobe; o app a acompanha na viewport visual.
+ */
+.nvp-sheet {
+  position: absolute;
+  z-index: 25;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px
+    max(12px, env(safe-area-inset-left));
+  background: var(--vnbobo-sheet-bg);
+  box-shadow: 0 2px 12px var(--vnbobo-shadow-strong);
+  overflow: auto;
+}
+
+.nvp-sheet-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.nvp-sheet-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+}
+
+/* ======================================================================================================
+ * F5 (P02) — player de visual novel: menu rápido, histórico, lupa, modo leitura em retrato (`vn.ts`)
+ * ==================================================================================================== */
+
+/* toque longo no palco: sem o menu do sistema ("salvar imagem") nem a seleção (a lupa usa o gesto — `zoom.ts`) */
+.nvp-host {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/*
+ * histórico: painel alto (a lista rola, o título e o Fechar ficam à vista). Sem o desfoque das outras telas (o fundo
+ * já é quase opaco e o desfoque custava dezenas de ms a cada abertura no celular — medido no Edge, CPU 4×). As falas
+ * ANTIGAS (que entram por cima depois da abertura, fora da vista) só são desenhadas quando aparecem
+ * (`content-visibility`: o histórico guarda até 300 falas); as mais novas, não — e nenhum item encolhe na coluna
+ * (`flex: none`): sem isso, o item ainda não desenhado encolhia até caber e a lista abria longe da fala mais nova.
+ */
+.nvp-backlog-screen {
+  background: var(--vnbobo-backlog-bg);
+  backdrop-filter: none;
+}
+
+.nvp-panel.nvp-backlog {
+  width: min(760px, 96vw);
+  max-width: min(760px, 96vw);
+  height: 100%;
+  margin: 0 auto;
+}
+
+.nvp-backlog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nvp-backlog-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 6px 12px;
+  outline: none;
+}
+
+.nvp-backlog-item {
+  flex: none;
+  text-align: left;
+}
+
+.nvp-backlog-item.nvp-backlog-old {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
+}
+
+.nvp-backlog-name,
+.nvp-read-name {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--vnbobo-chip-bg);
+  color: var(--vnbobo-ui-fg);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.nvp-backlog-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+/* lupa: a cópia do slide ampliada numa lente; tocar fecha, arrastar anda */
+.nvp-zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: grid;
+  place-items: center;
+  background: var(--vnbobo-zoom-bg);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.nvp-zoom-lens {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--vnbobo-zoom-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px var(--vnbobo-shadow-strong);
+  background: var(--vnbobo-ink-bg);
+}
+
+.nvp-zoom-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.nvp-zoom-close {
+  position: absolute;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(6px, env(safe-area-inset-right));
+  padding: 0;
+  width: var(--vnbobo-touch-min);
+  height: var(--vnbobo-touch-min);
+  border-radius: 50%;
+  background: var(--vnbobo-zoom-close-bg);
+  font-size: 18px;
+}
+
+/* modo leitura em retrato: o palco na faixa de cima, a fala grande embaixo (o texto não aparece duas vezes) */
+.nvp-root {
+  --nvp-read-size: 19px;
+}
+
+.nvp-root.nvp-reading .nvp-readhide {
+  opacity: 0 !important;
+}
+
+.nvp-readsheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 14px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  background: var(--vnbobo-readsheet-bg);
+  border-top: 1px solid var(--vnbobo-divider);
+  font-size: var(--nvp-read-size);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.nvp-read-block + .nvp-read-block {
+  margin-top: 12px;
+}
+
+.nvp-read-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* ======================================================================================================
+ * F8.05 — regras SÓ do tema: valem com a classe `nvp-themed` (posta por `theme/apply.ts` quando o projeto tem
+ * `PlayerSettings.theme`). Sem tema nenhuma delas casa — a aparência de sempre.
+ * ==================================================================================================== */
+.nvp-themed {
+  font-family: var(--vnbobo-font-ui);
+  accent-color: var(--vnbobo-ui-accent);
+}
+
+/* o painel das telas nativas ganha a superfície do tema (sem tema ele é transparente sobre o véu) */
+.nvp-themed .nvp-panel {
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: var(--vnbobo-radius);
+  background: var(--vnbobo-surface);
+}
+
+.nvp-themed .nvp-title,
+.nvp-themed .nvp-subtitle {
+  font-family: var(--vnbobo-font-title);
+}
+
+.nvp-themed .nvp-text,
+.nvp-themed .nvp-backlog-text,
+.nvp-themed .nvp-read-text {
+  font-family: var(--vnbobo-font-reading);
+}
+
+/* texto secundário: a cor `textMuted` (com contraste medido) no lugar da transparência */
+.nvp-themed .nvp-small {
+  color: var(--vnbobo-text-muted);
+  opacity: 1;
+}
+
+.nvp-themed .nvp-input {
+  background: var(--vnbobo-btn-bg);
+  color: var(--vnbobo-ui-fg);
+}
+
+/* o mesmo contorno para as 2 cores do próprio style.css que testes de outro dono ainda pedem literais (Pedido 5) */
+.nvp-themed.nvp-root.nvp-paused .nvp-slots-screen,
+.nvp-themed.nvp-root.nvp-paused .nvp-settings-screen,
+.nvp-themed.nvp-root.nvp-paused .nvp-savecode-screen,
+.nvp-themed.nvp-root.nvp-paused .nvp-paste-screen {
+  background: var(--vnbobo-screen-paused);
+}
+
+.nvp-themed.nvp-root .nv-slide.nv-overlay::before {
+  background: var(--vnbobo-veil);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nvp-themed.nvp-root .nv-slide.nv-overlay::before {
+    background: var(--vnbobo-veil-solid);
+  }
+}

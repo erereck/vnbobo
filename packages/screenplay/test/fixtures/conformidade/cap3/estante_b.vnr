@@ -1,0 +1,5 @@
+@cena estante_b titulo="A estante verde"
+@fundo fundo_biblioteca
+@entra ANA expr=casual/neutra em=centro
+> A estante verde tinha só revistas de jardinagem.
+-> biblioteca#hub

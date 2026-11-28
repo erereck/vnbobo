@@ -1,0 +1,25 @@
+{
+  "format": "novelo/1",
+  "chapter": "cap1",
+  "section": "principal",
+  "slides": [
+    {
+      "id": "cap1.s1",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#FFFFFF"
+      },
+      "hidden": false,
+      "objects": []
+    }
+  ]
+}

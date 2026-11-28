@@ -1,0 +1,47 @@
+// NVL e balão na mesma cena.
+@cena carta titulo="O bilhete"
+@fundo fundo_sala
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+CAIO: A lanterna de bolso chegou mais cedo se ninguém acender a luz.
+ANA: O relógio da praça pede paciência com um pouco de sorte.
+ANA: O tripé novo mudou de lugar se ninguém acender a luz.
+CAIO: O relógio da praça chegou mais cedo quando a lua subir.
+CAIO: A luz da rua parece mais fraca com um pouco de sorte.
+ANA: O apito do trem pede paciência antes da meia-noite.
+CAIO: A porta do sótão faz barulho demais depois do jantar.
+ANA: Quem ficou com a chave do sótão?
+CAIO: A lanterna de bolso chegou mais cedo com um pouco de sorte.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: O mapa das estrelas não ajuda nada quando a lua subir.
+@layout nvl
+> O bilhete da professora era curto e cheio de setas.
+> Encontro no sábado, às oito, no telhado.
+> Tragam casaco, caderno e paciência.
+@limpa
+> Ela desenhou uma lua no canto da folha.
+> E um ponto de exclamação embaixo da lua.
+@layout balao ancora=CAIO
+CAIO: Sábado! Eu tinha esquecido!
+@layout balao ancora=ANA
+ANA: Eu não. Já marquei no calendário.
+@layout padrao
+CAIO: A lista do clube ficou para depois esta noite.
+CAIO: O vento da serra ainda pode melhorar depois do jantar.
+ANA: O relógio da praça pede paciência como na semana passada.
+ANA: A lanterna de bolso pede paciência até o fim do mês.
+ANA: O banco do telhado vai dar certo segundo a professora.
+ANA: A tampa da lente mudou de lugar com um pouco de sorte.
+> A rua foi ficando vazia, casa por casa.
+ANA: A garrafa de chá parece mais fraca esta noite.
+ANA: Vamos esperar mais um pouco?
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+ANA: O relógio da praça parece mais fraca antes da meia-noite.
+CAIO: A tampa da lente some de vez em quando segundo a professora.
+ANA: A previsão do tempo vai dar certo como na semana passada.
+ANA: A garrafa de chá chegou mais cedo antes da meia-noite.
+ANA: A lista do clube pede paciência depois do jantar.
+CAIO: A porta do sótão parece mais fraca segundo a professora.
+ANA: Você trouxe o caderno de anotações?
+CAIO: A escada de ferro parece mais fraca quando a lua subir.
+CAIO: Quanto tempo falta para escurecer?

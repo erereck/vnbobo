@@ -1,0 +1,33 @@
+{
+  "personagens": {
+    "ANA": {
+      "nome": "Ana",
+      "cor": "#C8A2C8",
+      "lado": "left",
+      "arcoPadrao": "casual",
+      "sprites": {
+        "casual/neutra": "ana_casual_neutra",
+        "casual/sorriso": "ana_casual_sorriso",
+        "casual/surpresa": "ana_casual_surpresa",
+        "infancia/sorriso": "ana_infancia_sorriso"
+      }
+    },
+    "CAIO": {
+      "nome": "Caio",
+      "cor": "#8FB3D9",
+      "lado": "right",
+      "sprites": {
+        "casual/serio": "caio_casual_serio",
+        "casual/riso": "caio_casual_riso",
+        "infancia/riso": "caio_infancia_riso"
+      }
+    },
+    "LIA": {
+      "nome": "Bibliotecária",
+      "cor": "#7FB38F",
+      "lado": "right",
+      "sprites": { "neutra": "lia_neutra", "sorriso": "lia_sorriso" }
+    }
+  },
+  "familias": { "turma": { "modelo": "multidao_01", "individuos": ["LIA"] } }
+}

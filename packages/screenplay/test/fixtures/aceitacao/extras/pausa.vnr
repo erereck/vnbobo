@@ -1,0 +1,11 @@
+// Pausa desenhada: voltar ao jogo, salvar, carregar, Histórico, Configurações e Título.
+@cena pausa titulo="Pausa"
+@fundo cor=#18202C
+@objeto texto "Pausa" em=50%,12%,40%,12% estilo=giz como=titulo_pausa
+@botao "Voltar ao jogo" em=30%,36%,36%,14% acao=voltar como=voltar
+@botao "Salvar" em=70%,36%,36%,14% acao=menu:salvar como=salvar
+@botao "Carregar" em=30%,56%,36%,14% acao=menu:carregar como=carregar
+@botao "Histórico" em=70%,56%,36%,14% acao=menu:historico como=historico
+@botao "Configurações" em=30%,76%,36%,14% acao=menu:opcoes como=configuracoes
+@botao "Título" em=70%,76%,36%,14% acao=menu:titulo como=titulo
+@clique

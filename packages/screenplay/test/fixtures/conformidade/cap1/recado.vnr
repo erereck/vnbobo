@@ -1,0 +1,25 @@
+// Ligação: documento com texto EDITÁVEL sobre o inserto; efeitos como instâncias de uma imagem (três estrelas com
+// nomes diferentes); desbloqueio de extra; botão de tela desenhada.
+@cena recado titulo="O recado"
+@meta origem=ligacao extra=bonus1 estado=rascunho
+@fundo fundo_casa transicao=esmaecer 600
+@entra CAIO expr=casual/serio em=esquerda
+@entra ANA expr=casual/neutra em=direita
+CAIO: Tinha um recado preso na geladeira.
+@objeto imagem postal_01 em=50%,40% larg=26% como=postal
+@objeto texto "Volto às seis. Reguem as plantas da varanda." em=50%,40%,20%,28% estilo=documento como=texto_postal
+ANA (sorriso): Então as plantas são com a gente.
+@sai texto_postal
+@sai postal
+@fx brilho_01 como=brilho em=70%,30% escala=0.5 opacidade=0.8 anim=pulsar intensidade=flash
+@fx estrela_01 como=estrela_a em=30%,20% escala=0.4 anim=flutuar
+@fx estrela_01 como=estrela_b em=40%,26% escala=0.3 rot=-8 anim=flutuar
+@fx estrela_01 como=estrela_c em=52%,18% escala=0.35 opacidade=0.7 anim=flutuar
+> Lá fora, as primeiras estrelas apareciam.
+@sai brilho
+@sai estrela_a
+@sai estrela_b
+@sai estrela_c
+@desbloqueia extra:bonus1
+@botao "Pausa" em=85%,12% acao=menu:pausa como=pausa
+> Fim do primeiro dia.

@@ -1,0 +1,138 @@
+{
+  "resumo": [
+    {
+      "cena": "abertura",
+      "capitulo": "cap1",
+      "secao": "abertura",
+      "slides": 7,
+      "falas": 4,
+      "narracoes": 3,
+      "passos": 0,
+      "menus": 0,
+      "palavras": 50,
+      "imagens": 4,
+      "menus_opcoes": []
+    },
+    {
+      "cena": "parque",
+      "capitulo": "cap1",
+      "secao": "parque",
+      "slides": 9,
+      "falas": 5,
+      "narracoes": 4,
+      "passos": 0,
+      "menus": 1,
+      "palavras": 57,
+      "imagens": 8,
+      "menus_opcoes": [2]
+    },
+    {
+      "cena": "recado",
+      "capitulo": "cap1",
+      "secao": "recado",
+      "slides": 4,
+      "falas": 2,
+      "narracoes": 2,
+      "passos": 0,
+      "menus": 0,
+      "palavras": 23,
+      "imagens": 7,
+      "menus_opcoes": []
+    },
+    {
+      "cena": "lembranca",
+      "capitulo": "cap2",
+      "secao": "lembranca",
+      "slides": 8,
+      "falas": 1,
+      "narracoes": 6,
+      "passos": 1,
+      "menus": 0,
+      "palavras": 41,
+      "imagens": 5,
+      "menus_opcoes": []
+    },
+    {
+      "cena": "estacao",
+      "capitulo": "cap2",
+      "secao": "estacao",
+      "slides": 10,
+      "falas": 3,
+      "narracoes": 7,
+      "passos": 0,
+      "menus": 0,
+      "palavras": 56,
+      "imagens": 4,
+      "menus_opcoes": []
+    },
+    {
+      "cena": "biblioteca",
+      "capitulo": "cap3",
+      "secao": "biblioteca",
+      "slides": 2,
+      "falas": 1,
+      "narracoes": 1,
+      "passos": 0,
+      "menus": 1,
+      "palavras": 13,
+      "imagens": 3,
+      "menus_opcoes": [3]
+    },
+    {
+      "cena": "estante_a",
+      "capitulo": "cap3",
+      "secao": "estante_a",
+      "slides": 1,
+      "falas": 1,
+      "narracoes": 0,
+      "passos": 0,
+      "menus": 0,
+      "palavras": 7,
+      "imagens": 2,
+      "menus_opcoes": []
+    },
+    {
+      "cena": "estante_b",
+      "capitulo": "cap3",
+      "secao": "estante_b",
+      "slides": 1,
+      "falas": 0,
+      "narracoes": 1,
+      "passos": 0,
+      "menus": 0,
+      "palavras": 8,
+      "imagens": 2,
+      "menus_opcoes": []
+    },
+    {
+      "cena": "estante_c",
+      "capitulo": "cap3",
+      "secao": "estante_c",
+      "slides": 2,
+      "falas": 1,
+      "narracoes": 1,
+      "passos": 0,
+      "menus": 0,
+      "palavras": 10,
+      "imagens": 2,
+      "menus_opcoes": []
+    },
+    {
+      "cena": "quiz",
+      "capitulo": "cap3",
+      "secao": "quiz",
+      "slides": 9,
+      "falas": 5,
+      "narracoes": 3,
+      "passos": 1,
+      "menus": 2,
+      "palavras": 54,
+      "imagens": 6,
+      "menus_opcoes": [3, 2]
+    }
+  ],
+  "diagnosticos": [
+    "cap3/quiz.vnr:7:1: nota [roteiro.variavelImplicita] variável \"erros\" (number) declarada pela 1ª atribuição",
+    "cap3/quiz.vnr:21:1: nota [roteiro.juntaManter] \"@junta manter\": LIA chega diferente de #levar (imagem ou vaga); depois da junção vale o de #devolver"
+  ]
+}

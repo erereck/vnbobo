@@ -1,0 +1,405 @@
+{
+  "format": "novelo-profile/1",
+  "id": "serie",
+  "title": "Série sintética (testes)",
+  "description": "Perfil SINTÉTICO dos testes do importador (PLANO_F7 L1): uma série com menu (launcher) e capítulos ep1–ep3, setas de fala por grupo, navegação pelo nome do shape, pausa, saves, identidades, teclado, sala sorteada, desafio de batalha e parâmetros do passo de projeto. Nomes, números de slide, faixas, tabelas e textos são INVENTADOS; os nomes de macro são os identificadores que o próprio importador conhece (tratadores e a trava de avanço).",
+  "variables": [
+    { "name": "Moedas", "type": "number", "initial": 0, "scope": "series", "description": "Moedas do jogador" },
+    { "name": "Vida", "type": "number", "initial": 50, "scope": "series", "description": "Vida máxima no duelo" },
+    { "name": "cards", "type": "list", "initial": [], "scope": "series", "max": 5, "description": "Peças do jogador" },
+    {
+      "name": "ep2_Campo",
+      "type": "string",
+      "initial": "",
+      "scope": "chapter",
+      "chapter": "ep2",
+      "description": "Campo de texto do ep2"
+    },
+    {
+      "name": "maze_return",
+      "type": "list",
+      "initial": [],
+      "scope": "series",
+      "description": "Ponto de volta do corredor"
+    },
+    {
+      "name": "maze_dest",
+      "type": "string",
+      "initial": "",
+      "scope": "series",
+      "description": "Destino da porta da sala sorteada"
+    }
+  ],
+  "macros": [
+    {
+      "id": "dlg-next",
+      "macro": "PassarDlg",
+      "match": { "source": "parentName", "pattern": "^Next$" },
+      "actions": [{ "do": "next" }],
+      "category": "nav",
+      "advance": true
+    },
+    {
+      "id": "dlg-prev",
+      "macro": "PassarDlg",
+      "match": { "source": "parentName", "pattern": "^Previous$" },
+      "actions": [{ "do": "prev" }],
+      "category": "nav",
+      "advance": true
+    },
+    {
+      "id": "dlg-num",
+      "macro": "PassarDlg",
+      "match": { "source": "parentName", "pattern": "^(\\d+)$" },
+      "actions": [{ "do": "goto", "slide": "$slide(1)" }],
+      "category": "nav",
+      "advance": true
+    },
+    {
+      "id": "dlg-sem-grupo",
+      "macro": "PassarDlg",
+      "actions": [],
+      "handler": "passarDlgSemGrupo",
+      "category": "nav",
+      "advance": true,
+      "note": "seta de fala fora do grupo: usa o destino da peça PassarSld irmã"
+    },
+    {
+      "id": "sld-gameover-ep1",
+      "macro": "PassarSld",
+      "chapters": ["ep1"],
+      "match": { "source": "shapeName", "pattern": "^3$" },
+      "actions": [{ "do": "gameOver", "slide": "$slide(#3)" }],
+      "category": "nav"
+    },
+    {
+      "id": "sld-next",
+      "macro": "PassarSld",
+      "match": { "source": "shapeName", "pattern": "^Next$" },
+      "actions": [{ "do": "next" }],
+      "category": "nav"
+    },
+    {
+      "id": "sld-prev",
+      "macro": "PassarSld",
+      "match": { "source": "shapeName", "pattern": "^Previous$" },
+      "actions": [{ "do": "prev" }],
+      "category": "nav"
+    },
+    {
+      "id": "sld-num",
+      "macro": "PassarSld",
+      "match": { "source": "shapeName", "pattern": "^(\\d+)$" },
+      "actions": [{ "do": "goto", "slide": "$slide(1)" }],
+      "category": "nav"
+    },
+    {
+      "id": "sld-nome-invalido",
+      "macro": "PassarSld",
+      "actions": [],
+      "handler": "nomeInvalido",
+      "category": "nav",
+      "note": "nome que não é destino: clique sem efeito + aviso"
+    },
+    { "id": "pause", "macro": "Pause", "actions": [{ "do": "pause" }], "category": "system" },
+    { "id": "unpause", "macro": "Despausar", "actions": [{ "do": "resume" }], "category": "system" },
+    {
+      "id": "save-end",
+      "macro": "Salvar",
+      "match": { "source": "shapeName", "pattern": "^Fim$" },
+      "actions": [{ "do": "completeChapter" }, { "do": "save" }],
+      "category": "system"
+    },
+    { "id": "save", "macro": "Salvar", "actions": [{ "do": "save" }], "category": "system" },
+    { "id": "load", "macro": "Carregar", "actions": [{ "do": "load", "slot": "latest" }], "category": "system" },
+    {
+      "id": "start-cap",
+      "macro": "ComecarCapitulo",
+      "chapters": ["menu"],
+      "match": { "source": "shapeName", "pattern": "^([123])$" },
+      "actions": [{ "do": "startChapter", "chapter": "ep$1", "mode": "start" }],
+      "category": "system"
+    },
+    {
+      "id": "menu-por-texto",
+      "macro": "TrocarMenu",
+      "chapters": ["menu"],
+      "match": { "source": "shapeText", "pattern": "\\(B\\)" },
+      "actions": [{ "do": "goto", "slide": "$slide(#3)" }],
+      "category": "nav"
+    },
+    {
+      "id": "assassinar",
+      "macro": "Assassinar",
+      "actions": [],
+      "handler": "assassinar",
+      "category": "nav",
+      "note": "Shape.Destino.SlideA… → identidade + hide + goto"
+    },
+    {
+      "id": "checar-se-morreu",
+      "macro": "ChecarSeMorreu",
+      "actions": [],
+      "handler": "checarSeMorreu",
+      "category": "nav",
+      "note": "SeSumiu.Shape.SeFicou → if !visible"
+    },
+    {
+      "id": "nome-e-destino",
+      "macro": "PegarPeca",
+      "match": { "source": "shapeName", "pattern": "^(.+)\\.(\\d+)$" },
+      "actions": [
+        {
+          "do": "if",
+          "cond": "has(cards, \"$1\")",
+          "then": [{ "do": "message", "text": "$vba(PegarPeca,1)" }],
+          "else": [
+            { "do": "giveItem", "list": "cards", "item": "\"$1\"", "max": 5 },
+            { "do": "goto", "slide": "$slide(2)" }
+          ]
+        }
+      ],
+      "category": "system"
+    },
+    {
+      "id": "visor-digitar",
+      "macro": "Digitar",
+      "chapters": ["ep1"],
+      "actions": [
+        { "do": "setText", "target": "$id(Visor)", "text": "{textOf(\"$id(Visor)\")}$shapeText" },
+        {
+          "do": "if",
+          "cond": "textOf(\"$id(Visor)\") == $vbaq(Digitar,1)",
+          "then": [{ "do": "goto", "slide": "$slide(#7)" }]
+        }
+      ],
+      "category": "system"
+    },
+    {
+      "id": "visor-limpar",
+      "macro": "LimparVisor",
+      "chapters": ["ep1"],
+      "actions": [{ "do": "setText", "target": "$id(Visor)", "text": "" }],
+      "category": "system"
+    },
+    {
+      "id": "campo-conferir",
+      "macro": "ConferirCampo",
+      "chapters": ["ep2"],
+      "actions": [
+        {
+          "do": "if",
+          "cond": "lower(trim(ep2_Campo)) == $vbaq(ConferirCampo,1)",
+          "then": [{ "do": "next" }],
+          "else": [{ "do": "message", "text": "$vba(ConferirCampo,2)", "style": "modal" }]
+        }
+      ],
+      "category": "system"
+    },
+    {
+      "id": "portal-alternar",
+      "macro": "AlternarPortal",
+      "chapters": ["ep3"],
+      "actions": [
+        {
+          "do": "if",
+          "cond": "visible(\"$chapter:Portal\")",
+          "then": [{ "do": "hide", "targets": [{ "identity": "$chapter:Portal" }] }],
+          "else": [{ "do": "show", "targets": [{ "identity": "$chapter:Portal" }] }]
+        }
+      ],
+      "category": "system"
+    },
+    {
+      "id": "sala-sorteada",
+      "macro": "SortearSala",
+      "chapters": ["ep2"],
+      "match": { "source": "shapeName", "pattern": "^(\\d+)$" },
+      "actions": [
+        { "do": "setVar", "name": "maze_dest", "op": "set", "value": "\"$slide(1)\"" },
+        { "do": "setVar", "name": "maze_return", "op": "set", "value": "[]" },
+        { "do": "randomGoto", "slides": ["$slide(#6)", "$slide(#7)", "$slide(#8)"] }
+      ],
+      "category": "module"
+    },
+    {
+      "id": "voltar-corredor",
+      "macro": "VoltarCorredor",
+      "actions": [{ "do": "return", "fallback": "next" }],
+      "category": "nav"
+    },
+    {
+      "id": "duelo-peca",
+      "macro": "EscolherCarta",
+      "actions": [
+        { "do": "unsupported", "macro": "EscolherCarta", "reason": "peça do duelo: interface do módulo battle" }
+      ],
+      "category": "module"
+    },
+    { "id": "ignorar-erros", "macro": "IgnorarErros", "actions": [], "category": "drop" },
+    {
+      "id": "gameover-menu",
+      "macro": "jump:firstslide",
+      "chapters": ["ep2", "ep3"],
+      "match": { "source": "shapeText", "pattern": "menu" },
+      "actions": [{ "do": "endShow" }],
+      "category": "nav"
+    },
+    {
+      "id": "seta-nativa-next",
+      "macro": "jump:nextslide",
+      "chapters": ["ep1"],
+      "match": { "source": "shapeName", "pattern": "^Seta \\d+$" },
+      "actions": [{ "do": "next" }],
+      "category": "nav",
+      "advance": true
+    },
+    {
+      "id": "seta-nativa-salto",
+      "macro": "jump:sldjump",
+      "chapters": ["ep1"],
+      "match": { "source": "shapeName", "pattern": "^Seta \\d+$" },
+      "actions": [{ "do": "goto", "slide": "$target" }],
+      "category": "nav",
+      "advance": true
+    }
+  ],
+  "shapes": [
+    { "id": "timer", "name": "^Timer$", "remove": true, "note": "lixo técnico salvo no arquivo" },
+    {
+      "id": "dial",
+      "name": "^Dial$",
+      "remove": true,
+      "slideKind": "dialogue",
+      "note": "trava de diálogo (params.advanceLock)"
+    },
+    { "id": "vitoria", "name": "^Vitória$", "objectHidden": true },
+    { "id": "estado-duelo", "name": "^(Dano|PecaJogada)$", "chapters": ["ep1", "ep2"], "objectHidden": true },
+    {
+      "id": "battle-music",
+      "name": "^BattleMusic$",
+      "remove": true,
+      "slideTags": ["battle-intro"],
+      "note": "texto = faixa (params.music.cueShape)"
+    },
+    {
+      "id": "duelo-preparo",
+      "name": "^Preparo$",
+      "remove": true,
+      "slideKind": "cutscene",
+      "slideTags": ["battle-setup"]
+    },
+    {
+      "id": "inimigo",
+      "name": "^Inimigo$",
+      "text": "\\S",
+      "chapters": ["ep1"],
+      "remove": true,
+      "slideKind": "minigame",
+      "slideTags": ["battle"],
+      "slideChallenge": {
+        "title": "Duelo: $text(Inimigo)",
+        "module": "battle",
+        "params": { "enemy": "$text(Inimigo)" },
+        "onWin": [
+          {
+            "do": "setVar",
+            "name": "Moedas",
+            "op": "add",
+            "value": "table(\"monstros\", \"$text(Inimigo)\", \"reward\")"
+          },
+          { "do": "next" }
+        ],
+        "onLose": [{ "do": "gameOver", "slide": "$slide(#3)" }]
+      }
+    },
+    {
+      "id": "inimigo-corredor",
+      "name": "^Inimigo$",
+      "text": "^Corredor\\d+$",
+      "chapters": ["ep1"],
+      "slideChallenge": {
+        "title": "Duelo: $text(Inimigo)",
+        "module": "battle",
+        "params": { "enemy": "$text(Inimigo)", "encounter": true },
+        "onWin": [{ "do": "return", "fallback": "next" }],
+        "onLose": [{ "do": "gameOver", "slide": "$slide(#3)" }]
+      }
+    },
+    { "id": "inimigo-sobra", "name": "^Inimigo$", "remove": true },
+    {
+      "id": "sala",
+      "name": "^Sala$",
+      "chapters": ["ep2"],
+      "remove": true,
+      "slideKind": "minigame",
+      "slideTags": ["maze-room"]
+    },
+    {
+      "id": "placar",
+      "name": "^Placar$",
+      "slideOnEnter": [{ "do": "setText", "target": "$objectId", "text": "{Moedas} moedas" }]
+    },
+    { "id": "portal", "name": "^Portal$", "chapters": ["ep3"], "objectIdentity": "$chapter:$shapeName" }
+  ],
+  "params": {
+    "textRoles": {
+      "note": "papéis de fala sintéticos",
+      "rules": [
+        { "id": "serie-fala", "role": "dialogue", "name": "^Fala$" },
+        { "id": "serie-nome", "role": "speaker", "name": "^QuemFala$" },
+        {
+          "id": "serie-balao",
+          "role": "dialogue",
+          "chapters": ["ep2"],
+          "geometry": "wedgeRoundRectCallout",
+          "nonEmpty": true
+        }
+      ]
+    },
+    "pauseSlideByChapter": { "ep1": 2, "ep2": 5 },
+    "gameOverSlideByChapter": { "ep1": 3, "ep2": 6 },
+    "chapterKind": { "menu": "launcher" },
+    "advanceLock": { "shape": "Dial", "macros": ["PassarSld"] },
+    "challengeCheckpoints": { "battle": "$slide(-2)" },
+    "moduleControlled": {
+      "battle": { "dropClick": ["^Vitória$", "^3$"], "winFrom": "^Vitória$" },
+      "heli": { "dropClick": ["^3$"] }
+    },
+    "music": {
+      "procedure": "TrilhaSonora",
+      "holdTags": ["battle-intro", "battle-setup", "battle"],
+      "cueShape": "BattleMusic",
+      "gameOverTrack": "FaixaDoFim",
+      "silentChapters": ["menu"],
+      "noLoop": ["FaixaCurta"],
+      "defaultVolume": 50,
+      "dir": "Trilhas"
+    },
+    "modules": [
+      {
+        "id": "battle",
+        "entry": "builtin:battle",
+        "title": "Duelo",
+        "config": { "enemyTable": "monstros", "cardTable": "pecas", "handSize": 5 }
+      },
+      { "id": "maze", "entry": "builtin:maze", "title": "Corredores", "config": { "encounterChance": 0.25 } },
+      { "id": "heli", "entry": "builtin:heli", "title": "Voo", "config": { "durationS": 30 } },
+      { "id": "deck", "entry": "builtin:deck", "title": "Peças", "config": { "max": 5, "list": "cards" } }
+    ],
+    "input": { "bindings": { "turbo": { "keys": ["KeyT"], "label": "Turbo" } } },
+    "slides": {
+      "ep1": {
+        "2": {
+          "kind": "system",
+          "hide": ["^Fundo$"],
+          "module": { "module": "deck" },
+          "note": "pausa (sobreposição) com as peças"
+        }
+      },
+      "ep2": {
+        "5": { "kind": "system", "module": { "module": "deck" } }
+      }
+    }
+  }
+}

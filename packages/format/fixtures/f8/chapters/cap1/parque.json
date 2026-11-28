@@ -1,0 +1,233 @@
+{
+  "format": "novelo/1",
+  "chapter": "cap1",
+  "section": "parque",
+  "slides": [
+    {
+      "id": "cap1.s5",
+      "name": "Parque — quadro e passagem",
+      "kind": "exploration",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#2E5A2E"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "cap1.s5/1",
+          "name": "Quadro",
+          "kind": "control",
+          "x": 40,
+          "y": 40,
+          "w": 400,
+          "h": 40,
+          "control": {
+            "type": "label",
+            "style": {
+              "color": "#FFFFFF",
+              "font": "Nunito",
+              "size": 18
+            },
+            "text": "Conchas: {len(conchas)} de {total_conchas} ({join(conchas, \", \")})"
+          }
+        },
+        {
+          "id": "cap1.s5/2",
+          "name": "Opção lembrada",
+          "kind": "control",
+          "x": 40,
+          "y": 100,
+          "w": 400,
+          "h": 40,
+          "control": {
+            "type": "label",
+            "style": {
+              "color": "#FFFFFF",
+              "font": "Nunito",
+              "size": 18
+            },
+            "text": "O parque foi a opção desta vez."
+          },
+          "visibleWhen": "chosen(\"cap1.s4\") == \"cap1.s4/1\" && here(\"cap1.s4\")"
+        },
+        {
+          "id": "cap1.s5/3",
+          "name": "Contagem de visitas",
+          "kind": "control",
+          "x": 40,
+          "y": 160,
+          "w": 400,
+          "h": 40,
+          "control": {
+            "type": "label",
+            "style": {
+              "color": "#FFFFFF",
+              "font": "Nunito",
+              "size": 18
+            },
+            "text": "De novo por aqui ({times(\"cap1.s5\")}× nesta passagem)."
+          },
+          "visibleWhen": "times(\"cap1.s5\") > 1"
+        },
+        {
+          "id": "cap1.s5/5",
+          "name": "Tentativas",
+          "kind": "control",
+          "x": 40,
+          "y": 220,
+          "w": 400,
+          "h": 40,
+          "control": {
+            "type": "label",
+            "style": {
+              "color": "#FFFFFF",
+              "font": "Nunito",
+              "size": 18
+            },
+            "text": "Tentativas nesta passagem: {tentativas}"
+          }
+        },
+        {
+          "id": "cap1.s5/4",
+          "name": "Espiral",
+          "kind": "shape",
+          "x": 380,
+          "y": 400,
+          "w": 200,
+          "h": 48,
+          "fill": {
+            "type": "solid",
+            "color": "#2F6FDB"
+          },
+          "geometry": {
+            "preset": "roundRect"
+          },
+          "on": {
+            "click": [
+              {
+                "do": "giveItem",
+                "item": "\"espiral\"",
+                "list": "conchas"
+              },
+              {
+                "name": "tentativas",
+                "do": "setVar",
+                "op": "add",
+                "value": "1"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 3.6,
+              "l": 7.2,
+              "r": 7.2,
+              "t": 3.6
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "color": "#FFFFFF",
+                    "font": "Nunito",
+                    "size": 20,
+                    "text": "Espiral"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          },
+          "ui": true
+        }
+      ],
+      "timeline": {
+        "main": [
+          {
+            "effects": [
+              {
+                "behaviors": [
+                  {
+                    "type": "anim",
+                    "attr": "ppt_y",
+                    "calc": "lin",
+                    "delay": 0,
+                    "dur": 300,
+                    "fill": "hold",
+                    "keyframes": [
+                      {
+                        "t": 0,
+                        "value": "#ppt_y"
+                      },
+                      {
+                        "t": 0.5,
+                        "value": "#ppt_y+0.01"
+                      },
+                      {
+                        "t": 1,
+                        "value": "#ppt_y"
+                      }
+                    ],
+                    "valueType": "num"
+                  }
+                ],
+                "class": "emph",
+                "delay": 0,
+                "intensity": "motion",
+                "start": "with",
+                "target": {
+                  "object": "cap1.s5/1"
+                }
+              }
+            ],
+            "trigger": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cap1.s6",
+      "name": "Parque — fim do capítulo",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "completeChapter"
+          },
+          {
+            "do": "endShow"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#2E5A2E"
+      },
+      "hidden": false,
+      "layout": "fala",
+      "line": {
+        "runs": [
+          {
+            "text": "O dia termina no parque."
+          }
+        ]
+      },
+      "objects": []
+    }
+  ]
+}

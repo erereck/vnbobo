@@ -1,0 +1,108 @@
+{
+  "format": "novelo-profile/1",
+  "id": "aventura",
+  "title": "Aventura sintética (testes)",
+  "description": "Perfil SINTÉTICO dos testes do importador (PLANO_F7 L1): um jogo SEM hyperlinks, só convenções de nome de shape — Caixa = fala (tocar avança), TP = teleporte pelo texto, M (com o destino em MT)/V = mapa (call/return), Escolha + #ordem.destino[.incremento.requisito] = menu em ORDEM VISUAL com a variável Rota, Cursor = desafio de cirurgia. Nomes, números, cores e textos são INVENTADOS.",
+  "variables": [
+    { "name": "Rota", "type": "number", "initial": 0, "scope": "series", "description": "Contador das rotas" }
+  ],
+  "macros": [],
+  "shapes": [
+    {
+      "id": "caixa",
+      "name": "^Caixa$",
+      "slideKind": "dialogue",
+      "slideAdvance": { "tapAnywhere": true, "tapActions": [{ "do": "next" }] }
+    },
+    {
+      "id": "teleporte",
+      "name": "^TP$",
+      "remove": true,
+      "slideAdvance": { "tapAnywhere": true, "tapActions": [{ "do": "goto", "slide": "$slide(text:TP)" }] }
+    },
+    { "id": "mapa-destino", "name": "^MT$", "remove": true },
+    {
+      "id": "mapa",
+      "name": "^M$",
+      "objectTags": ["hint-chart"],
+      "slideInput": { "chart": [{ "do": "call", "slide": "$slide(text:MT)" }] }
+    },
+    {
+      "id": "voltar-v",
+      "name": "^V$",
+      "remove": true,
+      "slideAdvance": { "tapAnywhere": true, "tapActions": [{ "do": "return", "fallback": "next" }] }
+    },
+    {
+      "id": "escolha",
+      "name": "^Escolha$",
+      "slideTags": ["choice-menu"],
+      "slideChoices": { "wrap": true, "selectedColor": "#1E90FF", "disabledColor": "#777777" }
+    },
+    {
+      "id": "opcao-simples",
+      "name": "^#(\\d+)\\.(\\d+)(?:\\.0)?$",
+      "objectClick": [{ "do": "goto", "slide": "$slide(2)" }],
+      "objectTags": ["choice"],
+      "objectUi": true
+    },
+    {
+      "id": "opcao-requisito",
+      "name": "^#(\\d+)\\.(\\d+)\\.(-?\\d+)\\.(\\d+)$",
+      "objectClick": [
+        { "do": "setVar", "name": "Rota", "op": "add", "value": "$3" },
+        { "do": "goto", "slide": "$slide(2)" }
+      ],
+      "objectEnabledWhen": "$3 == 0 || Rota >= $4",
+      "objectTags": ["choice"],
+      "objectUi": true
+    },
+    {
+      "id": "cursor",
+      "name": "^Cursor$",
+      "slideKind": "minigame",
+      "slideTags": ["surgery"],
+      "slideChallenge": {
+        "title": "Operação: escolha a resposta",
+        "module": "surgery",
+        "params": { "timeLimitMs": 4000 },
+        "onWin": [{ "do": "next" }],
+        "onLose": [{ "do": "goto", "slide": "$slide(text:Erro)" }]
+      }
+    },
+    { "id": "obstaculo-marcador", "name": "^\\*\\d+$", "objectHidden": true },
+    { "id": "pontos", "name": "^Pontos$", "toVariable": { "name": "pontos", "type": "number" } },
+    { "id": "timer", "name": "^Timer$", "remove": true }
+  ],
+  "params": {
+    "textRoles": {
+      "rules": [
+        { "id": "aventura-caixa", "role": "dialogue", "geometry": "rect", "name": "^Caixa$" },
+        {
+          "id": "aventura-narracao",
+          "role": "dialogue",
+          "slideKind": "dialogue",
+          "name": "^Narracao \\d+$",
+          "typewriter": true
+        }
+      ]
+    },
+    "input": { "bindings": { "chart": { "keys": ["KeyM"], "label": "Mapa", "touchButton": true } } },
+    "modules": [
+      {
+        "id": "surgery",
+        "entry": "builtin:surgery",
+        "title": "Operação",
+        "config": { "timeLimitMs": 4000, "confirmWithoutSelection": "ignore" }
+      }
+    ],
+    "slides": {
+      "aventura": {
+        "2": {
+          "kind": "system",
+          "advance": { "tapAnywhere": true, "tapActions": [{ "do": "goto", "slide": "$slide(#3)" }] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+// Retratos: as quatro expressões de ANA têm margens transparentes diferentes ao redor da MESMA arte.
+@cena retratos titulo="Caras e bocas"
+@fundo fundo_sala transicao=esmaecer 600
+@entra ANA expr=neutra em=centro
+ANA: Vou fazer cara de quem entende de estrelas.
+@expr ANA sorriso
+ANA (sorriso): Assim?
+@expr ANA surpresa
+ANA (surpresa): Ou assim?
+@expr ANA pensativa
+ANA (pensativa): Talvez assim seja melhor.
+@expr ANA neutra
+@entra CAIO expr=serio em=direita
+@move ANA esquerda 600
+CAIO: A lista do clube some de vez em quando segundo a professora.
+CAIO: A lanterna de bolso ainda pode melhorar segundo a professora.
+CAIO: Isso é um avião ou um satélite?
+ANA: A luz da rua chegou mais cedo quando a lua subir.
+ANA: Isso é um avião ou um satélite?
+ANA: O relógio da praça está do jeito certo depois do jantar.
+CAIO: A porta do sótão mudou de lugar segundo a professora.
+> Alguém fechou uma janela do outro lado da praça.
+CAIO: O tripé novo não ajuda nada do lado de cá do morro.
+> As luzes do bairro apagaram uma de cada vez.
+ANA: A escada de ferro continua no mesmo canto quando a lua subir.
+ANA: Quem ficou com a chave do sótão?
+CAIO: A porta do sótão continua no mesmo canto até o fim do mês.
+CAIO: A lista do clube mudou de lugar do lado de cá do morro.
+CAIO: O banco do telhado não ajuda nada depois do jantar.
+ANA: A previsão do tempo parece mais fraca quando a lua subir.
+ANA: Você trouxe o caderno de anotações?
+CAIO: A garrafa de chá não ajuda nada até o fim do mês.
+ANA: O mapa das estrelas vai dar certo antes da meia-noite.
+CAIO: A lista do clube faz barulho demais como na semana passada.
+CAIO: A escada de ferro ficou para depois segundo a professora.
+ANA: O mapa das estrelas ainda pode melhorar depois do jantar.
+ANA: A lanterna de bolso parece mais fraca depois do jantar.
+CAIO: A escada de ferro ainda pode melhorar antes da meia-noite.
+ANA: A previsão do tempo ainda pode melhorar até o fim do mês.
+ANA: A garrafa de chá pede paciência como na semana passada.
+> O vento mudou de direção por alguns minutos.
+CAIO: O relógio da praça continua no mesmo canto depois do jantar.
+ANA: A previsão do tempo faz barulho demais depois do jantar.
+ANA: A porta do sótão parece mais fraca depois do jantar.
+CAIO: A previsão do tempo chegou mais cedo com um pouco de sorte.
+ANA: O mapa das estrelas não ajuda nada antes da meia-noite.
+> Um carro passou devagar e virou a esquina.
+CAIO: A porta do sótão ainda pode melhorar esta noite.
+CAIO: A sombra do prédio mudou de lugar do lado de cá do morro.
+CAIO: A garrafa de chá continua no mesmo canto do lado de cá do morro.
+ANA: A lanterna de bolso continua no mesmo canto quando a lua subir.
+CAIO: O vento da serra não ajuda nada antes da meia-noite.
+CAIO: A lista do clube ainda pode melhorar até o fim do mês.
+ANA: O tripé novo pede paciência até o fim do mês.
+ANA: A tampa da lente mudou de lugar segundo a professora.

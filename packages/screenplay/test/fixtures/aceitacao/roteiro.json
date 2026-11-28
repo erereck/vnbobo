@@ -1,0 +1,87 @@
+{
+  "_leia": "Roteiro SINTÉTICO da aceitação da F8 (F8.AC). Conteúdo INVENTADO e neutro: personagens, lugares, textos, imagens e números não vêm de jogo nenhum. As imagens são geradas por código (mundo.ts).",
+  "formato": "roteiro/0",
+  "sintaxe": "ROTEIRO v0",
+  "projeto": { "id": "f8-aceitacao", "titulo": "O clube da luneta" },
+  "granularidade": "cena",
+  "arquivos": {
+    "elenco": "elenco.json",
+    "catalogo": "catalogo.json",
+    "palco": ["palco.json"],
+    "regras": "regras.json"
+  },
+  "marcarVistos": { "tela": "galeria.{alias}" },
+  "inicio": "cap1",
+  "variaveis": [
+    { "name": "presente", "type": "string", "initial": "", "scope": "series", "description": "o que ficou no banco" },
+    { "name": "anotadas", "type": "number", "initial": 0, "scope": "chapter", "chapter": "cap3" }
+  ],
+  "opcoes": [
+    { "id": "intensidade_suave", "label": "Reduzir intensidade", "default": false },
+    { "id": "sensivel_suave", "label": "Reduzir conteúdo sensível", "default": false, "role": "sensitive" }
+  ],
+  "capitulos": [
+    {
+      "id": "extras",
+      "titulo": "Extras",
+      "tipo": "launcher",
+      "cenas": ["extras/titulo.vnr", "extras/galeria.vnr", "extras/pausa.vnr"]
+    },
+    {
+      "id": "cap1",
+      "titulo": "A primeira noite",
+      "tituloBloqueado": "Capítulo 1",
+      "tipo": "story",
+      "pausa": "pausa",
+      "cenas": [
+        "cap1/chegada.vnr",
+        "cap1/telhado.vnr",
+        "cap1/roteiro_livre.vnr",
+        "cap1/eco.vnr",
+        "cap1/sotao.vnr",
+        "cap1/retratos.vnr",
+        "cap1/vento.vnr",
+        "cap1/fotos.vnr",
+        "cap1/fim1.vnr"
+      ]
+    },
+    {
+      "id": "cap2",
+      "titulo": "A lembrança",
+      "tituloBloqueado": "Capítulo 2",
+      "tipo": "story",
+      "unlockWhen": "completed(\"cap1\")",
+      "pausa": "pausa",
+      "cenas": [
+        "cap2/manha.vnr",
+        "cap2/memoria.vnr",
+        "cap2/lampejo.vnr",
+        "cap2/carta.vnr",
+        "cap2/obra.vnr",
+        "cap2/album.vnr",
+        "cap2/praca.vnr",
+        "cap2/conversa.vnr",
+        "cap2/fim2.vnr"
+      ]
+    },
+    {
+      "id": "cap3",
+      "titulo": "O eclipse",
+      "tituloBloqueado": "Capítulo 3",
+      "tipo": "story",
+      "unlockWhen": "completed(\"cap2\")",
+      "pausa": "pausa",
+      "cenas": [
+        "cap3/preparo.vnr",
+        "cap3/contagem.vnr",
+        "cap3/intensa.vnr",
+        "cap3/vitrine.vnr",
+        "cap3/espera.vnr",
+        "cap3/conversa3.vnr",
+        "cap3/eclipse.vnr",
+        "cap3/despedida.vnr",
+        "cap3/creditos.vnr"
+      ]
+    }
+  ]
+}

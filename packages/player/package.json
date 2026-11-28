@@ -1,0 +1,33 @@
+{
+  "name": "@vnbobo/player",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Player web (Vite + PWA): toque-para-começar, gire o celular, pausa, slots, launcher de capítulos.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./screens": "./src/screens.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "@vnbobo/modules": "*",
+    "@vnbobo/render": "*",
+    "@vnbobo/runtime": "*",
+    "workbox-window": "7.4.1"
+  },
+  "devDependencies": {
+    "@vnbobo/assets": "*",
+    "@vnbobo/fonts": "*",
+    "@vnbobo/verify": "*",
+    "playwright-core": "1.64.0",
+    "vite": "8.3.4",
+    "vite-plugin-pwa": "2.0.0"
+  }
+}

@@ -1,0 +1,45 @@
+@cena despedida titulo="A despedida"
+@fundo fundo_rua
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+CAIO: A lanterna de bolso está do jeito certo do lado de cá do morro.
+CAIO: A sombra do prédio some de vez em quando quando a lua subir.
+ANA: O vento da serra parece mais fraca antes da meia-noite.
+ANA: O mapa das estrelas não ajuda nada quando a lua subir.
+ANA: O mapa das estrelas está do jeito certo depois do jantar.
+ANA: O mapa das estrelas pede paciência até o fim do mês.
+ANA: A tampa da lente continua no mesmo canto depois do jantar.
+CAIO: Vamos esperar mais um pouco?
+ANA: Dá para ver alguma coisa daqui?
+ANA: A previsão do tempo parece mais fraca se ninguém acender a luz.
+ANA: A porta do sótão ficou para depois quando a lua subir.
+CAIO: A tampa da lente não ajuda nada do lado de cá do morro.
+CAIO: A lanterna de bolso faz barulho demais como na semana passada.
+ANA: A previsão do tempo ainda pode melhorar como na semana passada.
+ANA: O mapa das estrelas faz barulho demais se ninguém acender a luz.
+CAIO: A tampa da lente faz barulho demais como na semana passada.
+CAIO: A previsão do tempo faz barulho demais com um pouco de sorte.
+> A rua foi ficando vazia, casa por casa.
+CAIO: A previsão do tempo vai dar certo quando a lua subir.
+CAIO: A previsão do tempo não ajuda nada esta noite.
+CAIO: Quem ficou com a chave do sótão?
+CAIO: A lanterna de bolso continua no mesmo canto depois do jantar.
+CAIO: Dá para ver alguma coisa daqui?
+ANA: A escada de ferro está do jeito certo do lado de cá do morro.
+CAIO: O apito do trem mudou de lugar esta noite.
+> Fazia frio, mas ninguém quis entrar.
+ANA: A sombra do prédio pede paciência esta noite.
+CAIO: A tampa da lente está do jeito certo quando a lua subir.
+CAIO: O mapa das estrelas ficou para depois antes da meia-noite.
+> Alguém fechou uma janela do outro lado da praça.
+CAIO: A lanterna de bolso vai dar certo até o fim do mês.
+ANA: O relógio da praça ainda pode melhorar esta noite.
+CAIO: A escada de ferro pede paciência depois do jantar.
+CAIO: O tripé novo continua no mesmo canto antes da meia-noite.
+CAIO: A luz da rua chegou mais cedo com um pouco de sorte.
+ANA: Quem ficou com a chave do sótão?
+> Lá embaixo, um cachorro latiu duas vezes e parou.
+CAIO: O apito do trem ainda pode melhorar esta noite.
+ANA: O tripé novo vai dar certo com um pouco de sorte.
+CAIO: A lanterna de bolso pede paciência segundo a professora.
+ANA: A lista do clube some de vez em quando esta noite.

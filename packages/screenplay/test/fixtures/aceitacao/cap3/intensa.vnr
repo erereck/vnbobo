@@ -1,0 +1,52 @@
+// Intensidade: a opção do jogo "Reduzir intensidade" troca o trecho forte; dois tremores e dois clarões.
+@cena intensa titulo="O apagão"
+@fundo fundo_telhado
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+ANA: A lanterna de bolso some de vez em quando do lado de cá do morro.
+CAIO: O tripé novo parece mais fraca até o fim do mês.
+CAIO: A lista do clube faz barulho demais se ninguém acender a luz.
+ANA: O apito do trem parece mais fraca quando a lua subir.
+ANA: A lanterna de bolso continua no mesmo canto antes da meia-noite.
+CAIO: A sombra do prédio mudou de lugar depois do jantar.
+> A rua foi ficando vazia, casa por casa.
+ANA: O relógio da praça está do jeito certo como na semana passada.
+> O chá esfriou dentro das canecas.
+ANA: O relógio da praça mudou de lugar segundo a professora.
+ANA: O vento da serra não ajuda nada segundo a professora.
+ANA: O vento da serra pede paciência depois do jantar.
+ANA: A porta do sótão ainda pode melhorar quando a lua subir.
+> Alguém fechou uma janela do outro lado da praça.
+@se flag(intensidade_suave)
+> A luz do bairro caiu. Tudo ficou escuro e calmo.
+@senao
+@tremor forte
+> A luz do bairro caiu de uma vez, com um estalo no transformador.
+@fx clarao como=clarao_c em=70%,25% escala=1 anim=piscar intensidade=flash
+> Faíscas azuis saltaram do poste da esquina.
+@sai clarao_c
+@fim
+@tremor medio
+CAIO: Opa! O banco balançou.
+@fx clarao como=clarao_d em=40%,35% escala=0.9 anim=piscar intensidade=flash
+> Um farol de carro varreu o telhado.
+@sai clarao_d
+ANA: A porta do sótão pede paciência antes da meia-noite.
+CAIO: O apito do trem continua no mesmo canto com um pouco de sorte.
+CAIO: Quem ficou com a chave do sótão?
+ANA: O tripé novo ainda pode melhorar antes da meia-noite.
+ANA: A garrafa de chá vai dar certo como na semana passada.
+CAIO: A escada de ferro mudou de lugar depois do jantar.
+ANA: O céu de inverno vai dar certo como na semana passada.
+CAIO: O vento da serra pede paciência segundo a professora.
+CAIO: A previsão do tempo chegou mais cedo quando a lua subir.
+CAIO: A previsão do tempo está do jeito certo com um pouco de sorte.
+ANA: A previsão do tempo mudou de lugar se ninguém acender a luz.
+CAIO: Será que as nuvens vão embora?
+CAIO: A previsão do tempo não ajuda nada com um pouco de sorte.
+ANA: Será que as nuvens vão embora?
+ANA: A lista do clube não ajuda nada antes da meia-noite.
+CAIO: O vento da serra parece mais fraca depois do jantar.
+> As luzes do bairro apagaram uma de cada vez.
+ANA: O relógio da praça ficou para depois do lado de cá do morro.
+> Uma nuvem comprida atravessou o céu sem pressa.

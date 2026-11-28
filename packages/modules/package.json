@@ -1,0 +1,24 @@
+{
+  "name": "@vnbobo/modules",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Módulos da engine (minigames: batalha de cartas, deck, loja, labirinto, Heli, Bird, cirurgia…), o registro builtin:<nome> e o kit comum, escritos só com a API de módulos do runtime.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./kit": "./src/kit/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vnbobo/format": "*",
+    "@vnbobo/runtime": "*"
+  },
+  "devDependencies": {
+    "@vnbobo/render": "*"
+  }
+}

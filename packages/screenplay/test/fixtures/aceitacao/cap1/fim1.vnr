@@ -1,0 +1,41 @@
+@cena fim1 titulo="Até amanhã"
+@fundo fundo_rua transicao=esmaecer 600
+@entra ANA expr=neutra em=esquerda
+@entra CAIO expr=serio em=direita
+ANA: A lanterna de bolso some de vez em quando antes da meia-noite.
+ANA: O tripé novo pede paciência até o fim do mês.
+CAIO: A garrafa de chá ainda pode melhorar esta noite.
+CAIO: A previsão do tempo está do jeito certo até o fim do mês.
+ANA: A lanterna de bolso ficou para depois com um pouco de sorte.
+ANA: A luz da rua vai dar certo antes da meia-noite.
+CAIO: A lanterna de bolso mudou de lugar antes da meia-noite.
+CAIO: A luz da rua ficou para depois se ninguém acender a luz.
+ANA: O relógio da praça ficou para depois esta noite.
+> Um carro passou devagar e virou a esquina.
+CAIO: O tripé novo faz barulho demais como na semana passada.
+CAIO: Vamos esperar mais um pouco?
+CAIO: A tampa da lente ainda pode melhorar como na semana passada.
+ANA: O mapa das estrelas chegou mais cedo com um pouco de sorte.
+ANA: O apito do trem some de vez em quando quando a lua subir.
+ANA: Quem ficou com a chave do sótão?
+> O vento mudou de direção por alguns minutos.
+CAIO: O vento da serra está do jeito certo até o fim do mês.
+> Uma nuvem comprida atravessou o céu sem pressa.
+CAIO: Você trouxe o caderno de anotações?
+CAIO: A tampa da lente mudou de lugar com um pouco de sorte.
+CAIO: O banco do telhado chegou mais cedo segundo a professora.
+CAIO: Dá para ver alguma coisa daqui?
+CAIO: A tampa da lente continua no mesmo canto quando a lua subir.
+CAIO: A sombra do prédio está do jeito certo como na semana passada.
+CAIO: A previsão do tempo chegou mais cedo até o fim do mês.
+CAIO: O apito do trem vai dar certo quando a lua subir.
+ANA: A lanterna de bolso parece mais fraca como na semana passada.
+> A rua foi ficando vazia, casa por casa.
+ANA: Vamos esperar mais um pouco?
+> O céu ganhou um tom de azul quase preto.
+ANA: O vento da serra pede paciência como na semana passada.
+ANA: O relógio da praça ainda pode melhorar esta noite.
+@tela tela_06 transicao=esmaecer 500
+> A rua de volta para casa, com a lua bem no meio.
+@tela fim
+ANA: Amanhã a gente tenta de novo.

@@ -1,0 +1,110 @@
+{
+  "format": "novelo/1",
+  "id": "minimal",
+  "title": "Projeto mínimo (fixture)",
+  "version": "0.0.0",
+  "locale": "pt-BR",
+  "stage": {
+    "w": 960,
+    "h": 540
+  },
+  "start": "demo.s256",
+  "chapters": [
+    {
+      "id": "demo",
+      "title": "Demonstração",
+      "start": "demo.s256",
+      "sections": [
+        {
+          "id": "main",
+          "title": "Principal",
+          "file": "chapters/demo/main.json",
+          "slides": ["demo.s256", "demo.s257", "demo.s258", "demo.s259"],
+          "hidden": ["demo.s258"]
+        }
+      ],
+      "kind": "story",
+      "onEnd": "endShow"
+    }
+  ],
+  "variables": [
+    {
+      "name": "money",
+      "type": "number",
+      "initial": 50,
+      "scope": "series",
+      "description": "Dinheiro (C)"
+    },
+    {
+      "name": "cards",
+      "type": "list",
+      "initial": [],
+      "scope": "series",
+      "max": 7
+    },
+    {
+      "name": "seenIntro",
+      "type": "boolean",
+      "initial": false,
+      "scope": "chapter",
+      "chapter": "demo"
+    }
+  ],
+  "tables": [],
+  "tracks": [],
+  "characters": [],
+  "fonts": {
+    "substitutions": {
+      "Comic Sans MS": {
+        "family": "Comic Relief",
+        "metricCompatible": true
+      },
+      "Calibri": {
+        "family": "Carlito",
+        "metricCompatible": true
+      }
+    }
+  },
+  "player": {
+    "kiosk": true,
+    "dialogueTapAdvance": true,
+    "typewriterSpeed": 1,
+    "pauseEverywhere": true,
+    "saveSlots": 3,
+    "autosave": true,
+    "orientation": "landscape",
+    "minTouchPx": 44,
+    "reduceFlashes": false,
+    "storyMode": false,
+    "preload": {
+      "slidesAhead": 3,
+      "maxDecodedMB": 150
+    }
+  },
+  "assets": {
+    "b0bddbff73a4d537": {
+      "kind": "image",
+      "mime": "image/png",
+      "file": "assets/b0bddbff73a4d537.png",
+      "bytes": 118,
+      "w": 4,
+      "h": 4,
+      "hasAlpha": false,
+      "originalName": "image1.png",
+      "origin": [
+        {
+          "file": "fixture.pptx",
+          "part": "ppt/media/image1.png"
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "battle",
+      "entry": "builtin:battle",
+      "title": "Batalha de cartas"
+    }
+  ],
+  "contentVersion": 1
+}

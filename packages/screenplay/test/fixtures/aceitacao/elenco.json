@@ -1,0 +1,22 @@
+{
+  "_leia": "Elenco SINTÉTICO (inventado). As expressões de ANA são a MESMA arte com margens transparentes diferentes.",
+  "personagens": {
+    "ANA": {
+      "nome": "Ana",
+      "cor": "#C8A2C8",
+      "lado": "left",
+      "sprites": {
+        "neutra": "ana_neutra",
+        "sorriso": "ana_sorriso",
+        "surpresa": "ana_surpresa",
+        "pensativa": "ana_pensativa"
+      }
+    },
+    "CAIO": {
+      "nome": "Caio",
+      "cor": "#8FB3D9",
+      "lado": "right",
+      "sprites": { "serio": "caio_serio", "riso": "caio_riso", "cansado": "caio_cansado" }
+    }
+  }
+}

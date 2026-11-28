@@ -1,0 +1,75 @@
+/**
+ * Ícones (Fluent UI, importados por ÁTOMO para não carregar os ~6 mil ícones do pacote).
+ * Os nomes seguem o que cada comando faz; trocar um ícone é só aqui.
+ */
+export { ArrowRedoRegular as RedoIcon } from '@fluentui/react-icons/svg/arrow-redo';
+export { ArrowUndoRegular as UndoIcon } from '@fluentui/react-icons/svg/arrow-undo';
+export { ClipboardPasteRegular as PasteIcon } from '@fluentui/react-icons/svg/clipboard-paste';
+export { CodeRegular as DeveloperIcon } from '@fluentui/react-icons/svg/code';
+export { CopyRegular as CopyIcon } from '@fluentui/react-icons/svg/copy';
+export { CursorClickRegular as ActionIcon } from '@fluentui/react-icons/svg/cursor-click';
+export { CutRegular as CutIcon } from '@fluentui/react-icons/svg/cut';
+export { DeleteRegular as DeleteIcon } from '@fluentui/react-icons/svg/delete';
+export { DrawShapeRegular as DrawIcon } from '@fluentui/react-icons/svg/draw-shape';
+export { EyeOffRegular as HideIcon } from '@fluentui/react-icons/svg/eye-off';
+export { EyeRegular as ShowIcon } from '@fluentui/react-icons/svg/eye';
+export { FolderOpenRegular as OpenIcon } from '@fluentui/react-icons/svg/folder-open';
+export { GamesRegular as GameIcon } from '@fluentui/react-icons/svg/games';
+export { ImageRegular as ImageIcon } from '@fluentui/react-icons/svg/image';
+export { LayerRegular as SelectionPaneIcon } from '@fluentui/react-icons/svg/layer';
+export { PanelRightRegular as FormatPaneIcon } from '@fluentui/react-icons/svg/panel-right';
+export { PlayRegular as PlayIcon } from '@fluentui/react-icons/svg/play';
+export { SaveRegular as SaveIcon } from '@fluentui/react-icons/svg/save';
+export { SearchRegular as SearchIcon } from '@fluentui/react-icons/svg/search';
+export { ShapesRegular as ShapesIcon } from '@fluentui/react-icons/svg/shapes';
+export { SlideAddRegular as NewSlideIcon } from '@fluentui/react-icons/svg/slide-add';
+export { SlideHideRegular as HideSlideIcon } from '@fluentui/react-icons/svg/slide-hide';
+export { SlideMultipleRegular as DuplicateSlideIcon } from '@fluentui/react-icons/svg/slide-multiple';
+export { SlidePlayRegular as PlayCurrentIcon } from '@fluentui/react-icons/svg/slide-play';
+export { SlideTransitionRegular as TransitionIcon } from '@fluentui/react-icons/svg/slide-transition';
+export { SparkleRegular as AnimationIcon } from '@fluentui/react-icons/svg/sparkle';
+export { TextboxRegular as TextboxIcon } from '@fluentui/react-icons/svg/textbox';
+export { ZoomFitRegular as ZoomFitIcon } from '@fluentui/react-icons/svg/zoom-fit';
+export { ZoomInRegular as ZoomInIcon } from '@fluentui/react-icons/svg/zoom-in';
+export { ZoomOutRegular as ZoomOutIcon } from '@fluentui/react-icons/svg/zoom-out';
+// Fonte e Parágrafo (só ícone na faixa, como no Office; N/I/S são glifos — `glyphs.tsx`)
+export { FontDecreaseRegular as FontShrinkIcon } from '@fluentui/react-icons/svg/font-decrease';
+export { FontIncreaseRegular as FontGrowIcon } from '@fluentui/react-icons/svg/font-increase';
+export { LinkRegular as LinkIcon } from '@fluentui/react-icons/svg/link';
+export { TextAlignCenterRegular as AlignCenterIcon } from '@fluentui/react-icons/svg/text-align-center';
+export { TextAlignJustifyRegular as JustifyIcon } from '@fluentui/react-icons/svg/text-align-justify';
+export { TextAlignLeftRegular as AlignLeftIcon } from '@fluentui/react-icons/svg/text-align-left';
+export { TextAlignRightRegular as AlignRightIcon } from '@fluentui/react-icons/svg/text-align-right';
+export { TextClearFormattingRegular as ClearFormattingIcon } from '@fluentui/react-icons/svg/text-clear-formatting';
+export { TextStrikethroughRegular as StrikeIcon } from '@fluentui/react-icons/svg/text-strikethrough';
+export { BoldGlyph as BoldIcon, ItalicGlyph as ItalicIcon, UnderlineGlyph as UnderlineIcon } from './glyphs.tsx';
+export { HighlightRegular as HighlightIcon } from '@fluentui/react-icons/svg/highlight';
+export { TextBulletListLtrRegular as BulletsIcon } from '@fluentui/react-icons/svg/text-bullet-list-ltr';
+export { TextColorRegular as FontColorIcon } from '@fluentui/react-icons/svg/text-color';
+export { TextLineSpacingRegular as LineSpacingIcon } from '@fluentui/react-icons/svg/text-line-spacing';
+export { TextIndentIncreaseLtrRegular as ListIndentIcon } from '@fluentui/react-icons/svg/text-indent-increase-ltr';
+export { TextIndentDecreaseLtrRegular as ListOutdentIcon } from '@fluentui/react-icons/svg/text-indent-decrease-ltr';
+export { BorderOutsideRegular as ShapeOutlineIcon } from '@fluentui/react-icons/svg/border-outside';
+export { PaintBucketRegular as ShapeFillIcon } from '@fluentui/react-icons/svg/paint-bucket';
+// Janela (E03): ícones dos GRUPOS recolhidos, Opções, JSON do Objeto, barra de status
+export { BracesRegular as BracesIcon } from '@fluentui/react-icons/svg/braces';
+export { ChatMultipleRegular as SpeechIcon } from '@fluentui/react-icons/svg/chat-multiple';
+export { CheckmarkCircleRegular as CheckIcon } from '@fluentui/react-icons/svg/checkmark-circle';
+export { ClipboardRegular as ClipboardIcon } from '@fluentui/react-icons/svg/clipboard';
+export { ClockRegular as TimingIcon } from '@fluentui/react-icons/svg/clock';
+export { EditRegular as EditingIcon } from '@fluentui/react-icons/svg/edit';
+export { EyeRegular as ShowGroupIcon } from '@fluentui/react-icons/svg/eye';
+export { ImageEditRegular as PictureAdjustIcon } from '@fluentui/react-icons/svg/image-edit';
+export { KeyboardRegular as KeyboardIcon } from '@fluentui/react-icons/svg/keyboard';
+export { MusicNote2PlayRegular as PlaybackIcon } from '@fluentui/react-icons/svg/music-note-2-play';
+export { PaintBrushRegular as StylesIcon } from '@fluentui/react-icons/svg/paint-brush';
+export { PositionForwardRegular as ArrangeIcon } from '@fluentui/react-icons/svg/position-forward';
+export { RulerRegular as SizeIcon } from '@fluentui/react-icons/svg/ruler';
+export { SettingsRegular as OptionsIcon } from '@fluentui/react-icons/svg/settings';
+export { SlideLayoutRegular as SlideLayoutIcon } from '@fluentui/react-icons/svg/slide-layout';
+export { SlideSettingsRegular as SlideSetupIcon } from '@fluentui/react-icons/svg/slide-settings';
+export { TextFontRegular as FontGroupIcon } from '@fluentui/react-icons/svg/text-font';
+export { TextParagraphRegular as ParagraphGroupIcon } from '@fluentui/react-icons/svg/text-paragraph';
+export { VideoClipRegular as MediaIcon } from '@fluentui/react-icons/svg/video-clip';
+export { WarningRegular as WarningIcon } from '@fluentui/react-icons/svg/warning';
+export { WindowNewRegular as WindowIcon } from '@fluentui/react-icons/svg/window-new';

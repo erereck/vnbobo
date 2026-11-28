@@ -1,0 +1,333 @@
+{
+  "format": "novelo/1",
+  "chapter": "cap1",
+  "section": "cenas",
+  "slides": [
+    {
+      "id": "cap1.s2",
+      "name": "Primeira fala",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "kind": "linear",
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          {
+            "color": "#F3D9B1",
+            "pos": 0
+          },
+          {
+            "color": "#FFFFFF",
+            "pos": 1
+          }
+        ]
+      },
+      "hidden": false,
+      "layout": "fala",
+      "line": {
+        "runs": [
+          {
+            "text": "Oi! Esta é a primeira fala. Escreva a sua aqui — use a aba Fala, embaixo, e Enter para a próxima."
+          }
+        ],
+        "speaker": "ana"
+      },
+      "objects": []
+    },
+    {
+      "id": "cap1.s3",
+      "name": "Segunda fala",
+      "kind": "dialogue",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "type": "none"
+      },
+      "hidden": false,
+      "inherits": {
+        "from": "cap1.s2"
+      },
+      "line": {
+        "runs": [
+          {
+            "text": "E eu sou o Beto. Para trocar quem fala, use Jogo › Falante (Ctrl+1, Ctrl+2…)."
+          }
+        ],
+        "speaker": "beto"
+      },
+      "objects": []
+    },
+    {
+      "id": "cap1.s4",
+      "name": "Escolha",
+      "kind": "exploration",
+      "advance": {
+        "onClick": false
+      },
+      "background": {
+        "kind": "linear",
+        "type": "gradient",
+        "angle": 90,
+        "stops": [
+          {
+            "color": "#BFD9EA",
+            "pos": 0
+          },
+          {
+            "color": "#FFFFFF",
+            "pos": 1
+          }
+        ]
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "cap1.s4/2",
+          "name": "Pergunta",
+          "kind": "shape",
+          "x": 120,
+          "y": 70,
+          "w": 720,
+          "h": 90,
+          "fill": {
+            "type": "solid",
+            "color": "#FFFFFFE6"
+          },
+          "geometry": {
+            "adjust": {
+              "adj": 20000
+            },
+            "preset": "roundRect"
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 10,
+              "l": 14,
+              "r": 14,
+              "t": 10
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#222222",
+                    "font": "Comic Sans MS",
+                    "size": 30,
+                    "text": "E agora, para onde vamos?"
+                  }
+                ]
+              }
+            ],
+            "role": "ui",
+            "wrap": true
+          }
+        },
+        {
+          "id": "cap1.s4/3",
+          "name": "Ir ao parque",
+          "kind": "shape",
+          "x": 300,
+          "y": 220,
+          "w": 360,
+          "h": 64,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "adjust": {
+              "adj": 30000
+            },
+            "preset": "roundRect"
+          },
+          "line": {
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "width": 2
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "cap1.s5"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 10,
+              "l": 14,
+              "r": 14,
+              "t": 10
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#FFFFFF",
+                    "font": "Calibri",
+                    "size": 24,
+                    "text": "Ir ao parque"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        },
+        {
+          "id": "cap1.s4/4",
+          "name": "Ouvir de novo",
+          "kind": "shape",
+          "x": 300,
+          "y": 310,
+          "w": 360,
+          "h": 64,
+          "fill": {
+            "type": "solid",
+            "color": "#4472C4"
+          },
+          "geometry": {
+            "adjust": {
+              "adj": 30000
+            },
+            "preset": "roundRect"
+          },
+          "line": {
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "width": 2
+          },
+          "on": {
+            "click": [
+              {
+                "do": "goto",
+                "slide": "cap1.s2"
+              }
+            ]
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 10,
+              "l": 14,
+              "r": 14,
+              "t": 10
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#FFFFFF",
+                    "font": "Calibri",
+                    "size": 24,
+                    "text": "Ouvir de novo"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          },
+          "ui": true
+        }
+      ]
+    },
+    {
+      "id": "cap1.s5",
+      "name": "Fim",
+      "kind": "cutscene",
+      "advance": {
+        "onClick": false,
+        "tapActions": [
+          {
+            "do": "next"
+          }
+        ],
+        "tapAnywhere": true
+      },
+      "background": {
+        "type": "solid",
+        "color": "#1E1E1E"
+      },
+      "hidden": false,
+      "objects": [
+        {
+          "id": "cap1.s5/2",
+          "name": "Fim",
+          "kind": "shape",
+          "x": 180,
+          "y": 200,
+          "w": 600,
+          "h": 140,
+          "fill": {
+            "type": "none"
+          },
+          "geometry": {
+            "preset": "rect"
+          },
+          "text": {
+            "anchor": "ctr",
+            "autofit": "none",
+            "insets": {
+              "b": 10,
+              "l": 14,
+              "r": 14,
+              "t": 10
+            },
+            "paragraphs": [
+              {
+                "align": "ctr",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#FFFFFF",
+                    "font": "Comic Sans MS",
+                    "size": 48,
+                    "text": "Fim do capítulo 1"
+                  }
+                ]
+              }
+            ],
+            "wrap": true
+          }
+        }
+      ],
+      "transition": {
+        "type": "fade",
+        "ms": 700
+      }
+    }
+  ]
+}

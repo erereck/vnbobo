@@ -1,0 +1,106 @@
+// Galeria desenhada: as 20 telas cheias (o botão aparece depois de a tela ser vista — marcarVistos).
+@cena galeria titulo="Galeria"
+#grade
+@fundo fundo_titulo
+@botao "Voltar" em=12%,9%,20%,13% acao=menu:titulo como=voltar
+@botao "01" em=12%,30%,17%,14% acao=ir:#v01 como=g01 se flag(galeria.tela_01)
+@botao "02" em=31%,30%,17%,14% acao=ir:#v02 como=g02 se flag(galeria.tela_02)
+@botao "03" em=50%,30%,17%,14% acao=ir:#v03 como=g03 se flag(galeria.tela_03)
+@botao "04" em=69%,30%,17%,14% acao=ir:#v04 como=g04 se flag(galeria.tela_04)
+@botao "05" em=88%,30%,17%,14% acao=ir:#v05 como=g05 se flag(galeria.tela_05)
+@botao "06" em=12%,47%,17%,14% acao=ir:#v06 como=g06 se flag(galeria.tela_06)
+@botao "07" em=31%,47%,17%,14% acao=ir:#v07 como=g07 se flag(galeria.tela_07)
+@botao "08" em=50%,47%,17%,14% acao=ir:#v08 como=g08 se flag(galeria.tela_08)
+@botao "09" em=69%,47%,17%,14% acao=ir:#v09 como=g09 se flag(galeria.tela_09)
+@botao "10" em=88%,47%,17%,14% acao=ir:#v10 como=g10 se flag(galeria.tela_10)
+@botao "11" em=12%,64%,17%,14% acao=ir:#v11 como=g11 se flag(galeria.tela_11)
+@botao "12" em=31%,64%,17%,14% acao=ir:#v12 como=g12 se flag(galeria.tela_12)
+@botao "13" em=50%,64%,17%,14% acao=ir:#v13 como=g13 se flag(galeria.tela_13)
+@botao "14" em=69%,64%,17%,14% acao=ir:#v14 como=g14 se flag(galeria.tela_14)
+@botao "15" em=88%,64%,17%,14% acao=ir:#v15 como=g15 se flag(galeria.tela_15)
+@botao "16" em=12%,81%,17%,14% acao=ir:#v16 como=g16 se flag(galeria.tela_16)
+@botao "17" em=31%,81%,17%,14% acao=ir:#v17 como=g17 se flag(galeria.tela_17)
+@botao "18" em=50%,81%,17%,14% acao=ir:#v18 como=g18 se flag(galeria.tela_18)
+@botao "19" em=69%,81%,17%,14% acao=ir:#v19 como=g19 se flag(galeria.tela_19)
+@botao "20" em=88%,81%,17%,14% acao=ir:#v20 como=g20 se flag(galeria.tela_20)
+@clique
+#v01 palco=limpo
+@tela tela_01
+@clique
+-> #grade
+#v02 palco=limpo
+@tela tela_02
+@clique
+-> #grade
+#v03 palco=limpo
+@tela tela_03
+@clique
+-> #grade
+#v04 palco=limpo
+@tela tela_04
+@clique
+-> #grade
+#v05 palco=limpo
+@tela tela_05
+@clique
+-> #grade
+#v06 palco=limpo
+@tela tela_06
+@clique
+-> #grade
+#v07 palco=limpo
+@tela tela_07
+@clique
+-> #grade
+#v08 palco=limpo
+@tela tela_08
+@clique
+-> #grade
+#v09 palco=limpo
+@tela tela_09
+@clique
+-> #grade
+#v10 palco=limpo
+@tela tela_10
+@clique
+-> #grade
+#v11 palco=limpo
+@tela tela_11
+@clique
+-> #grade
+#v12 palco=limpo
+@tela tela_12
+@clique
+-> #grade
+#v13 palco=limpo
+@tela tela_13
+@clique
+-> #grade
+#v14 palco=limpo
+@tela tela_14
+@clique
+-> #grade
+#v15 palco=limpo
+@tela tela_15
+@clique
+-> #grade
+#v16 palco=limpo
+@tela tela_16
+@clique
+-> #grade
+#v17 palco=limpo
+@tela tela_17
+@clique
+-> #grade
+#v18 palco=limpo
+@tela tela_18
+@clique
+-> #grade
+#v19 palco=limpo
+@tela tela_19
+@clique
+-> #grade
+#v20 palco=limpo
+@tela tela_20
+@clique
+-> #grade

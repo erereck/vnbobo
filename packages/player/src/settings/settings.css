@@ -1,0 +1,72 @@
+/*
+ * Configurações (`settings/**`): interruptores, deslizantes, caixas de seleção, ajuda das opções. Extraído do
+ * `style.css` na F8 (S1, extração mecânica — mesmas regras, mesma ordem; o `main.ts` importa este arquivo DEPOIS do
+ * `style.css`). Dono depois do S1: F8.07.
+ */
+
+.nvp-toggle,
+.nvp-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--vnbobo-touch-min);
+  font-size: 16px;
+}
+
+.nvp-toggle input {
+  width: 24px;
+  height: 24px;
+}
+
+.nvp-range input {
+  flex: 1;
+  min-height: var(--vnbobo-touch-min);
+}
+
+.nvp-help {
+  margin-top: -8px;
+  text-align: left;
+  padding-left: 34px;
+}
+
+/* F8.07 — grupos das Configurações ("Leitura e acessibilidade", opções do jogo) */
+.nvp-settings-group {
+  margin: 12px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/*
+ * F8.07 — o ▶ discreto num passo sem caixa (`player.idleHintMs`, `vn.ts`): canto inferior direito, sem roubar o toque
+ * (o toque em qualquer lugar continua avançando). Mora aqui porque o `main.ts` já importa esta folha.
+ */
+.nvp-idle-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--vnbobo-ui-fg);
+  opacity: 0.55;
+  text-shadow: 0 0 4px var(--vnbobo-hint-bg);
+  animation: nvp-idle-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes nvp-idle-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvp-idle-hint {
+    animation: none;
+  }
+}
+
+[data-nv-motion='reduced'] .nvp-idle-hint {
+  animation: none;
+}

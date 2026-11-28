@@ -1,0 +1,72 @@
+{
+  "bgm": null,
+  "callStack": [
+    {
+      "callee": "cap1.s5",
+      "passage": {
+        "section": "cap1/parque",
+        "chosen": {
+          "cap1.s4": "cap1.s4/1"
+        },
+        "visits": {
+          "cap1.s5": 2
+        }
+      },
+      "returnTo": "cap1.s4"
+    }
+  ],
+  "chapterId": "cap1",
+  "checkpoint": {
+    "callStack": [],
+    "passage": {
+      "section": "cap1/parque",
+      "chosen": {
+        "cap1.s4": "cap1.s4/1"
+      },
+      "visits": {
+        "cap1.s5": 2
+      }
+    },
+    "slideId": "cap1.s5",
+    "vars": {
+      "conchas": [],
+      "simpatia": 1,
+      "tentativas": 0,
+      "total_conchas": 3
+    },
+    "world": {
+      "identities": {},
+      "objects": {}
+    }
+  },
+  "formatVersion": 1,
+  "history": ["cap1.s1", "cap1.s2", "cap1.s3", "cap1.s4", "cap1.s5"],
+  "label": "Parque",
+  "onEnterApplied": true,
+  "passage": {
+    "section": "cap1/parque",
+    "chosen": {
+      "cap1.s4": "cap1.s4/1"
+    },
+    "visits": {
+      "cap1.s5": 2
+    }
+  },
+  "playtimeMs": 60000,
+  "projectId": "f8",
+  "slideId": "cap1.s5",
+  "slotId": "24",
+  "thumb": "b0bddbff73a4d537",
+  "timestamp": "2026-10-25T12:00:00.000Z",
+  "vars": {
+    "conchas": ["espiral"],
+    "simpatia": 1,
+    "tentativas": 1,
+    "total_conchas": 3
+  },
+  "visited": ["cap1.s1", "cap1.s2", "cap1.s3", "cap1.s4", "cap1.s5"],
+  "world": {
+    "identities": {},
+    "objects": {}
+  }
+}

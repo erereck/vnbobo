@@ -1,0 +1,21 @@
+// Ordem livre: rótulo de retorno (#hub) com a pergunta numa caixa depois dele; listas ([] e +=); @se com salto para
+// outra cena; opções que somem quando já foram escolhidas; as cenas das estantes voltam com "-> biblioteca#hub".
+@cena biblioteca titulo="A biblioteca"
+@estado maleta=aberta
+@fundo fundo_biblioteca transicao=esmaecer 600
+@entra ANA expr=casual/neutra em=esquerda
+@entra LIA expr=neutra em=direita
+@objeto texto "SILÊNCIO, POR FAVOR" em=50%,12%,30%,10% estilo=lousa como=aviso
+LIA: O almanaque que vocês procuram está numa destas estantes.
+@sai aviso
+@var visitadas = []
+@var palpites = []
+#hub
+@se len(visitadas) == 3
+-> quiz#pergunta
+@fim
+> Qual estante olhar agora?
+@escolha tipo=interacao
+  * A estante azul. -> estante_a se !has(visitadas, "azul") {visitadas += "azul"}
+  * A estante verde. -> estante_b se !has(visitadas, "verde") {visitadas += "verde"}
+  * A estante amarela. -> estante_c se !has(visitadas, "amarela") {visitadas += "amarela"} ^amarela

@@ -1,0 +1,47 @@
+/*
+ * Tela de capítulos (`chapters/chapters.ts`) e a linha "jogar sem internet" de cada capítulo. Extraído do `style.css`
+ * na F8 (S1, extração mecânica — mesmas regras, mesma ordem; o `main.ts` importa este arquivo DEPOIS do `style.css`).
+ * Dono depois do S1: F8.09 (a borda usa `var(--vnbobo-divider)` do tema — pedido 3 da F8.05).
+ */
+
+.nvp-chapter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--vnbobo-divider);
+}
+
+.nvp-chapter.nvp-locked {
+  opacity: 0.55;
+}
+
+/* capítulos: linha principal + linha "jogar sem internet" */
+.nvp-chapter {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.nvp-chapter-main,
+.nvp-offline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nvp-offline .nvp-btn {
+  font-size: 14px;
+}
+
+.nvp-offline-status {
+  text-align: left;
+}
+
+/* PE41: a nota do "Revisitar" desligado (capítulo em andamento) — embaixo da linha, alinhada à direita */
+.nvp-chapter-note {
+  margin: 0;
+  text-align: right;
+}

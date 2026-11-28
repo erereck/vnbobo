@@ -1,0 +1,116 @@
+{
+  "format": "novelo-profile/1",
+  "id": "generic",
+  "title": "Genérico (JANTAR e jogos sem VBA)",
+  "description": "Hyperlinks nativos (para qualquer jogo) + as regras SÓ do JANTAR (projects jantar: o hack de save do Slide215 — Save/Continuar/NovoJogo com o Label1 ActiveX como armazenamento —, a seta de fala — triângulo com nextslide — como tocar-em-qualquer-lugar, DECISOES #8, e a zona de início dos labirintos de hover, params.slides, DIRECAO #22). O JANTAR é reconhecido pelo CONTEÚDO (params.projectMarks: o VBA com Slide215.Save/Continuar/NovoJogo), não pelo ID do projeto — no editor o ID sai do nome do arquivo. W19 (PPTX-09/13): antes, a seta e o Label1 valiam para qualquer jogo importado com este perfil.",
+  "macros": [
+    {
+      "id": "jantar-save",
+      "projects": ["jantar"],
+      "macro": "Save",
+      "module": "Slide215",
+      "actions": [{ "do": "save" }],
+      "category": "system",
+      "note": "save point (lixeira): salva a posição; o original guardava o índice no Label1"
+    },
+    {
+      "id": "jantar-continue",
+      "projects": ["jantar"],
+      "macro": "Continuar",
+      "module": "Slide215",
+      "actions": [{ "do": "load", "slot": "latest" }],
+      "category": "system",
+      "note": "o original pulava para o save do AUTOR (761) gravado no arquivo — DECISOES #10"
+    },
+    {
+      "id": "jantar-new",
+      "projects": ["jantar"],
+      "macro": "NovoJogo",
+      "module": "Slide215",
+      "actions": [{ "do": "goto", "slide": "$slide(#3)" }],
+      "category": "nav",
+      "note": "Slide215.NovoJogo = GotoSlide 3 (o jogo não tem variáveis)"
+    },
+    {
+      "id": "seta-fala-next",
+      "projects": ["jantar"],
+      "macro": "jump:nextslide",
+      "match": { "source": "shapeName", "pattern": "^Triângulo isósceles \\d+$" },
+      "actions": [{ "do": "next" }],
+      "category": "nav",
+      "advance": true,
+      "note": "botão próximo do template de fala (triângulo girado 90°): o slide vira tocar-em-qualquer-lugar"
+    },
+    {
+      "id": "seta-fala-salto",
+      "projects": ["jantar"],
+      "macro": "jump:sldjump",
+      "match": { "source": "shapeName", "pattern": "^Triângulo isósceles \\d+$" },
+      "actions": [{ "do": "goto", "slide": "$target" }],
+      "category": "nav",
+      "advance": true
+    }
+  ],
+  "shapes": [
+    {
+      "id": "label1",
+      "projects": ["jantar"],
+      "name": "^Label1$",
+      "remove": true,
+      "note": "ActiveX usado como armazenamento do save"
+    }
+  ],
+  "params": {
+    "projectMarks": {
+      "jantar": {
+        "vba": ["Slide215.Save", "Slide215.Continuar", "Slide215.NovoJogo"],
+        "note": "W19: o arquivo é o JANTAR quando o VBA tem o hack de save do Slide215 (os 3 procedimentos) — vale com qualquer ID de projeto (no editor o ID sai do nome do arquivo) e nunca num jogo que só se chama Jantar. Os papéis de fala (textRoles) continuam pelo ID (I01)."
+      }
+    },
+    "textRoles": {
+      "note": "I01 (F5), só o projeto JANTAR (projects + cap1 — o perfil é compartilhado: sem o filtro, outra importação genérica com o mesmo desenho seria marcada): a pílula de fala (mesma largura em todos os slides) e a etiqueta do nome (pílula pequena encostada nela); reserva: semelhante e continuação (CONTRACT do importador, seção I01).",
+      "rules": [
+        {
+          "id": "jantar-pilula",
+          "role": "dialogue",
+          "projects": ["jantar"],
+          "chapters": ["cap1"],
+          "geometry": "roundRect",
+          "box": { "w": 518.2 }
+        },
+        {
+          "id": "jantar-etiqueta",
+          "role": "speaker",
+          "projects": ["jantar"],
+          "chapters": ["cap1"],
+          "geometry": "roundRect",
+          "box": { "h": 34.48 },
+          "font": "^Arial Rounded MT Bold$",
+          "size": [20, 20],
+          "text": "\\p{L}|^\\?+$",
+          "maxChars": 24,
+          "near": 8
+        }
+      ]
+    },
+    "onEnd": {
+      "*": "loop"
+    },
+    "slides": {
+      "cap1": {
+        "215": {
+          "projects": ["jantar"],
+          "touchStartZone": { "x": 704, "y": 74, "w": 82, "h": 76 },
+          "hoverGoals": ["^Seta para a direita 9$"],
+          "note": "JANTAR, labirinto das cobras (hover → 214): nenhum shape marca a entrada; o cursor entra pela seta do 213/214 (centro 765×105 pt). A zona é o bolsão livre em volta dela, sem tocar em nenhuma cobra (DIRECAO #22). O alvo vira hover por arrasto (hoverGoals, pedido 1 da G5 — com o cursor de toque da G7b)"
+        },
+        "525": {
+          "projects": ["jantar"],
+          "touchStartZone": ["^Imagem 7$"],
+          "hoverGoals": ["^Imagem 39$"],
+          "note": "JANTAR, labirinto do intestino (hover no fundo → 523): o caminho começa no quadrado onde fica o macarrão clicado no 524 (DIRECAO #22); alvo por arrasto (hoverGoals)"
+        }
+      }
+    }
+  }
+}
