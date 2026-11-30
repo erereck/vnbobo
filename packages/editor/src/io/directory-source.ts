@@ -15,6 +15,7 @@
  *   puro): a imagem original aparece e a abertura avisa "cores aproximadas".
  */
 import { collectImageRefs, imageVariantKey, slugify, type AssetId, type ImageRef, type Project } from '@vnbobo/format';
+import { hasServer } from '../app/host.ts';
 import { assertSafePath, type ProjectFs } from './fs.ts';
 import { familiesCssUrl, writerOf, type ImageUrlOptions, type ProjectSource } from './source.ts';
 
@@ -138,12 +139,21 @@ export function directoryFs(root: FileSystemDirectoryHandle): ProjectFs {
 
 type UrlApi = Pick<typeof URL, 'createObjectURL' | 'revokeObjectURL'>;
 
+/** W20: as fontes livres da pasta — a rota do servidor ou, no editor como site, o `fonts.css` estático do site. */
+const defaultFontCss = (): string => (hasServer() ? '/__vnbobo/api/fonts.css' : './fonts/fonts.css');
+
 export interface DirectorySourceOptions {
   /** Nome para mostrar (padrão: o nome da pasta). */
   label?: string;
   /**
+   * W20: chave da fonte (trava entre abas, diário antes do `uid`, Recentes). Padrão `dir:<nome da pasta>`; os projetos
+   * deste navegador usam `nav:<id>` (duas pastas com o mesmo nome não colidem).
+   */
+  key?: string;
+  /**
    * Rota de `@font-face` das fontes livres no servidor local (padrão `/__vnbobo/api/fonts.css`: o
-   * editor da F4 sempre roda com ele); `null` = fontes do sistema (editor só no navegador, F7).
+   * editor da F4 sempre roda com ele; W20: no editor como site, `./fonts/fonts.css` — o arquivo estático do site);
+   * `null` = fontes do sistema.
    */
   fontCssBase?: string | null;
   url?: UrlApi;
@@ -206,7 +216,7 @@ export function createDirectorySource(
   return {
     kind: 'directory',
     handle,
-    key: `dir:${slugify(handle.name) || 'pasta'}`,
+    key: opts.key ?? `dir:${slugify(handle.name) || 'pasta'}`,
     label: opts.label ?? `Pasta: ${handle.name}`,
     fs,
     ...(fs ? {} : { readOnlyReason: 'Sem permissão para gravar nesta pasta: use Salvar como….' }),
@@ -268,13 +278,13 @@ export function createDirectorySource(
     },
     mediaUrl: (asset) => fileUrl(asset),
     fontCssUrl() {
-      const base = opts.fontCssBase === undefined ? '/__vnbobo/api/fonts.css' : opts.fontCssBase;
+      const base = opts.fontCssBase === undefined ? defaultFontCss() : opts.fontCssBase;
       if (!base || !project) return null;
       const families = [...new Set(Object.values(project.fonts.substitutions).map((s) => s.family))].sort();
       return families.length ? `${base}?${families.map((f) => `f=${encodeURIComponent(f)}`).join('&')}` : null;
     },
     fontCssUrlFor(families) {
-      const base = opts.fontCssBase === undefined ? '/__vnbobo/api/fonts.css' : opts.fontCssBase;
+      const base = opts.fontCssBase === undefined ? defaultFontCss() : opts.fontCssBase;
       return base ? familiesCssUrl(base, families) : null;
     },
     dispose() {

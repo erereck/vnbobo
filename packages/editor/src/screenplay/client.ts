@@ -12,6 +12,7 @@ import {
   type ScreenplayStatus,
   type ScreenplayUpdateReply,
 } from './protocol.ts';
+import { serverFetch } from '../app/host.ts';
 
 export interface ProjectLocation {
   readonly root: DevRoot;
@@ -28,7 +29,7 @@ export function openProjectLocation(store: EditorStore): ProjectLocation | null 
 
 export async function fetchScreenplayStatus(
   loc: ProjectLocation,
-  fetcher: typeof fetch = fetch,
+  fetcher: typeof fetch = serverFetch,
 ): Promise<ScreenplayStatus | null> {
   try {
     const r = await fetcher(base(loc).replace('%A', 'status'));
@@ -42,7 +43,7 @@ export async function fetchScreenplayStatus(
 export async function requestScreenplayUpdate(
   loc: ProjectLocation,
   folder: string,
-  fetcher: typeof fetch = fetch,
+  fetcher: typeof fetch = serverFetch,
 ): Promise<ScreenplayUpdateReply> {
   let r: Response;
   try {

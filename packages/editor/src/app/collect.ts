@@ -6,7 +6,12 @@
  * Regra: módulos na ordem do CAMINHO (estável entre máquinas), definições pela `order` e depois pelo
  * `id`; ID repetido é erro (duas tarefas não podem entregar o mesmo item sem saber uma da outra); um
  * módulo sem a exportação esperada é ignorado (arquivo da tarefa ainda vazio).
+ *
+ * W20 (editor como site): uma definição com `needsServer: true` só existe com o servidor do VNbobo — sem ele
+ * (`hasServer()`, `host.ts`) o `collect` a descarta (Contas de publicação, Atualizar do roteiro, Atualizações do
+ * portátil…). Cada dono marca a sua; nenhum `if` espalhado pela interface.
  */
+import { hasServer } from './host.ts';
 
 /** O mínimo de toda definição recolhida. */
 export interface ContributionDef {
@@ -14,6 +19,13 @@ export interface ContributionDef {
   readonly id: string;
   /** Ordem (menor primeiro). */
   readonly order: number;
+  /** W20: só com o servidor do VNbobo (o modo site descarta). */
+  readonly needsServer?: boolean;
+}
+
+/** W20: tira as definições `needsServer` quando não há o servidor do VNbobo (o modo site). */
+export function withoutServerOnly<T extends { readonly needsServer?: boolean }>(list: readonly T[]): T[] {
+  return hasServer() ? [...list] : list.filter((d) => !d.needsServer);
 }
 
 /**
@@ -38,6 +50,7 @@ export function collectContributions<T extends ContributionDef>(
       const other = seen.get(def.id);
       if (other) throw new Error(`${point}: ID repetido "${def.id}" (${other} e ${path})`);
       seen.set(def.id, path);
+      if (def.needsServer && !hasServer()) continue;
       out.push(def);
     }
   }

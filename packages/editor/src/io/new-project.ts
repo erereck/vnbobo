@@ -13,6 +13,7 @@ import { newUlid as formatUlid, serializeDocument } from '@vnbobo/format';
 import type { EditorStore } from '../doc/store.ts';
 import { commitFiles, SAVE_MANIFEST, TMP_SUFFIX } from './commit.ts';
 import { copyDevProject, createDevProject, createRawDevSource, devLocation, type DevRoot } from './dev-source.ts';
+import { browserProjectSource, newBrowserFolder } from './browser-projects.ts';
 import { createDirectorySource, directoryFs } from './directory-source.ts';
 import { textBytes, type ProjectFs } from './fs.ts';
 import { sha256Hex } from './hash.ts';
@@ -25,6 +26,7 @@ import { patchIoView } from './view.ts';
 import type { ProjectSource } from './source.ts';
 import { isSwitchable } from './switchable.ts';
 import { newProjectFiles, type TemplateInfo } from './templates.ts';
+import { serverFetch } from '../app/host.ts';
 
 export interface CreatedProject {
   source: ProjectSource;
@@ -47,7 +49,7 @@ export async function createProjectOnServer(
   template: TemplateInfo['id'],
   opts: { id: string; title: string; fetcher?: typeof fetch; newUlid?: () => string },
 ): Promise<CreatedProject> {
-  const fetcher = opts.fetcher ?? fetch;
+  const fetcher = opts.fetcher ?? serverFetch;
   await createDevProject('local', opts.id, fetcher);
   const source = createRawDevSource('local', opts.id, fetcher);
   await writeNewProject(
@@ -121,11 +123,15 @@ export { rebaseProjectId, setProjectId };
 
 export type SaveAsTarget =
   | { kind: 'server'; id: string; fetcher?: typeof fetch }
-  | { kind: 'folder'; handle: FileSystemDirectoryHandle; id: string };
+  | { kind: 'folder'; handle: FileSystemDirectoryHandle; id: string }
+  /** W20: uma pasta nova em "Projetos neste navegador" (o ID sai do nome, sem repetir os de lá). */
+  | { kind: 'browser'; id: string; title: string };
 
 export interface SaveAsResult extends SaveResult {
   /** Onde ficou a cópia. */
   target?: ProjectSource;
+  /** W20: o ID da cópia (no navegador pode diferir do pedido). */
+  id?: string;
 }
 
 /**
@@ -155,9 +161,17 @@ export async function saveProjectAs(
   const current = isSwitchable(session.source) ? session.source.target : session.source;
   const loc = devLocation(current);
   let copy: ProjectSource;
+  /** O ID da cópia (no navegador, o da pasta nova — pode ganhar `-2` se o nome já existir). */
+  let newId = target.id;
   try {
-    if (target.kind === 'server') {
-      const fetcher = target.fetcher ?? fetch;
+    if (target.kind === 'browser') {
+      const made = await newBrowserFolder(target.title);
+      newId = made.id;
+      await copyProjectFiles(current.fs ?? readOnlyFs(current), directoryFs(made.dir), opts.onProgress);
+      copy = browserProjectSource(made.dir, made.id, target.title);
+      await (copy as ReturnType<typeof createDirectorySource>).prepare(st.doc.project);
+    } else if (target.kind === 'server') {
+      const fetcher = target.fetcher ?? serverFetch;
       if (loc) await copyDevProject(loc, target.id, fetcher);
       else {
         await createDevProject('local', target.id, fetcher);
@@ -193,7 +207,7 @@ export async function saveProjectAs(
   session.meta = meta;
   session.patches = null;
   // o ID agora é o da pasta nova (o Salvar confere — desfazer além daqui não o devolve ao original)
-  session.projectId = target.id;
+  session.projectId = newId;
   // cópia recém-feita (sem manifesto: a gravação do `editor.json` acabou de terminar)
   session.manifestChecked = true;
   for (const k of [...session.hashes.keys()])
@@ -216,9 +230,9 @@ export async function saveProjectAs(
   if (journal) await tidyJournal(store, session, journal, oldKey, meta.uid);
   // o ID da pasta nova SEM entrada na história: o 1º Ctrl+Z desfaz uma edição de verdade, desfazer
   // nunca devolve o ID do original e o Salvar não apaga o refazer (`rebaseProjectId`)
-  rebaseProjectId(store, target.id);
+  rebaseProjectId(store, newId);
   const r = await saveProject(store, opts);
-  return { ...r, target: copy };
+  return { ...r, target: copy, id: newId };
 }
 
 /** `ProjectFs` só de leitura sobre uma fonte sem `fs` (exemplo embutido → cópia por arquivos). */

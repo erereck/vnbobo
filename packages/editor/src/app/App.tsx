@@ -31,6 +31,7 @@ import { applyStoredPrefs, persistViewPrefs } from './preferences.ts';
 import { Shell } from './Shell.tsx';
 import { StartScreen, type OpenRequest } from './StartScreen.tsx';
 import { vnboboTheme } from './theme.ts';
+import { hasServer } from './host.ts';
 
 const FILL = { height: '100%', width: '100%' } as const;
 
@@ -252,7 +253,9 @@ export function App(props: AppProps) {
   }, [store]);
 
   useEffect(() => {
-    document.title = title ? `${title}${dirty ? ' •' : ''} — VNbobo` : 'VNbobo — Editor';
+    // W20: no editor como site, "VNbobo (navegador)"
+    const app = hasServer() ? 'VNbobo' : 'VNbobo (navegador)';
+    document.title = title ? `${title}${dirty ? ' •' : ''} — ${app}` : `${app} — Editor`;
   }, [title, dirty]);
 
   // um comando pediu uma página do Arquivo (`requestBackstagePage` — ex.: Atualizar do roteiro): abre o Arquivo; o

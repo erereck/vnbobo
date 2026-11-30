@@ -1,7 +1,8 @@
 /**
  * RECENTES (Arquivo › Abrir): os últimos projetos abertos NESTE navegador — do servidor local (pelo
  * `<raiz>/<id>`) e pastas do computador (o `FileSystemDirectoryHandle` é guardado no IndexedDB; ao
- * reabrir, `requestPermission` com o clique da pessoa). Nada vai para o projeto.
+ * reabrir, `requestPermission` com o clique da pessoa). W20: os projetos deste navegador (OPFS) entram como
+ * `nav:<id>` e reabrem pelo ID. Nada vai para o projeto.
  */
 import { editorDb, type RecentRecord } from './idb.ts';
 import type { ProjectSource } from './source.ts';
@@ -25,7 +26,8 @@ export function recentOf(
   const handle = (real as Partial<{ handle: FileSystemDirectoryHandle }>).handle;
   if (real.kind === 'directory' && handle) {
     return {
-      id: `dir:${uid ?? `${handle.name}|${title}`}`,
+      // W20: projeto deste navegador = `nav:<id>` (a chave da fonte; reaberto pelo ID — `uiOpenRecent`)
+      id: real.key.startsWith('nav:') ? real.key : `dir:${uid ?? `${handle.name}|${title}`}`,
       kind: 'directory',
       title,
       label: real.label,
@@ -89,5 +91,16 @@ export async function removeRecent(id: string): Promise<void> {
     await editorDb()?.recents.delete(id);
   } catch {
     // ignora
+  }
+}
+
+/** W20: muda o título de um Recente (projeto deste navegador renomeado fechado). */
+export async function retitleRecent(id: string, title: string): Promise<void> {
+  try {
+    const db = editorDb();
+    const old = await db?.recents.get(id);
+    if (db && old && old.title !== title) await db.recents.put({ ...old, title, label: `${title} (neste navegador)` });
+  } catch {
+    // Recentes são conveniência
   }
 }

@@ -7,6 +7,7 @@
  * deles é segurada e a barra de mensagens diz "em breve" (`shortcuts.ts`).
  */
 import type { EditorEnv } from '../app/env.tsx';
+import { withoutServerOnly } from '../app/collect.ts';
 import type { TaskPaneId } from '../doc/store.ts';
 import { slidesFocus, st } from './helpers.ts';
 import {
@@ -467,5 +468,11 @@ export function createRegistry(extra: readonly UiCommand[] = []): UiCommandRegis
   const fromTasks = Object.keys(modules)
     .sort()
     .flatMap((k) => modules[k]?.COMMANDS ?? []);
-  return new UiCommandRegistry().register(...BUILTIN_COMMANDS, ...PLANNED_COMMANDS, ...fromTasks, ...extra);
+  // W20: sem o servidor do VNbobo (editor como site), os comandos `needsServer` não entram
+  return new UiCommandRegistry().register(
+    ...BUILTIN_COMMANDS,
+    ...PLANNED_COMMANDS,
+    ...withoutServerOnly(fromTasks),
+    ...extra,
+  );
 }

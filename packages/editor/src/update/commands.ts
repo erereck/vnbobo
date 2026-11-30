@@ -20,6 +20,8 @@ export function updateCommands(model: () => UpdateModel = updateModel): readonly
       label: 'Versão nova do VNbobo',
       tip: 'Mostra se há uma versão nova do VNbobo e o que mudou. Nada é instalado sem você clicar em "Atualizar agora".',
       icon: ArrowSyncRegular,
+      // W20: sem o portátil no site
+      needsServer: true,
       enabled: () => model().store.getState().status?.mode === 'portable',
       run: async () => {
         const m = model();

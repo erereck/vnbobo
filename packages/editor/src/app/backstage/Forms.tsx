@@ -30,6 +30,7 @@ import { ioView } from '../../io/view.ts';
 import { useScreenplayStatus } from '../../screenplay/generated.ts';
 import { GENERATED_MIGRATING_TEXT } from '../../screenplay/protocol.ts';
 import { useEditor, useEditorEnv } from '../env.tsx';
+import { hasServer } from '../host.ts';
 import { uiConcludeMigration, uiNewProject, uiSaveAs } from './actions.ts';
 
 const useStyles = makeStyles({
@@ -96,7 +97,9 @@ export function NewProjectForm({ onDone, fetcher }: { onDone?: () => void; fetch
       alive = false;
     };
   }, [fetcher]);
-  const create = async (where: 'server' | 'folder'): Promise<void> => {
+  // W20: no editor como site o projeto fica NESTE NAVEGADOR (o padrão) ou numa pasta do computador
+  const site = !hasServer();
+  const create = async (where: 'server' | 'folder' | 'browser'): Promise<void> => {
     setBusy(true);
     try {
       if (await uiNewProject(env, template, title, where, fetcher)) onDone?.();
@@ -134,23 +137,25 @@ export function NewProjectForm({ onDone, fetcher }: { onDone?: () => void; fetch
       </Field>
       <div className={styles.actions}>
         {canPickDirectory() ? (
-          <Button disabled={busy || !title.trim()} onClick={() => void create('folder')}>
-            Criar numa pasta do computador…
+          <Button disabled={busy || !title.trim()} onClick={() => void create('folder')} data-testid="create-in-folder">
+            {site ? 'Numa pasta do computador…' : 'Criar numa pasta do computador…'}
           </Button>
         ) : null}
         <Button
           appearance="primary"
-          disabled={busy || !title.trim() || server === false}
-          onClick={() => void create('server')}
+          disabled={busy || !title.trim() || (!site && server === false)}
+          onClick={() => void create(site ? 'browser' : 'server')}
           data-testid="create-project"
         >
-          Criar
+          {site ? 'Criar neste navegador' : 'Criar'}
         </Button>
       </div>
       <Text size={200} className={styles.muted}>
-        {server === false
-          ? 'Sem o servidor do VNbobo: crie numa pasta do computador.'
-          : `Fica nos Projetos locais, na pasta "${projectSlug(title)}".`}
+        {typeof __VNBOBO_SITE__ !== 'undefined' && __VNBOBO_SITE__ === true
+          ? 'Fica guardado neste navegador (Arquivo › Abrir › Projetos neste navegador). Use Exportar projeto (.zip) para ter uma cópia.'
+          : server === false
+            ? 'Sem o servidor do VNbobo: crie numa pasta do computador.'
+            : `Fica nos Projetos locais, na pasta "${projectSlug(title)}".`}
       </Text>
     </div>
   );
@@ -176,11 +181,15 @@ export function SaveAsForm({ onDone, fetcher }: { onDone?: () => void; fetcher?:
     name,
     taken.filter((p) => p.root === 'local').map((p) => p.id),
   );
-  const run = async (where: 'server' | 'folder'): Promise<void> => {
+  const site = !hasServer();
+  const run = async (where: 'server' | 'folder' | 'browser'): Promise<void> => {
     setBusy(true);
     try {
       let r;
-      if (where === 'server') r = await uiSaveAs(env, { kind: 'server', id, ...(fetcher ? { fetcher } : {}) });
+      if (where === 'browser') {
+        setProgress('Copiando…');
+        r = await uiSaveAs(env, { kind: 'browser', id: projectSlug(name), title: name.trim() });
+      } else if (where === 'server') r = await uiSaveAs(env, { kind: 'server', id, ...(fetcher ? { fetcher } : {}) });
       else {
         const handle = await pickDirectory('novelo-salvar-como');
         if (!handle) return;
@@ -195,7 +204,14 @@ export function SaveAsForm({ onDone, fetcher }: { onDone?: () => void; fetcher?:
   };
   return (
     <div className={styles.col} data-testid="save-as">
-      <Field label="Nome da cópia" hint={`Pasta: ${id} · a cópia leva tudo, inclusive imagens e sons.`}>
+      <Field
+        label="Nome da cópia"
+        hint={
+          site
+            ? 'A cópia leva tudo, inclusive imagens e sons.'
+            : `Pasta: ${id} · a cópia leva tudo, inclusive imagens e sons.`
+        }
+      >
         <Input value={name} onChange={(_, d) => setName(d.value)} aria-label="Nome da cópia" />
       </Field>
       <div className={styles.actions}>
@@ -207,10 +223,10 @@ export function SaveAsForm({ onDone, fetcher }: { onDone?: () => void; fetcher?:
         <Button
           appearance="primary"
           disabled={busy || !name.trim()}
-          onClick={() => void run('server')}
+          onClick={() => void run(site ? 'browser' : 'server')}
           data-testid="save-as-run"
         >
-          Salvar nos Projetos locais
+          {site ? 'Salvar neste navegador' : 'Salvar nos Projetos locais'}
         </Button>
       </div>
       {progress ? <Text size={200}>{progress}</Text> : null}

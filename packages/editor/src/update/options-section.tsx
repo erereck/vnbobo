@@ -114,5 +114,6 @@ export function UpdateOptionsSection({ onCommit }: OptionSectionProps) {
 }
 
 export const UPDATE_OPTION_SECTIONS: readonly OptionSectionDef[] = [
-  { id: 'update', title: 'Atualizações', order: 80, component: UpdateOptionsSection },
+  // W20: sem o portátil no site (`needsServer`)
+  { id: 'update', title: 'Atualizações', order: 80, component: UpdateOptionsSection, needsServer: true },
 ];

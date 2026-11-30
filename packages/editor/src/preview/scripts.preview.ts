@@ -20,6 +20,7 @@ import {
 } from '../code/live.ts';
 import { isProjectTrusted, projectHasScripts, requestTrustQuestion } from '../code/trust.ts';
 import { consoleFromEvent, pushConsole } from './console.ts';
+import { hasServer } from '../app/host.ts';
 import type { PreviewHookDef, PreviewRunContext } from './ext.ts';
 
 /** O projeto da prévia tem módulos de script? */
@@ -32,7 +33,8 @@ export const PREVIEW_HOOKS: readonly PreviewHookDef[] = [
     id: 'code.scripts',
     order: 10,
     gameOptions(ctx) {
-      if (!hasScriptModules(ctx)) return {};
+      // W20: no editor como site não há o empacotador dos scripts — cartão Vencer/Perder/Pular (como sem confiança)
+      if (!hasScriptModules(ctx) || !hasServer()) return {};
       const store = liveStore();
       const trusted = (): boolean => (store ? isProjectTrusted(store) : false);
       if (!trusted()) return {};
@@ -47,14 +49,19 @@ export const PREVIEW_HOOKS: readonly PreviewHookDef[] = [
     start(ctx: PreviewRunContext) {
       const store = liveStore();
       const scripts = hasScriptModules(ctx);
-      if (scripts && store && !isProjectTrusted(store) && projectHasScripts(ctx.doc))
+      if (scripts && !hasServer())
+        pushConsole({
+          level: 'warn',
+          text: 'No navegador os scripts não rodam na prévia nem são publicados: cada minigame de script vira o cartão Vencer/Perder/Pular. Use o VNbobo para Windows para testar os scripts.',
+        });
+      else if (scripts && store && !isProjectTrusted(store) && projectHasScripts(ctx.doc))
         pushConsole({
           level: 'warn',
           text: 'Os scripts deste projeto estão DESLIGADOS (sem a sua confiança): cada minigame de script vira o cartão Vencer/Perder/Pular. Desenvolvedor › Editor de Scripts › Confiar neste projeto.',
         });
       pushConsole({ level: 'info', text: 'Prévia iniciada.' });
       const off = scripts ? onPreviewReload((ids) => ctx.game.reloadScripts(ids)) : null;
-      if (scripts && store) ensureScriptsWatch(store);
+      if (scripts && store && hasServer()) ensureScriptsWatch(store);
       return {
         onEvent(e: GameEvent) {
           // um minigame de script virou CARTÃO por falta da resposta: a pergunta vem quando a prévia fechar

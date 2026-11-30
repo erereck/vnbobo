@@ -95,6 +95,17 @@
         text-decoration: none;
         font-size: 1.05rem;
       }
+      .btn.secondary {
+        background: transparent;
+        color: var(--accent);
+        border: 2px solid var(--accent);
+      }
+      .btn + .small {
+        margin-top: 10px;
+      }
+      .card + .card {
+        margin-top: 16px;
+      }
       .btn:focus-visible,
       a:focus-visible {
         outline: 3px solid var(--fg);
@@ -150,7 +161,15 @@
       </p>
 
       <div class="card">
-        <a class="btn" href="https://github.com/erereck/vnbobo/releases/latest/download/VNbobo-portatil.zip"
+        <a class="btn" href="./editor/">Abrir o editor no navegador</a>
+        <p class="small">
+          Chrome ou Edge no computador. Os projetos ficam no seu navegador; exporte .zip para guardar. Sem instalar
+          nada.
+        </p>
+      </div>
+
+      <div class="card">
+        <a class="btn secondary" href="https://github.com/erereck/vnbobo/releases/latest/download/VNbobo-portatil.zip"
           >Baixar o VNbobo para Windows</a
         >
         <p class="small">

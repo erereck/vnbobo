@@ -62,6 +62,8 @@ export const COMMANDS: readonly UiCommand[] = [
     tip: 'Conecta (ou esquece) as contas do GitHub, da Cloudflare e da Vercel deste computador. O token fica guardado cifrado pelo Windows, nunca no projeto.',
     keywords: ['conta', 'token', 'github', 'cloudflare', 'vercel', 'senha', 'login'],
     icon: PersonKeyRegular,
+    // W20: contas só no VNbobo para Windows
+    needsServer: true,
     run: (env) => openAccounts(env.store),
   },
 ];

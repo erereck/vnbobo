@@ -17,7 +17,7 @@ import { SERVER_DOWN_TEXT } from '../../io/errors.ts';
 import { journalOfSession } from '../../io/open.ts';
 import { serverWatchOf } from '../../io/server-watch.ts';
 import { closeProject, openInEditor } from '../../io/opener.ts';
-import { recentOf, refreshRecent, removeRecent, type RecentRecord } from '../../io/recents.ts';
+import { recentOf, refreshRecent, removeRecent, retitleRecent, type RecentRecord } from '../../io/recents.ts';
 import { discardRecoveryOffer, discardSessionJournal, recoverJournal } from '../../io/recovery.ts';
 import { concludeMigrationNow, saveProject, type SaveResult } from '../../io/save.ts';
 import { confirmSwitch, sessionOf } from '../../io/session.ts';
@@ -25,7 +25,18 @@ import type { ProjectSource } from '../../io/source.ts';
 import { isSwitchable } from '../../io/switchable.ts';
 import { projectSlug, type TemplateInfo } from '../../io/templates.ts';
 import { patchIoView } from '../../io/view.ts';
-import { askConclude, askConflict, askStructural, openForm } from './dialogs.ts';
+import { askChoice, askConclude, askConflict, askStructural, openForm } from './dialogs.ts';
+import { setProjectInfo } from '../../doc/commands/project.ts';
+import {
+  browserIdOf,
+  createBrowserProject,
+  deleteBrowserProject,
+  isOpenInSomeTab,
+  openBrowserProject,
+  quotaFriendly,
+  renameBrowserProjectFile,
+  type BrowserProjectInfo,
+} from '../../io/browser-projects.ts';
 
 type Env = Pick<EditorEnv, 'store' | 'source'>;
 
@@ -141,7 +152,12 @@ export async function uiSaveAs(env: Env, target: SaveAsTarget): Promise<SaveResu
     });
     if (r.status === 'saved' || r.status === 'nothing') {
       patchIoView(store, { readOnly: null, migrating: false, savedAt: Date.now() });
-      store.getState().notify('info', `Salvo como "${target.id}".`);
+      store
+        .getState()
+        .notify(
+          'info',
+          target.kind === 'browser' ? `Salvo como "${target.title}" neste navegador.` : `Salvo como "${target.id}".`,
+        );
     }
     report(env, r, false);
     return r;
@@ -199,8 +215,87 @@ export async function uiOpenHandle(env: Env, handle: FileSystemDirectoryHandle):
   return uiOpenSource(env, createDirectorySource(handle, { readOnly: !writable }));
 }
 
+/** W20: abre um projeto deste navegador pelo ID (`null` da pasta = aviso). */
+export async function uiOpenBrowser(env: Env, id: string): Promise<boolean> {
+  let source;
+  try {
+    source = await openBrowserProject(id);
+  } catch (e) {
+    st(env).notify('error', `Não foi possível abrir o projeto: ${(e as Error).message}`);
+    return false;
+  }
+  if (!source) {
+    st(env).notify('warning', `O projeto "${id}" não existe mais neste navegador.`);
+    await removeRecent(`nav:${id}`);
+    return false;
+  }
+  return uiOpenSource(env, source);
+}
+
+/** O projeto deste navegador aberto nesta janela (`null` = outro tipo / nenhum). */
+export function openBrowserId(env: Env): string | null {
+  const src = sessionOf(env.store).source;
+  const real = src && isSwitchable(src) ? src.target : src;
+  return env.store.getState().doc ? browserIdOf(real) : null;
+}
+
+/** W20: renomear um projeto deste navegador = mudar o TÍTULO (o ID e a pasta ficam). */
+export async function uiRenameBrowser(env: Env, info: BrowserProjectInfo, title: string): Promise<boolean> {
+  const clean = title.trim();
+  if (!clean || clean === info.title) return false;
+  try {
+    if (openBrowserId(env) === info.id) {
+      // aberto aqui: o comando de sempre (desfazer como qualquer edição) + Salvar
+      if (!st(env).dispatch(setProjectInfo, { title: clean })) return false;
+      const r = await uiSave(env);
+      return r.status === 'saved' || r.status === 'nothing';
+    }
+    if (await isOpenInSomeTab(info.uid)) {
+      st(env).notify('warning', `"${info.title}" está aberto em outra aba: renomeie por lá (Arquivo › Informações).`);
+      return false;
+    }
+    await renameBrowserProjectFile(info.id, clean);
+    await retitleRecent(`nav:${info.id}`, clean);
+    return true;
+  } catch (e) {
+    st(env).notify('error', `Não foi possível renomear: ${quotaFriendly(e).message}`);
+    return false;
+  }
+}
+
+/** W20: excluir um projeto deste navegador (pergunta; recusa o aberto aqui ou noutra aba). */
+export async function uiDeleteBrowser(env: Env, info: BrowserProjectInfo): Promise<boolean> {
+  if (openBrowserId(env) === info.id) {
+    st(env).notify('warning', `Feche "${info.title}" (Arquivo › Fechar) antes de excluir.`);
+    return false;
+  }
+  if (await isOpenInSomeTab(info.uid)) {
+    st(env).notify('warning', `"${info.title}" está aberto em outra aba: feche-o lá antes de excluir.`);
+    return false;
+  }
+  const answer = await askChoice(env.store, {
+    title: `Excluir "${info.title}"?`,
+    text: 'Ele será apagado deste navegador e não dá para desfazer. Exporte um .zip antes se quiser guardar.',
+    choices: [
+      { id: 'delete', label: 'Excluir', danger: true },
+      { id: 'cancel', label: 'Cancelar' },
+    ],
+    testid: 'dialog-delete-project',
+  });
+  if (answer !== 'delete') return false;
+  try {
+    await deleteBrowserProject(info);
+    st(env).notify('info', `"${info.title}" foi excluído deste navegador.`);
+    return true;
+  } catch (e) {
+    st(env).notify('error', `Não foi possível excluir: ${(e as Error).message}`);
+    return false;
+  }
+}
+
 /** Reabre um Recente. */
 export async function uiOpenRecent(env: Env, rec: RecentRecord, fetcher?: typeof fetch): Promise<boolean> {
+  if (rec.id.startsWith('nav:')) return uiOpenBrowser(env, rec.id.slice('nav:'.length));
   if (rec.kind === 'dev' && rec.dev) return uiOpenDev(env, rec.dev.root, rec.dev.id, undefined, fetcher);
   if (rec.handle) {
     try {
@@ -218,10 +313,16 @@ export async function uiNewProject(
   env: Env,
   template: TemplateInfo['id'],
   title: string,
-  where: 'server' | 'folder',
+  where: 'server' | 'folder' | 'browser',
   fetcher?: typeof fetch,
 ): Promise<boolean> {
   try {
+    // W20: "Neste navegador" (o padrão do editor como site)
+    if (where === 'browser') {
+      if (!(await confirmSwitch(env.store, 'criar um projeto novo'))) return false;
+      const created = await createBrowserProject(template, title);
+      return uiOpenSource(env, created.source, {}, true);
+    }
     // "Salvar alterações?" ANTES de criar a pasta (Cancelar não deixa um projeto novo pela metade);
     // na pasta do computador, o seletor vem primeiro (ele precisa do clique da pessoa)
     if (where === 'server') {
@@ -237,7 +338,7 @@ export async function uiNewProject(
     const created = await createProjectInFolder(template, handle, { id: projectSlug(title), title });
     return uiOpenSource(env, created.source, {}, true);
   } catch (e) {
-    st(env).notify('error', `Não foi possível criar o projeto: ${(e as Error).message}`);
+    st(env).notify('error', `Não foi possível criar o projeto: ${quotaFriendly(e).message}`);
     return false;
   }
 }

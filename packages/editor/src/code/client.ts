@@ -19,14 +19,15 @@ import {
   type VbaMacroReply,
   type WatchReply,
 } from './protocol.ts';
+import { serverFetch } from '../app/host.ts';
 
 const WRITE_HEADERS = { 'content-type': 'application/json', 'X-VNbobo-Editor': '1' };
 
 /** O `fetch` usado (testes trocam). */
-let fetcher: typeof fetch = (...args) => fetch(...args);
+let fetcher: typeof fetch = serverFetch;
 
 export function setScriptsFetch(f: typeof fetch | null): void {
-  fetcher = f ?? ((...args) => fetch(...args));
+  fetcher = f ?? serverFetch;
 }
 
 async function failure(r: Response): Promise<Error> {

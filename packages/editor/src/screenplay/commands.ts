@@ -13,6 +13,8 @@ const PAGE_ID = 'screenplay.update';
 export const SCREENPLAY_COMMANDS: readonly UiCommand[] = [
   {
     id: 'file.screenplayUpdate',
+    // W20: o compilador do roteiro roda no Node
+    needsServer: true,
     label: 'Atualizar do roteiro',
     tip: 'Gera de novo este projeto a partir do roteiro em texto (os arquivos .vnr), mantendo os ajustes feitos aqui.',
     keywords: ['roteiro', 'vnr', 'gerar', 'regerar', 'atualizar', 'script'],

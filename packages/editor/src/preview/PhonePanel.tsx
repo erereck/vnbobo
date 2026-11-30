@@ -37,6 +37,7 @@ import {
 } from './phone-protocol.ts';
 import { patchPreviewExt, previewExt } from './view.ts';
 import { PublishedVersion } from '../deploy/PublishedVersion.tsx';
+import { hasServer } from '../app/host.ts';
 
 const useStyles = makeStyles({
   card: {
@@ -98,6 +99,10 @@ type PanelState =
   | { kind: 'error'; text: string }
   | { kind: 'ready'; start: PhoneStart; url: string; qr: string };
 
+/** W20: "Jogar no Celular" no editor como site (sem servidor na rede local). */
+export const PHONE_SITE_TEXT =
+  'No navegador não dá para abrir o jogo no celular pela rede. Publique (Jogo › Publicar › Baixar site ou itch.io) e abra o link no celular, ou use o VNbobo para Windows.';
+
 export function PhonePanelOverlay() {
   const open = useEditor((s) => s.doc !== null && previewExt(s.view).phone);
   return open ? <PhonePanel /> : null;
@@ -142,6 +147,11 @@ export function PhonePanel() {
     setStatus(null);
     setLost(false);
     setHelp(false);
+    // W20: no editor como site não há o servidor que abre o jogo na rede local — a janela explica o que fazer
+    if (!hasServer()) {
+      setState({ kind: 'error', text: PHONE_SITE_TEXT });
+      return;
+    }
     if (!root || !id) {
       setState({
         kind: 'error',

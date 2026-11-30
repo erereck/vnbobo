@@ -305,6 +305,12 @@ describe('painel Formatar e faixa (app)', { timeout: 300_000 }, () => {
     act(() => void fireEvent.click(bg));
     const dialog = await screen.findByRole('dialog', { name: 'Reproduzir em Segundo Plano' });
     expect(dialog.textContent).toMatch(/Tema Calmo\.wav/);
+    // happy-dom: o MutationObserver do Tabster processa o `data-tabster` da janela DEPOIS do foco que o
+    // Dialog do Fluent dá ao abrir — o modalizador nasce INATIVO e o Tabster põe `aria-hidden` na própria
+    // janela (o botão some das consultas por papel). No Edge a ordem é a outra (E08 A5 clica o OK pelo
+    // papel). Um foco DENTRO da janela já montada ativa o modalizador, como o primeiro foco no navegador.
+    act(() => [...dialog.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === 'Cancelar')?.focus());
+    await waitFor(() => expect(dialog.getAttribute('aria-hidden')).toBeNull());
     // W13 onda 1 (Pedido 5 da L01): sob carga o botão chega um instante depois da janela — esperar por ele
     const ok = await screen.findByRole('button', { name: 'OK' });
     act(() => void fireEvent.click(ok));

@@ -87,5 +87,6 @@ export function UpdateStatusItem() {
 }
 
 export const UPDATE_STATUS_ITEMS: readonly StatusItemDef[] = [
-  { id: 'app.update', order: 90, side: 'end', component: UpdateStatusItem },
+  // W20: sem o portátil no site (`needsServer`)
+  { id: 'app.update', order: 90, side: 'end', component: UpdateStatusItem, needsServer: true },
 ];

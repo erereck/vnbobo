@@ -19,6 +19,8 @@ export const BACKSTAGE_PAGES: readonly BackstagePageDef[] = [
     label: 'Atualizar do roteiro',
     order: 20,
     needsDoc: true,
+    // W20: o compilador do roteiro roda no Node (`needsServer`)
+    needsServer: true,
     when: async (env) => !!(await loadScreenplayStatus(env.store))?.generated,
     component: UpdatePage,
   },

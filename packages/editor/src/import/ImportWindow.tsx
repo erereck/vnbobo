@@ -59,6 +59,7 @@ import {
   targetServer,
 } from './run.ts';
 import { importStore, isBusy, type ImportState } from './state.ts';
+import { hasServer } from '../app/host.ts';
 
 const useStyles = makeStyles({
   surface: { width: '760px', maxWidth: 'calc(100vw - 32px)' },
@@ -316,7 +317,7 @@ function DraftForm({ s }: { s: ImportState }) {
             value={s.target.kind}
             onChange={(_, v) => (v.value === 'server' ? targetServer(env) : void chooseTargetFolder(env))}
           >
-            <Radio value="server" label="Na pasta de projetos do VNbobo" />
+            <Radio value="server" label={hasServer() ? 'Na pasta de projetos do VNbobo' : 'Neste navegador'} />
             <Radio
               value="folder"
               label={s.target.kind === 'folder' ? `Na pasta ${s.target.name}` : 'Numa pasta do computador…'}

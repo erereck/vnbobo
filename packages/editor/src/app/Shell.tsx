@@ -108,7 +108,7 @@ const TitleBar = memo(function TitleBar({
       </div>
       <div className={styles.title} data-testid="window-title">
         {title}
-        {dirty ? ' •' : ''} — VNbobo{label ? ` · ${label}` : ''}
+        {dirty ? ' •' : ''} — VNbobo{shownLabel(label, title) ? ` · ${shownLabel(label, title)}` : ''}
       </div>
       <SearchBox registry={registry} controls={controls} />
     </div>
@@ -257,3 +257,13 @@ export const Shell = memo(function Shell({
     </div>
   );
 });
+
+/** R1-07: o rótulo da origem sem repetir o título do projeto ("Título (neste navegador)" → "neste navegador"). */
+export function shownLabel(label: string | null | undefined, title: string | null | undefined): string {
+  if (!label) return '';
+  if (!title || !label.startsWith(title)) return label;
+  return label
+    .slice(title.length)
+    .trim()
+    .replace(/^\((.*)\)$/, '$1');
+}

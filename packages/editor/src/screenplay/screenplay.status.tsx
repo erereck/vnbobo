@@ -17,5 +17,6 @@ function GeneratedStatus() {
 }
 
 export const STATUS_ITEMS: readonly StatusItemDef[] = [
-  { id: 'screenplay.generated', order: 40, side: 'start', component: GeneratedStatus },
+  // W20: o estado "gerado do roteiro" vem do servidor (`needsServer`)
+  { id: 'screenplay.generated', order: 40, side: 'start', component: GeneratedStatus, needsServer: true },
 ];

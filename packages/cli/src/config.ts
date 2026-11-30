@@ -43,98 +43,10 @@ import { TARGET_ID_RE, validatePublishFile, type PublishFile } from '@vnbobo/dep
 import { loadCatalog, type CatalogGame } from './catalog.ts';
 import { projectDir, type VnboboPaths } from './paths.ts';
 import { checkGeneratedPatches } from './screenplay/patch-status.ts';
-
-export const CLI_CONFIG = {
-  /** Slides por pedaço de seção publicado (`BuildManifest.chunkSlides`). */
-  chunkSlides: SECTION_CHUNK_SLIDES,
-  /** Porta padrão da prévia (Vite). */
-  previewPort: 5173,
-  /** Porta padrão do servidor estático (`serveStatic`). */
-  staticPort: 4173,
-  /** Exemplos por código de aviso/achado no terminal. */
-  issueSamples: 4,
-  /** Exemplos por código no relatório HTML. */
-  htmlIssueSamples: 60,
-  /** Códigos mais frequentes listados no resumo do terminal (o resto vai somado). */
-  topCodes: 12,
-  /**
-   * Fontes do bundle do player: se alguma for mais nova que `packages/player/dist/index.html`, o
-   * build gera um player novo (em `local/.cache/player`, sem tocar no `dist/` do dono do player).
-   */
-  playerSources: [
-    'packages/player/src',
-    'packages/player/public',
-    'packages/player/index.html',
-    'packages/player/vite.config.ts',
-    'packages/player/package.json',
-    'packages/runtime/src',
-    'packages/render/src',
-    'packages/format/src',
-    'packages/geometry/src',
-    'packages/fonts/src',
-    // W15 (AC1): o `LICENSES.txt` do player é gerado no build por estes dois (avisos de licença + o MIT do VNbobo);
-    // W16 (fechamento): os avisos moram em `@vnbobo/assets/notices`
-    'packages/assets/src/notices.ts',
-    'LICENSE',
-  ],
-  /** Cabeçalho de cache dos arquivos com hash no nome (`game/media/*`, `assets/*` do Vite). */
-  immutableCache: 'public, max-age=31536000, immutable',
-  /** Arquivos de fonte livres (`game/fonts/*.woff2`: nomes estáveis, conteúdo quase nunca muda). */
-  fontsCache: 'public, max-age=86400',
-  /**
-   * `game/fonts/fonts.css` tem nome FIXO e muda quando o conjunto de fontes muda: sempre revalidar
-   * (com cache de 1 dia, quem voltasse ao jogo ficaria sem as regras `@font-face` novas).
-   */
-  fontsCssCache: 'no-cache',
-  /**
-   * Sufixo da pasta de uma importação PARCIAL (`--only`): `local/projects/<jogo>.parcial/`. A
-   * importação completa (`local/projects/<jogo>/`, lida pelos testes com dados reais, pela prévia e
-   * pelo build) nunca é sobrescrita por uma parcial.
-   */
-  partialSuffix: '.parcial',
-  /** Nome curto do app (ícone do Android): recomendação do Chrome. */
-  shortNameMax: 12,
-  /** Descrição do Open Graph (caracteres). */
-  descriptionMax: 200,
-  /**
-   * Capa da prévia de link (`og:image`, `cover.ts`): a primeira imagem COM CONTEÚDO na ordem em que
-   * o jogador vê os slides. Medido nos jogos reais (entropia em bits / desvio-padrão RGB): vinheta
-   * preta 0 / 0; degradê prateado 3,75 / 12; logotipo sobre fundo claro 4,73 / 28; fundo do menu
-   * 6,86 / 43; fotos de cenário 6,8–7,7 / 35–80. Tamanho mínimo e proporção: as prévias grandes do
-   * Facebook/WhatsApp pedem ≥ 600×315 e recortam em 1,91:1 (retrato vira uma faixa do meio).
-   */
-  cover: {
-    /** Slides percorridos na busca em largura a partir de `project.start`. */
-    maxSlides: 40,
-    /** Imagens decodificadas no máximo (cada uma ~10–40 ms). */
-    maxDecodes: 24,
-    minWidth: 600,
-    minHeight: 315,
-    /** Largura/altura mínima (horizontal). */
-    minAspect: 1.2,
-    minEntropy: 5,
-    minStdev: 20,
-    /** JPEG publicado (proporção 1,91:1; imagem menor não é ampliada). */
-    width: 1200,
-    height: 630,
-    /** Qualidades tentadas, em ordem, até caber em `maxBytes` (o WhatsApp ignora imagens grandes). */
-    quality: [82, 72, 62] as readonly number[],
-    maxBytes: 300_000,
-  },
-  /**
-   * O que do rastro de importação vai para o site PUBLICADO (`true` = publica). O player, o render
-   * e o runtime não leem `origin`; o projeto em `local/projects` continua completo (editor,
-   * fidelidade). Medido no SUB (2.473 slides): seções minificadas 16,95 MB → 14,25 MB sem o
-   * `origin` dos objetos (−16 %; o `origin.raw` dos slides é ~0,4 MB). Nomes de shape e macros do
-   * original também deixam de ser publicados. `assetOrigin`: `assets[*].origin` (arquivo/parte de
-   * onde a mídia saiu) e `originalName` do `project.json` — o validador exige os campos, então o
-   * publicado leva `[]` e `''` (SUB: project.json 276 KB → 189 KB, ~31 % da 1ª carga do JSON).
-   * `catalogOrigin` (W16): a `origin` das FAIXAS, TABELAS e VARIÁVEIS (`Data/Musicas/<faixa>`, `Data/<arquivo>.lab`,
-   * `Label1.Caption` — de onde o importador tirou cada uma); campo opcional no formato, o player não lê (SUB: 46
-   * faixas, 4 tabelas e 7 variáveis; Salve e JANTAR não têm).
-   */
-  publish: { objectOrigin: false, slideOriginRaw: false, assetOrigin: false, catalogOrigin: false },
-} as const;
+// W20: as constantes do build e os erros moram no núcleo PURO (`site-core.ts`, usado também pelo Publicar do editor
+// no navegador); daqui continuam exportados para quem já importava de `config.ts`
+import { CLI_CONFIG, CliError, PUBLISH_CONFIG, UsageError } from './site-core.ts';
+export { CLI_CONFIG, CliError, PUBLISH_CONFIG, UsageError };
 
 /**
  * O que o `build` aceita publicar mesmo assim (`BuildOptions.allow`, variável `VNBOBO_BUILD_ALLOW`
@@ -166,21 +78,6 @@ export function parseBuildAllow(value: string | undefined, source = 'VNBOBO_BUIL
     out.add(a);
   }
   return [...out];
-}
-
-/** Erro de USO da linha de comando (código de saída 2). */
-export class UsageError extends Error {
-  override readonly name = 'UsageError';
-}
-
-/** Erro com lista de problemas (código de saída 1); `issues` já vêm formatados em pt-BR. */
-export class CliError extends Error {
-  override readonly name = 'CliError';
-  readonly issues: readonly string[];
-  constructor(message: string, issues: readonly string[] = []) {
-    super(message);
-    this.issues = issues;
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -875,57 +772,6 @@ export function checkPublishable(dir: string, folderId: string, project: Project
 // ---------------------------------------------------------------------------
 // F7 B1 — publicação: `publish.json` (`validatePublishFile` do `@vnbobo/deploy`), retenção, buscadores
 // ---------------------------------------------------------------------------
-
-/**
- * Constantes da publicação no build (F7_DESENHO §2, §10). Os nomes de arquivo e a disposição do cache são CONTRATO com
- * o `@vnbobo/deploy` (`PUBLISH_FILE_NAME`, `RETAINED_FILE`, `CACHE_SECTIONS_DIR`, `CACHE_PUBLISHED_DIR`,
- * `publishedCopyRelPath` — `cli/test/build-f7.test.ts` confere que são os mesmos) e com o player (R1 lê o
- * `retained.json`).
- */
-export const PUBLISH_CONFIG = {
-  /** Arquivo de publicação na pasta do PROJETO (fora do formato, nunca publicado, nunca com segredo). */
-  file: 'publish.json',
-  /** O `publish.json` é pequeno (nomes de conta e endereços): maior que isto não é lido. */
-  fileMaxBytes: 256 * 1024,
-  /** Pedaços da versão PUBLICADA anterior mantidos no site (relativo a `game/`): `{ "files": [...] }`. */
-  retainedFile: 'retained.json',
-  /** No `cacheDir` do build: `sections/<projeto>/<caminho do pedaço>` (por conteúdo). */
-  sectionCacheDir: 'sections',
-  /** No `cacheDir` do build: `published/<projeto>/<alvo>.build.json` (gravado pelo `@vnbobo/deploy` no "No ar ✓"). */
-  publishedCacheDir: 'published',
-  /** Hex do sha256 do conteúdo publicado no nome do pedaço (`<seção>.<n>.<hash8>.json`). */
-  chunkHashChars: 8,
-  /**
-   * Poda do cache de pedaços: sai o que nem o build atual nem uma cópia publicada cita E tem mais de 1 dia (um build
-   * que ainda vai ser publicado — o `plan` de agora com o `commit` daqui a pouco — não perde os pedaços para um
-   * "Testar no navegador" no meio).
-   */
-  sectionCacheGraceMs: 24 * 60 * 60 * 1000,
-  /** "Esconder dos buscadores": `<meta name="robots">` e o cabeçalho `X-Robots-Tag`. */
-  robotsMeta: 'noindex,nofollow',
-  robotsHeader: 'noindex, nofollow',
-  /**
-   * A origem do SLIDE (`origin`: nome do arquivo ORIGINAL, posição, `sldId`, layout e seção do PowerPoint) nos pedaços
-   * publicados. `false` (F7 B1): o nome do `.pptm` de cada slide ia para a internet em TODO pedaço (medido nos 3 sites
-   * de `local/dist`, 18/10) — o player, o render e o runtime não leem; o verificador e a fidelidade leem o projeto.
-   */
-  slideOrigin: false,
-  /**
-   * As ANOTAÇÕES do slide (`Slide.notes`, a aba Anotações do editor — as "anotações do apresentador" do PowerPoint) nos
-   * pedaços publicados. `false` (W18, avancado-01): são do AUTOR — no PowerPoint não aparecem na apresentação — e iam
-   * em texto aberto para o site (qualquer um com o link baixava o pedaço e lia). O player, o render e o runtime não
-   * leem; o projeto em `local/projects` continua com elas. Os 3 jogos importados têm 0 anotações: só o que o autor
-   * escreve no editor saía.
-   */
-  slideNotes: false,
-  /**
-   * `alt` que é só o NOME de um arquivo de mídia (o PowerPoint grava o nome da imagem inserida como descrição): não vai
-   * para o site publicado (F7 L1 4 — 1.087 nos 3 sites de 18/10; gancho G14, aplicado na W13 onda 2). O player desenha
-   * igual: o `alt` só vira `aria-label`.
-   */
-  altFileName:
-    /\.(?:png|jpe?g|gif|bmp|tiff?|emf|wmf|svg|webp|ico|mp3|wav|m4a|aac|ogg|wma|mid|mp4|m4v|wmv|avi|mov|webm)$/i,
-} as const;
 
 /** Projeto/alvo que serve de nome de pasta no cache (a MESMA regra do `@vnbobo/deploy`, `writePublishedCopy`). */
 export const CACHE_NAME_RE = /^(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/;

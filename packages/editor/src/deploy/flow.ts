@@ -46,6 +46,8 @@ import {
   withTarget,
   type TargetForm,
 } from './targets.ts';
+import { hasServer } from '../app/host.ts';
+import { openWebPublish } from '../publish/web/flow.ts';
 
 type Env = Pick<EditorEnv, 'store' | 'source'>;
 type SendStep = Extract<CommitStreamEvent, { type: 'step' }>['step'];
@@ -164,6 +166,11 @@ export function currentDestination(v: Pick<PublishView, 'destination' | 'setting
  */
 export async function startPublish(env: Env): Promise<PublishView> {
   const store = env.store;
+  // W20: no editor como site, Jogo › Publicar abre a janela do Publicar no navegador (o .zip)
+  if (!hasServer()) {
+    openWebPublish(store);
+    return publishView(store.getState());
+  }
   const cur = publishView(store.getState());
   if (busy(cur)) return patchPublish(store, { open: true });
   // terminou com a janela fechada ("Continuar em segundo plano") e ninguém viu: mostra ESSE resultado (o "No ar ✓",

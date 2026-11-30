@@ -268,6 +268,34 @@ function TopDialog({ req, open }: { req: DialogRequest; open: boolean }) {
       </Question>
     );
   }
+  if (req.kind === 'choice') {
+    const q = req.question;
+    return (
+      <Question
+        open={open}
+        title={q.title}
+        testid={q.testid ?? 'dialog-choice'}
+        onDismiss={() => req.resolve(null)}
+        actions={
+          <>
+            {q.choices.map((c, i) => (
+              <Button
+                key={c.id}
+                appearance={i === 0 ? 'primary' : 'secondary'}
+                className={styles.coarse}
+                onClick={() => req.resolve(c.id)}
+                data-testid={`choice-${c.id}`}
+              >
+                {c.label}
+              </Button>
+            ))}
+          </>
+        }
+      >
+        <Text block>{q.text}</Text>
+      </Question>
+    );
+  }
   return <FormDialog req={req} open={open} />;
 }
 

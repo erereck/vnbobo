@@ -10,6 +10,7 @@
  * Dono: I2 (F7).
  */
 import type { ImportReport, Issue } from '@vnbobo/format';
+import { workerStoppedText } from '../io/stale.ts';
 import {
   CANCEL_GRACE_MS,
   type HostToWorker,
@@ -279,7 +280,7 @@ export function hostImport(opts: HostOptions): HostRun {
   }
   worker.addEventListener('message', onMessage);
   worker.addEventListener('error', (e: ErrorEvent) =>
-    settle({ status: 'error', message: `O importador parou: ${e.message || 'erro no Worker'}`, ms: ms(), host: stats }),
+    settle({ status: 'error', message: workerStoppedText('O importador', e.message), ms: ms(), host: stats }),
   );
   // W16 (pedido 10 da I2): o que o destino já tem vai no `start` — o Worker não manda esses bytes à página (o SUB
   // reimportado mandava ~470 MB só para voltarem no `ack`)

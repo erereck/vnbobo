@@ -41,9 +41,11 @@ import { uiClose, uiConcludeMigration, uiOpenFolder, uiOpenRecent, uiSave } from
 import { InfoForm, NewProjectForm, SaveAsForm } from './Forms.tsx';
 import { ImportButton, ImportNavItems } from '../../import/backstage.tsx';
 import { backstagePageDefs, onBackstageRequest, takeBackstageRequest, type BackstagePageDef } from './pages.ts';
+import { hasServer } from '../host.ts';
+import { BrowserProjectsSection, ExportPage, ImportZipButton, SiteBanner } from './BrowserProjects.tsx';
 
 /** As páginas próprias do Arquivo e as das tarefas (`page:<id>` — ponto `*.backstage.tsx`). */
-export type BackstagePage = 'new' | 'open' | 'info' | 'saveAs' | `page:${string}`;
+export type BackstagePage = 'new' | 'open' | 'info' | 'saveAs' | 'export' | `page:${string}`;
 
 const BRAND = '#B7472A';
 
@@ -141,16 +143,22 @@ function OpenPage({
   const [projects, setProjects] = useState<DevProjectInfo[] | null>(null);
   const [recents, setRecents] = useState<RecentRecord[]>([]);
   const [ignored, setIgnored] = useState<IgnoredDevFolder[]>([]);
+  const site = !hasServer();
   useEffect(() => {
     let alive = true;
+    void listRecents().then((r) => alive && setRecents(r));
+    // W20: no editor como site não há Projetos locais nem Exemplos do servidor
+    if (site)
+      return () => {
+        alive = false;
+      };
     void listDevProjects(fetcher).then((p) => alive && setProjects(p));
     // W17 (ROB-03): as pastas com projeto que a lista deixa de fora dizem o que fazer (antes sumiam sem aviso)
     void listIgnoredDevFolders(fetcher).then((f) => alive && setIgnored(f));
-    void listRecents().then((r) => alive && setRecents(r));
     return () => {
       alive = false;
     };
-  }, [fetcher]);
+  }, [fetcher, site]);
   const local = (projects ?? []).filter((p) => p.root === 'local');
   const examples = (projects ?? []).filter((p) => p.root === 'fixture');
   return (
@@ -168,6 +176,7 @@ function OpenPage({
           Abrir pasta…
         </Button>
         <ImportButton />
+        <ImportZipButton />
       </div>
       {recents.length ? (
         <>
@@ -189,8 +198,10 @@ function OpenPage({
           </div>
         </>
       ) : null}
-      <Title3>Projetos locais</Title3>
-      {projects === null ? (
+      {/* o teste do build no lugar (não `site`): o build normal corta a seção pelo tree-shaking (`site-env.d.ts`) */}
+      {typeof __VNBOBO_SITE__ !== 'undefined' && __VNBOBO_SITE__ === true ? <BrowserProjectsSection /> : null}
+      {site ? null : <Title3>Projetos locais</Title3>}
+      {site ? null : projects === null ? (
         <Spinner size="small" label="Procurando projetos…" />
       ) : local.length === 0 ? (
         <Text className={styles.muted}>
@@ -319,6 +330,7 @@ export function Backstage({ onOpenDev, onClose, fetcher, pages: given }: Backsta
   const needsDoc =
     chosen === 'info' ||
     chosen === 'saveAs' ||
+    chosen === 'export' ||
     (chosen.startsWith('page:') && !extPages.some((p) => `page:${p.id}` === chosen));
   const page: BackstagePage = !hasDoc && needsDoc ? 'open' : chosen;
   const extPage = page.startsWith('page:') ? extPages.find((p) => `page:${p.id}` === page) : undefined;
@@ -386,6 +398,7 @@ export function Backstage({ onOpenDev, onClose, fetcher, pages: given }: Backsta
             {nav('info', 'Informações', 'backstage-info')}
             {action('Salvar', () => void uiSave(env), 'backstage-save', !!io.readOnly, io.readOnly ?? undefined)}
             {nav('saveAs', 'Salvar como', 'backstage-saveas')}
+            {nav('export', 'Exportar', 'backstage-export')}
             {io.migrating
               ? action('Concluir migração', () => void uiConcludeMigration(env), 'backstage-conclude')
               : null}
@@ -419,6 +432,7 @@ export function Backstage({ onOpenDev, onClose, fetcher, pages: given }: Backsta
         )}
       </nav>
       <main className={styles.content}>
+        <SiteBanner />
         <BackstageNotice />
         {page === 'new' ? (
           <>
@@ -434,6 +448,11 @@ export function Backstage({ onOpenDev, onClose, fetcher, pages: given }: Backsta
           <>
             <Title2>Informações{title ? ` — ${title}` : ''}</Title2>
             <InfoForm {...(onClose ? { onDone: onClose } : {})} />
+          </>
+        ) : page === 'export' && hasDoc ? (
+          <>
+            <Title2>Exportar</Title2>
+            <ExportPage />
           </>
         ) : page === 'saveAs' && hasDoc ? (
           <>

@@ -18,7 +18,7 @@
 import { makeStyles, Tab, TabList, tokens, useTooltipVisibility } from '@fluentui/react-components';
 import { useLayoutEffect, useRef, type ComponentType } from 'react';
 import { NotesPane } from '../panes/NotesPane.tsx';
-import { collectContributions } from './collect.ts';
+import { collectContributions, withoutServerOnly } from './collect.ts';
 import { useEditor, useEditorEnv } from './env.tsx';
 
 export interface OverlayDef {
@@ -27,6 +27,8 @@ export interface OverlayDef {
   /** Ordem de empilhamento (maior por cima). */
   readonly order: number;
   readonly component: ComponentType;
+  /** W20: só com o servidor do VNbobo (o modo site descarta — `collect.ts`). */
+  readonly needsServer?: boolean;
 }
 
 export interface BottomPaneDef {
@@ -62,6 +64,8 @@ export interface OptionSectionDef {
   readonly title: string;
   readonly order: number;
   readonly component: ComponentType<OptionSectionProps>;
+  /** W20: só com o servidor do VNbobo. */
+  readonly needsServer?: boolean;
 }
 
 /** Um pedaço da barra de status (F5). */
@@ -72,6 +76,8 @@ export interface StatusItemDef {
   /** `start`: depois dos avisos; `end`: antes de "Anotações". */
   readonly side: 'start' | 'end';
   readonly component: ComponentType;
+  /** W20: só com o servidor do VNbobo. */
+  readonly needsServer?: boolean;
 }
 
 /** Módulo `src/<área>/<nome>.status.tsx`. */
@@ -93,19 +99,21 @@ export function optionSectionDefs(): OptionSectionDef[] {
   const modules = import.meta.glob<{ OPTION_SECTIONS: readonly OptionSectionDef[] }>('../**/*.options.tsx', {
     eager: true,
   });
-  return Object.keys(modules)
-    .sort()
-    .flatMap((k) => modules[k]?.OPTION_SECTIONS ?? [])
-    .sort((a, b) => a.order - b.order);
+  return withoutServerOnly(
+    Object.keys(modules)
+      .sort()
+      .flatMap((k) => modules[k]?.OPTION_SECTIONS ?? []),
+  ).sort((a, b) => a.order - b.order);
 }
 
 /** Sobreposições de todas as tarefas, na ordem de empilhamento. */
 export function overlayDefs(): OverlayDef[] {
   const modules = import.meta.glob<{ OVERLAYS: readonly OverlayDef[] }>('../**/*.overlay.tsx', { eager: true });
-  return Object.keys(modules)
-    .sort()
-    .flatMap((k) => modules[k]?.OVERLAYS ?? [])
-    .sort((a, b) => a.order - b.order);
+  return withoutServerOnly(
+    Object.keys(modules)
+      .sort()
+      .flatMap((k) => modules[k]?.OVERLAYS ?? []),
+  ).sort((a, b) => a.order - b.order);
 }
 
 /** Abas da área inferior: as Anotações + as das tarefas. */

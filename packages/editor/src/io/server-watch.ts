@@ -16,6 +16,7 @@ import type { EditorStore } from '../doc/store.ts';
 import { thumbCache } from '../thumbnails/thumb-cache.ts';
 import { DEV_API } from './dev-source.ts';
 import { SERVER_DOWN_TEXT } from './errors.ts';
+import { serverFetch } from '../app/host.ts';
 
 export interface ServerWatchOptions {
   fetcher?: typeof fetch;
@@ -57,7 +58,7 @@ export function retryBrokenImages(doc: Document | null | undefined): number {
 
 export function installServerWatch(store: EditorStore, opts: ServerWatchOptions = {}): ServerWatch {
   const doc = opts.doc === undefined ? (globalThis.document ?? null) : opts.doc;
-  const fetcher = opts.fetcher ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
+  const fetcher = opts.fetcher ?? serverFetch;
   const pollMs = opts.pollMs ?? 3000;
   let down = false;
   let checking: Promise<boolean> | null = null;

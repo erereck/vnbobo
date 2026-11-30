@@ -67,9 +67,12 @@ export function commitBodyBlob(
   remove: readonly string[],
   expect?: Readonly<Record<string, string | null>> | null,
 ): Blob {
-  return new Blob([commitHead(files, remove, expect), ...files.map((f) => f.data)] as BlobPart[], {
-    type: 'application/octet-stream',
-  });
+  return new Blob(
+    [commitHead(files, remove, expect), ...files.map((f) => f.data)] as ConstructorParameters<typeof Blob>[0],
+    {
+      type: 'application/octet-stream',
+    },
+  );
 }
 
 export function decodeCommitBody(body: Uint8Array): CommitBatch {

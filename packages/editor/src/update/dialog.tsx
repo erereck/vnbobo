@@ -234,7 +234,8 @@ export function UpdateRestartCover() {
 }
 
 export const UPDATE_OVERLAYS: readonly OverlayDef[] = [
-  { id: 'update.corner', order: 80, component: UpdateCorner },
-  { id: 'update.notes', order: 81, component: UpdateDialog },
-  { id: 'update.restart', order: 990, component: UpdateRestartCover },
+  // W20: Atualizações do portátil não existem no site (`needsServer`)
+  { id: 'update.corner', order: 80, component: UpdateCorner, needsServer: true },
+  { id: 'update.notes', order: 81, component: UpdateDialog, needsServer: true },
+  { id: 'update.restart', order: 990, component: UpdateRestartCover, needsServer: true },
 ];

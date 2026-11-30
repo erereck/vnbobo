@@ -15,4 +15,7 @@ function ServerWatchHost() {
   return null;
 }
 
-export const OVERLAYS: readonly OverlayDef[] = [{ id: 'io.serverWatch', order: 0, component: ServerWatchHost }];
+// W20: sem servidor não há o que vigiar (`needsServer`)
+export const OVERLAYS: readonly OverlayDef[] = [
+  { id: 'io.serverWatch', order: 0, component: ServerWatchHost, needsServer: true },
+];

@@ -11548,3 +11548,107 @@ CLI com "geração do roteiro", ou a marca `.vnbobo-roteiro.json` ilegível) ago
 patches) "entram quando o projeto for gerado de novo a partir do roteiro (Arquivo › Atualizar do roteiro)"; o texto dos
 importados não mudou. Teste: `test/publish-route.test.ts` (as 3 mensagens novas, sem "importad", comando ou documento
 interno).
+
+## Arquiteto — janela modal no happy-dom (format-ui, 28/11/2026)
+
+`test/format-ui.test.tsx` (Inserir imagem → … → Reproduzir em Segundo Plano) falhava sempre depois de reinstalar o
+`node_modules` (`npm ci`, mesmo lockfile): `findByRole('button', { name: 'OK' })` não achava o botão nem em 30 s. A
+causa é uma corrida no happy-dom, não o produto: o MutationObserver do Tabster processa o `data-tabster` da janela
+DEPOIS do foco que o Dialog do Fluent dá ao abrir. O modalizador nasce INATIVO (`activeId` vazio, o foco já na janela)
+e o Tabster põe `aria-hidden="true"` na própria janela, que some das consultas por papel. No Edge a ordem é a outra:
+`e2e/E08-insert-format.ts --only A` passou 28/28 em 28/11, com o A5 clicando o OK pelo papel. Correção só no teste: um
+foco DENTRO da janela já montada (o Cancelar) ativa o modalizador e o teste espera o `aria-hidden` sair antes de
+procurar o OK. O `ECONNREFUSED 127.0.0.1:3000` no stderr do arquivo é antigo (o happy-dom busca um endereço relativo) e
+não muda o resultado.
+
+## W20 — editor no site (GitHub Pages; implementador da W20, 30/11/2026)
+
+Desenho: `docs/W20_EDITOR_WEB.md`. O editor roda como SITE estático (`https://erereck.github.io/vnbobo/editor/`, Chrome/
+Edge do PC) e o pacote portátil continua o modo completo — tudo é ADITIVO e atrás de uma checagem só.
+
+### Feito
+
+- **Modo fixado no build** — `vite.config.ts` `editorConfig({ site: true })` define `__VNBOBO_SITE__` (e sem mapas de
+  fonte); `src/app/host.ts` (`hostMode`/`hasServer`/`setHostModeForTests`, `serverFetch`) é o único lugar que decide;
+  `src/site-env.d.ts` declara o identificador. `serverFetch` é o `fetch` padrão de TODO cliente das rotas
+  `/__vnbobo/…` (dev-source, code, deploy, publish, preview/phone, screenplay, update, import, server-watch): sem
+  servidor recusa na hora, sem pedido de rede. Onde o código só do site precisa sair do build normal (a seção
+  "Projetos neste navegador", o texto do Novo), o teste do `define` é escrito no lugar (tree-shaking conferido).
+- **`needsServer`** nas contribuições (`collect.ts` `collectContributions`/`withoutServerOnly`; `OverlayDef`,
+  `OptionSectionDef`, `StatusItemDef`, `BackstagePageDef`, `UiCommand` + `createRegistry`): Contas de publicação
+  (página, janela, comando), Atualizar do roteiro (página, barra, comando), Atualizações do portátil (barra, Opções,
+  janelas, comando) e o vigia do servidor somem no site. "Jogar no Celular" vira explicação (`PHONE_SITE_TEXT`); a
+  prévia F5 roda sem scripts no site (cartão Vencer/Perder/Pular + aviso no console) e o Editor de Scripts mostra a
+  faixa "No navegador os scripts não rodam na prévia nem são publicados".
+- **Projetos neste navegador** — `src/io/browser-projects.ts` (OPFS `vnbobo-projetos/<id>/`, a pasta de projeto de
+  sempre, chave `nav:<id>`; listar/criar/abrir/renomear só o título/excluir com a trava `navigator.locks` + Recentes +
+  diário; `estimate`/`persist`; `QuotaExceededError` → "Sem espaço neste navegador…"); `createDirectorySource` ganhou
+  a opção `key` e o `fontCssBase` padrão `./fonts/fonts.css` sem servidor; Recentes `nav:<id>` reabrem pelo ID;
+  `main.tsx` `?project=nav/<id>` (+ `history.replaceState` na abertura/fechamento; projeto sumido = tela inicial com
+  aviso); Novo "Criar neste navegador" (primário) / "Numa pasta do computador…"; Salvar como `{ kind: 'browser' }`;
+  Arquivo: faixa do modo site, página Abrir com a lista, o espaço e o aviso de limpar os dados; título da aba "VNbobo
+  (navegador)". Importar do PowerPoint grava em "Projetos neste navegador" (`folderWriter` na raiz do OPFS; perfil
+  genérico do bundle — `@vnbobo/importer/profiles`).
+- **Projeto em .zip (os dois modos)** — `src/io/project-zip.ts` (zip determinístico com UMA pasta `<id>/`; importação
+  com `assertSafePath`, limites contra zip-bomba, `validateProject` + seções ANTES de gravar, commit em duas fases numa
+  pasta NOVA; `uid` repetido → Substituir/Criar uma cópia no site, cópia no servidor); `app/backstage/zip-actions.ts`;
+  Arquivo › **Exportar** (página nova) e Arquivo › Abrir › **Importar projeto (.zip)…**; "Exportar .zip" também na
+  linha de cada projeto do navegador. Pergunta genérica `askChoice` (`dialogs.ts`/`persistence.overlay.tsx`).
+- **Publicar no navegador** — `src/publish/web/{site,browser,zip,flow}.ts` + `WebPublishDialog.tsx`: Jogo › Publicar no
+  site abre a janela com **Baixar site (.zip)** (site + kit + `PUBLICAR.md` do modo site) e **Baixar para o itch.io
+  (.zip)** (sem kit, `game/fonts/LICENSES.txt`, `checkTargetLimits('itch-zip')`); grava antes, recusa projeto com
+  scripts, tira links quebrados (`neutralizeDanglingRefs`), roda o verificador (erro bloqueia) e sobe a versão do
+  conteúdo contra a última geração deste navegador (Dexie versão 2, tabela `published` por `uid`). O site sai do núcleo
+  PURO do build: `@vnbobo/cli/site-core` + `@vnbobo/assets/plan` (os mesmos `game/project.json`, pedaços, `data/` e
+  `fonts.css` BYTE A BYTE que o `vnbobo build` — `test/w20-web-publish.test.ts`). Imagens: originais quando servem;
+  maiores que o exibido (`outputSize`) → WebP 0,8 do canvas; `colorOps`/efeitos pelo Worker das ferramentas de imagem;
+  WMF/EMF/JPEG XR fora com aviso; miniaturas de save pelo canvas (≤ 30 KB). Áudio como está (aviso de peso). Player e
+  fontes baixados do próprio site do editor (`./player/files.json` com sha256, `./fonts/index.json`).
+- **Build do Pages** — `npm run build:site` → `scripts/build-site.ts` → `dist/site/` (página, `editor/`, `editor/player/` e
+  `editor/fonts/`; conferências de mapa de fonte e caminhos locais); `site/index.html` com "Abrir o editor no
+  navegador"; `.github/workflows/pages.yml` (guarda mantida, setup-node 26, `npm ci --ignore-scripts`, `build:site`,
+  `dist/site`).
+
+### Arquivos de arquiteto mexidos (delegado nesta rodada)
+
+`packages/editor/vite.config.ts` (`site`, `define`, `sourcemap`), `src/app/collect.ts`, `src/app/extensions.tsx`
+(tipos + filtro), `src/app/backstage/pages.ts` (tipo), `src/commands-ui/registry.ts` + `builtin.ts`, `src/main.tsx`,
+`src/io/idb.ts` (Dexie v2); `packages/cli/src/site-core.ts` (NOVO: constantes do build, erros, JSON publicado, head/
+manifesto/sw, kit, `ENGINE_VERSION` — saíram de `commands/build.ts`/`config.ts`, que reexportam), `packages/cli/
+package.json` (`./site-core`), `packages/cli/tsconfig.src.json` + `site-core-globals.d.ts` (NOVOS);
+`packages/assets/src/{plan-entry,thumb-plan,font-plan}.ts` (NOVOS; `withThemeImages`/`referencedMedia` foram para
+`plan.ts`; `thumb.ts`, `fonts.ts`, `build.ts` reexportam), `packages/assets/package.json` (`./plan`),
+`packages/assets/tsconfig.src.json`; `packages/importer/package.json` (`./profiles`); `package.json` raiz
+(`build:site`); `scripts/build-site.ts` (NOVO); `.github/workflows/pages.yml`; `site/index.html`. Nenhuma dependência
+nova (o `fflate` já estava; nada no `package-lock.json` mudou).
+
+### Números (30/11/2026, Edge headless, `e2e/W20-site.ts` 31/31)
+
+- `dist/site/editor`: 16,16 MB no disco (editor 6,40 MB, player 0,87 MB, fontes 8,89 MB — 178 faces, 381 arquivos),
+  sem `.map`; `npm run build:site` ~7 s com o player reaproveitado (o `vite build` do editor ~4 s).
+- 1ª abertura (cache frio, servidor estático local, `/vnbobo/editor/`): mediana 589 ms (5×: 456–691); transferido
+  1,44 MB com gzip (como o Pages serve; 4,59 MB sem compressão).
+- Novo › Criar neste navegador → aberto em 587 ms; Publicar › Baixar site (.zip): 1,4 s, 0,83 MB, 37 arquivos (itch.io:
+  31 arquivos); 0 erro de console/HTTP e 0 pedido a `/__vnbobo/` nas páginas do editor; 0 erro no player publicado.
+- Build normal (portátil): "Projetos neste navegador" em 0 arquivos (no site: 1).
+
+### Ficou de fora (com o motivo)
+
+- O Publicar no navegador vale só no editor como SITE: no portátil, a pasta do computador continua com a mensagem
+  "use Salvar como…" (lá não há `./player/` nem `./fonts/` estáticos; servir pelo servidor fica para depois).
+- Sem Worker dedicado para o Publicar: o pesado (codificar imagem — `convertToBlob`; assar cores — Worker das
+  ferramentas) já é fora da thread principal; o zip (fflate síncrono) trava pouco nos jogos de 2 pessoas.
+- Sem pacotes de mídia do itch.io (PE43, Node): passou de 1.000 arquivos = recusa explicada.
+- Importar do PowerPoint no site não tem e2e próprio nesta rodada (o caminho é o `folderWriter` de sempre na raiz do
+  OPFS); o áudio do e2e é WAV sintético (gerar MP3/OGG sem codificador não é trivial).
+- PWA/offline do editor: não (motivos no desenho §5).
+
+### W20 — fechamento (30/11/2026): correções da verificação adversarial
+
+Arquivos novos: `src/io/stale.ts`, `src/io/backup-reminder.ts`, `src/app/DesktopNotice.tsx`, `test/w20-fixes.test.ts`.
+Mudados: `io/errors.ts` (`QUOTA_TEXT`/`isQuotaError`; `friendlyIoError` trata cota), `io/browser-projects.ts` (reexporta
+`QUOTA_TEXT`), `io/project-zip.ts` (`missingAssets`, `renameCopy`, `missingAssetsText`), `app/backstage/zip-actions.ts`
+e `BrowserProjects.tsx` (cópia, aviso de asset, lembrete/dica de armazenamento), `app/Shell.tsx` (`shownLabel`),
+`main.tsx` (`installStaleGuard`, `DesktopNotice` só no site), `verify/runner.ts`, `import/host.ts`, `map/runner.ts`
+(`workerStoppedText`). Sem mudança de formato, barris ou configs; nenhuma dependência nova. Detalhes e medidas em
+`docs/W20_EDITOR_WEB.md` §9.

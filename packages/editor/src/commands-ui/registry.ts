@@ -59,6 +59,8 @@ export interface UiCommand {
   readonly scope?: CommandScope;
   /** Tarefa do PLANO_F4 que entrega o comando (enquanto não existe: desabilitado com a dica). */
   readonly pending?: string;
+  /** W20: só com o servidor do VNbobo — no editor como site o comando não existe (`createRegistry`). */
+  readonly needsServer?: boolean;
   /** Botão/menu habilitado? (padrão: sim) */
   enabled?(env: EditorEnv): boolean;
   /**

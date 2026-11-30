@@ -1,5 +1,16 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": [] },
-  "include": ["src/sniff.ts", "src/color-ops.ts", "src/effects/**/*.ts"]
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "src/sniff.ts",
+    "src/color-ops.ts",
+    "src/effects/**/*.ts",
+    "src/plan-entry.ts",
+    "src/plan.ts",
+    "src/config.ts",
+    "src/thumb-plan.ts",
+    "src/font-plan.ts"
+  ]
 }

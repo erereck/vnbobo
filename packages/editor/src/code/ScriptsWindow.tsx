@@ -98,6 +98,7 @@ import {
   SCRIPTS_MODAL,
   setBottomTab,
 } from './view.ts';
+import { hasServer } from '../app/host.ts';
 
 /** O CodeMirror num bloco PRÓPRIO (critério (h): a superfície ≤ 150 KB gzip, medida sozinha). */
 const CodeSurface = lazy(() => import('./surface.tsx'));
@@ -522,7 +523,15 @@ export default function ScriptsWindow() {
           Fechar
         </Button>
       </div>
-      {!trusted && projectHasScripts(doc) ? (
+      {!hasServer() ? (
+        <MessageBar intent="info" data-testid="scripts-site-note">
+          <MessageBarBody>
+            No navegador os scripts não rodam na prévia nem são publicados. Para testar e publicar scripts, use o VNbobo
+            para Windows.
+          </MessageBarBody>
+        </MessageBar>
+      ) : null}
+      {!trusted && projectHasScripts(doc) && hasServer() ? (
         <MessageBar intent="warning">
           <MessageBarBody>
             Este projeto não tem a sua confiança: os scripts dele só podem ser LIDOS, não rodam na prévia e não são

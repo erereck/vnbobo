@@ -54,12 +54,14 @@
  * maiores com recorte). Medido nos 3 jogos: o plano cobre o `displayMax` de todo asset usado.
  */
 import {
+  collectAssetIds,
   createSlideResolver,
   forEachAction,
   forEachChapterAction,
   forEachObject,
   imageVariantKey,
   InheritanceError,
+  playerSettingsAssetIds,
   type AssetEntry,
   type AssetId,
   type ColorOp,
@@ -74,7 +76,7 @@ import {
   type Slide,
   type SlideId,
 } from '@vnbobo/format';
-import { ASSET_PIPELINE_DEFAULTS } from './config.ts';
+import { ASSET_PIPELINE_DEFAULTS, type AssetPipelineSettings } from './config.ts';
 
 /** Pedido de variante de imagem (planejado a partir do projeto). */
 export interface ImageVariantRequest {
@@ -422,4 +424,44 @@ export function outputSize(
   scale = Math.min(scale, opts.maxSidePx / Math.max(w, h));
   if (scale >= opts.resizeThreshold && Math.max(w, h) <= opts.maxSidePx) return null;
   return { w: Math.max(1, Math.round(w * scale)), h: Math.max(1, Math.round(h * scale)) };
+}
+
+/**
+ * F8 (pedido 4 da F8.05): as imagens do TEMA do player (`playerSettingsAssetIds`: painel, botão por estado, moldura do
+ * slot, ícones). O player as pede pela chave simples (`imageUrl({ asset })` → `manifest.images[<AssetId>]`); aqui cada
+ * uma ganha esse pedido com no mínimo o palco inteiro (a tela nativa nunca passa da tela; `outputSize` nunca amplia) —
+ * também quando a imagem só aparece num slide com `colorOps` (outra chave) ou numa caixa pequena. Sem tema, o plano
+ * volta IGUAL (mesmo array). Asset inexistente ou que não é imagem: fica de fora (a integridade do formato avisa).
+ */
+export function withThemeImages(
+  plan: ImagePlan,
+  project: Project,
+  st: AssetPipelineSettings,
+): { requests: ImageVariantRequest[]; theme: AssetId[] } {
+  const ids = [...new Set(playerSettingsAssetIds(project.player))].filter((id) => project.assets[id]?.kind === 'image');
+  if (ids.length === 0) return { requests: plan.requests, theme: [] };
+  const pxPerPt = Math.max(st.targetStagePx.w / project.stage.w, st.targetStagePx.h / project.stage.h) * st.zoomFactor;
+  const px = (pt: number): number => Math.max(1, Math.min(st.maxSidePx, Math.ceil(pt * pxPerPt)));
+  const stage = { w: px(project.stage.w), h: px(project.stage.h) };
+  const byKeyMap = new Map(plan.requests.map((r) => [r.key, r]));
+  for (const id of ids) {
+    const cur = byKeyMap.get(id);
+    if (cur) {
+      if (cur.maxPx.w < stage.w || cur.maxPx.h < stage.h)
+        byKeyMap.set(id, { ...cur, maxPx: { w: Math.max(cur.maxPx.w, stage.w), h: Math.max(cur.maxPx.h, stage.h) } });
+    } else byKeyMap.set(id, { key: id, asset: id, maxPx: stage });
+  }
+  return { requests: [...byKeyMap.values()].sort((a, b) => byKey(a.key, b.key)), theme: ids.sort(byKey) };
+}
+
+/** Áudio e vídeo usados (slides, sons, transições, faixas de música). */
+export function referencedMedia(project: Project, sections: readonly SectionFile[]): Set<AssetId> {
+  const ids = new Set<AssetId>();
+  const add = (id: AssetId): void => {
+    const k = project.assets[id]?.kind;
+    if (k === 'audio' || k === 'video') ids.add(id);
+  };
+  for (const sec of sections) for (const slide of sec.slides) for (const id of collectAssetIds(slide)) add(id);
+  for (const t of project.tracks) add(t.asset);
+  return ids;
 }

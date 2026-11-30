@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./sniff": "./src/sniff.ts",
     "./color-ops": "./src/color-ops.ts",
+    "./plan": "./src/plan-entry.ts",
     "./effects": "./src/effects/index.ts",
     "./notices": "./src/notices.ts"
   },

@@ -44,6 +44,8 @@ import { createPublishClient, type PublishClient, type PublishTarget } from './c
 import type { PublishEvent, PublishRefusal, PublishResult, PublishStatus, PublishStep, ZipResult } from './protocol.ts';
 import { savesWhyText } from './saves.ts';
 import { raiseContentVersion } from './version.ts';
+import { hasServer } from '../app/host.ts';
+import { openWebPublish } from './web/flow.ts';
 
 type DeployStep = Extract<DeployEvent, { type: 'step' }>['step'];
 
@@ -215,6 +217,11 @@ export const busy = (v: PublishView): boolean =>
 
 /** Abre a janela Publicar (com o último resultado) e atualiza o estado da pasta do site. */
 export async function openPublishWindow(env: Pick<EditorEnv, 'store' | 'source'>): Promise<void> {
+  // W20: no editor como site, a janela do Publicar no navegador
+  if (!hasServer()) {
+    openWebPublish(env.store);
+    return;
+  }
   patchPublish(env.store, { open: true });
   const t = publishTarget(env);
   if (!t) return;

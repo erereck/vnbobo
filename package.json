@@ -19,6 +19,7 @@
     "check": "npm run typecheck && npm test",
     "gate": "node scripts/gate.ts",
     "build": "npm run build --workspaces --if-present",
+    "build:site": "node scripts/build-site.ts",
     "lint": "prettier --check \"**/*.{ts,tsx,json,css,html}\"",
     "format": "prettier --write \"**/*.{ts,tsx,json,css,html}\"",
     "vnbobo": "node packages/cli/src/bin.ts",

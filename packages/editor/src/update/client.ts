@@ -5,6 +5,7 @@
  * página fica em silêncio.
  */
 import { UPDATE_BASE, type UpdateStartReply, type UpdateStatus } from './protocol.ts';
+import { hasServer, NO_SERVER_TEXT } from '../app/host.ts';
 
 export interface UpdateClient {
   status(): Promise<UpdateStatus | null>;
@@ -27,7 +28,9 @@ const isStatus = (v: unknown): v is UpdateStatus =>
 export const LEGACY_UPDATE_BASE = UPDATE_BASE.replace(/^\/__vnbobo\//, '/__novelo/');
 
 export function createUpdateClient(
-  fetcher: typeof fetch = (...a) => fetch(...a),
+  // W20: sem o servidor (editor como site) recusa na hora, sem pedido de rede (o `serverFetch` de `app/host.ts`; aqui
+  // escrito no lugar — o contrato "sem rede" deste pasta só aceita o `fetch` neste arquivo)
+  fetcher: typeof fetch = (...a) => (hasServer() ? fetch(...a) : Promise.reject(new TypeError(NO_SERVER_TEXT))),
   base = UPDATE_BASE,
   legacyBase: string | null = base === UPDATE_BASE ? LEGACY_UPDATE_BASE : null,
 ): UpdateClient {

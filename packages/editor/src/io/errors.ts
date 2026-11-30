@@ -10,6 +10,15 @@
 export const SERVER_DOWN_TEXT =
   'O VNbobo não está respondendo: a janela preta do VNbobo (VNbobo.cmd) — ou o terminal do "npm run editor" — foi fechada. Abra-o de novo e tente outra vez; o que você fez continua aqui no editor.';
 
+/** Mensagem quando o navegador recusa gravar por falta de espaço. */
+export const QUOTA_TEXT = 'Sem espaço neste navegador: exporte (.zip) e exclua projetos antigos.';
+
+/** O erro é o de cota do navegador (`QuotaExceededError`, ou o NS_ERROR do Firefox)? */
+export function isQuotaError(e: unknown): boolean {
+  const o = e as { name?: string; message?: string } | null;
+  return o?.name === 'QuotaExceededError' || /quota.?exceeded|NS_ERROR_FILE_NO_DEVICE_SPACE/i.test(o?.message ?? '');
+}
+
 /** O erro é o do `fetch` sem resposta (servidor fechado, conexão recusada/cortada)? */
 export function isServerDown(e: unknown): boolean {
   if (!(e instanceof Error)) return false;
@@ -50,6 +59,8 @@ export function lockedFileText(text: string): string | null {
  * pt-BR na maior parte), sem caminhos absolutos.
  */
 export function friendlyIoError(e: unknown): string {
+  // W20 (R1-01): navegador sem espaço (cota) — a frase clara, não a do navegador em inglês
+  if (isQuotaError(e)) return QUOTA_TEXT;
   if (isServerDown(e)) return SERVER_DOWN_TEXT;
   const text = e instanceof Error ? e.message : String(e);
   // o servidor já traduziu o arquivo preso (`dev/project-write.ts` `diskErrorText`): só a frase dele

@@ -18,7 +18,8 @@
 [3. Publicar](#3-publicar-na-internet) · [4. Pacote portátil](#4-pacote-portátil-para-o-amigo) ·
 [5. Problemas comuns](#5-problemas-comuns) · [6. O que mudou](#6-o-que-mudou-em-relação-ao-powerpoint) ·
 [7. Lógica e scripts (F6)](#7-lógica-sem-código-e-scripts-f6) ·
-[8. Jogo em texto e pacote Windows (F8)](#8-jogo-escrito-em-texto-e-pacote-para-windows-f8)
+[8. Jogo em texto e pacote Windows (F8)](#8-jogo-escrito-em-texto-e-pacote-para-windows-f8) ·
+[9. Editor no navegador](#9-editor-no-navegador-sem-baixar-nada)
 
 ---
 
@@ -1263,3 +1264,34 @@ fecha sozinha quando o jogo fecha.
 
 > Ainda não testado à mão noutro PC nem noutra conta do Windows — fica para o teste com pessoas
 > (`docs/TESTE_COM_PESSOAS.md`, seção F8).
+
+---
+
+## 9. Editor no navegador (sem baixar nada)
+
+Para quem só quer testar: o editor do VNbobo também abre como um site, no **Chrome ou no Edge do computador**
+(no celular não). O **VNbobo para Windows** (seção 4) continua sendo o modo completo.
+
+1. **Abrir:** entre em <https://erereck.github.io/vnbobo/> e clique em **Abrir o editor no navegador** (ou vá direto
+   em <https://erereck.github.io/vnbobo/editor/>). Não precisa instalar nada nem criar conta.
+2. **Onde os jogos ficam:** **Arquivo › Novo › Criar neste navegador**. O projeto fica guardado **dentro deste
+   navegador, neste computador** (Arquivo › Abrir › **Projetos neste navegador**: Abrir, Renomear, Exportar .zip,
+   Excluir). Recarregar a página reabre o mesmo projeto. **Limpar os dados de navegação do site apaga os projetos**;
+   outro navegador ou outro computador não vê os projetos daqui. Quem quiser os arquivos à vista usa
+   **Numa pasta do computador…**.
+3. **Guardar uma cópia / passar para outra pessoa:** **Arquivo › Exportar › Exportar projeto (.zip)**. Para abrir
+   o .zip noutro navegador: **Arquivo › Abrir › Importar projeto (.zip)…**. O mesmo .zip, descompactado dentro da
+   pasta de projetos do VNbobo para Windows (`Documentos\VNbobo`), aparece nos Projetos locais — e o contrário também.
+   Exporte de vez em quando: depois de 7 dias sem exportar o editor lembra, e a página Abrir diz como pedir ao
+   navegador para não apagar os projetos (favoritos ou instalar como aplicativo). Importar um .zip de um projeto que já
+   está aqui oferece **Criar uma cópia** (o título ganha "(cópia)"); se o .zip não trouxe alguma imagem ou som, o editor avisa.
+   No celular o editor mostra "O editor é para o computador" (dá para continuar assim mesmo).
+4. **Publicar:** **Jogo › Publicar** gera o site do jogo aqui no navegador e baixa um .zip:
+   - **Baixar site (.zip):** descompacte e arraste a pasta para o **Netlify Drop** (<https://app.netlify.com/drop>)
+     ou para o **Cloudflare Pages** ("Upload assets"); ou envie ao GitHub (o `PUBLICAR.md` dentro do zip explica);
+   - **Baixar para o itch.io (.zip):** envie o zip no itch.io como jogo HTML (o passo a passo aparece na janela).
+5. **O que não tem no site** (use o VNbobo para Windows): Jogar no Celular pela rede (publique e abra o link no
+   celular), publicar direto numa conta (GitHub/Cloudflare/Vercel), scripts (o Editor de Scripts abre, mas os scripts
+   não rodam na prévia nem viram site), Atualizar do roteiro, a imagem da prévia do link (WhatsApp/Discord) e a
+   conversão do áudio para AAC (o site publicado pelo navegador fica um pouco mais pesado). Importar do PowerPoint,
+   Trocar artes e as ferramentas de imagem funcionam no navegador.

@@ -24,10 +24,22 @@ export interface RecentRecord {
   handle?: FileSystemDirectoryHandle;
 }
 
+/**
+ * W20: os IDs da ÚLTIMA geração do site deste projeto NESTE navegador (o Publicar sem servidor compara com eles para
+ * a versão do conteúdo — `publish/saves.ts`). Chave = `uid` do `editor.json`.
+ */
+export interface PublishedRecord {
+  uid: string;
+  /** `ContentIds` (Sets e Map: o IndexedDB guarda por clonagem estruturada). */
+  ids: unknown;
+  at: number;
+}
+
 export type EditorDb = Dexie & {
   journal: Table<JournalEntry, string>;
   blobs: Table<JournalBlob, [string, AssetId]>;
   recents: Table<RecentRecord, string>;
+  published: Table<PublishedRecord, string>;
 };
 
 let db: EditorDb | null | undefined;
@@ -44,6 +56,8 @@ export function editorDb(): EditorDb | null {
         blobs: '[key+asset], key',
         recents: 'id, openedAt',
       });
+      // W20: a versão 2 só ACRESCENTA a tabela `published` (o Publicar sem servidor)
+      d.version(2).stores({ published: 'uid' });
       db = d;
     }
   } catch {

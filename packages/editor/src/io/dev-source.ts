@@ -24,6 +24,7 @@ import { commitBodyBlob } from './commit-batch.ts';
 import { assertSafePath } from './fs.ts';
 import { familiesCssUrl, writerOf, type ProjectSource } from './source.ts';
 import { switchable, type SwitchableSource } from './switchable.ts';
+import { serverFetch } from '../app/host.ts';
 
 export const DEV_API = '/__vnbobo';
 /** Cabeçalho que só o editor manda (o servidor recusa escrita sem ele). */
@@ -46,7 +47,7 @@ export interface DevProjectInfo {
 }
 
 /** Lista os projetos que o servidor local enxerga (vazio se não houver servidor). */
-export async function listDevProjects(fetcher: typeof fetch = fetch): Promise<DevProjectInfo[]> {
+export async function listDevProjects(fetcher: typeof fetch = serverFetch): Promise<DevProjectInfo[]> {
   try {
     const r = await fetcher(`${DEV_API}/api/projects`);
     if (!r.ok) return [];
@@ -70,7 +71,7 @@ export interface IgnoredDevFolder {
 }
 
 /** As pastas com projeto que a lista deixa de fora (vazio sem servidor, ou servidor antigo sem a rota). */
-export async function listIgnoredDevFolders(fetcher: typeof fetch = fetch): Promise<IgnoredDevFolder[]> {
+export async function listIgnoredDevFolders(fetcher: typeof fetch = serverFetch): Promise<IgnoredDevFolder[]> {
   try {
     const r = await fetcher(`${DEV_API}/api/projects/ignored`);
     if (!r.ok) return [];
@@ -113,7 +114,7 @@ async function failure(r: Response, what: string): Promise<Error> {
 }
 
 /** Cria a pasta de um projeto novo no servidor (falha se já existir). */
-export async function createDevProject(root: DevRoot, id: string, fetcher: typeof fetch = fetch): Promise<void> {
+export async function createDevProject(root: DevRoot, id: string, fetcher: typeof fetch = serverFetch): Promise<void> {
   const r = await fetcher(`${DEV_API}/api/projects`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', [EDITOR_WRITE_HEADER]: '1' },
@@ -126,7 +127,7 @@ export async function createDevProject(root: DevRoot, id: string, fetcher: typeo
 export async function copyDevProject(
   from: { root: DevRoot; id: string },
   to: string,
-  fetcher: typeof fetch = fetch,
+  fetcher: typeof fetch = serverFetch,
 ): Promise<{ files: number; bytes: number }> {
   const r = await fetcher(`${DEV_API}/api/projects/copy`, {
     method: 'POST',
@@ -148,7 +149,7 @@ export function parseServerTiming(header: string | null): Record<string, number>
 }
 
 /** `ProjectFs` sobre as rotas `fs/` do servidor. */
-export function devFs(base: string, fetcher: typeof fetch = fetch): ProjectFs {
+export function devFs(base: string, fetcher: typeof fetch = serverFetch): ProjectFs {
   const url = (path: string, q = ''): string => {
     assertSafePath(path);
     return `${base}/fs/${path.split('/').map(encodeURIComponent).join('/')}${q}`;
@@ -242,7 +243,7 @@ const thumbWidth = (px: number): number => THUMB_WIDTHS.find((w) => w >= px) ?? 
 export function createRawDevSource(
   root: DevRoot,
   id: string,
-  fetcher: typeof fetch = fetch,
+  fetcher: typeof fetch = serverFetch,
 ): ProjectSource & { root: DevRoot; id: string } {
   const base = `${DEV_API}/${root}/${encodeURIComponent(id)}`;
   const fs = root === 'fixture' ? null : devFs(base, fetcher);
@@ -304,7 +305,7 @@ export function handoffSource(source: ProjectSource): string {
  * Fonte para a janela: a do servidor local (`<raiz>/<id>`) ou uma entregue por `handoffSource` —
  * sempre TROCÁVEL (o E02 abre outra pasta sem a janela precisar mudar de objeto).
  */
-export function createDevSource(root: DevRoot, id: string, fetcher: typeof fetch = fetch): SwitchableSource {
+export function createDevSource(root: DevRoot, id: string, fetcher: typeof fetch = serverFetch): SwitchableSource {
   const handed = handoffs.get(id);
   if (handed) {
     handoffs.delete(id);

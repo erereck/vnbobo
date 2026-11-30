@@ -5,6 +5,7 @@
  */
 import { DEV_API, EDITOR_WRITE_HEADER, type DevRoot } from '../io/dev-source.ts';
 import type { PublishEvent, PublishStatus, SavesResponse, ZipResult } from './protocol.ts';
+import { serverFetch } from '../app/host.ts';
 
 export interface PublishTarget {
   readonly root: DevRoot;
@@ -59,7 +60,7 @@ async function failText(r: Response): Promise<string> {
   return text || `erro ${r.status}`;
 }
 
-export function createPublishClient(fetcher: typeof fetch = (...a) => fetch(...a)): PublishClient {
+export function createPublishClient(fetcher: typeof fetch = serverFetch): PublishClient {
   const post = (url: string, body?: unknown): Promise<Response> =>
     fetcher(url, {
       method: 'POST',

@@ -10,6 +10,7 @@
  * - Sem Worker (testes em happy-dom, navegador sem Worker de módulo) o MESMO motor roda na página.
  */
 import type { Project, Slide, SlideId } from '@vnbobo/format';
+import { workerStoppedText } from '../io/stale.ts';
 import type { EditorDoc } from '../doc/model.ts';
 import { scriptVarsOf } from '../code/exports.ts';
 import { createVerifyEngine } from './engine.ts';
@@ -148,7 +149,7 @@ export function createVerifyRunner(opts: RunnerOptions = {}): VerifyRunner {
       sentProject = null;
       sentOptions = null;
       sent.clear();
-      fail(`O verificador parou: ${e.message || 'erro no Worker'}`);
+      fail(workerStoppedText('O verificador', e.message));
     });
     worker = w;
     return w;

@@ -102,4 +102,7 @@ function AccountsOverlay() {
   return open ? <AccountsDialog /> : null;
 }
 
-export const OVERLAYS: readonly OverlayDef[] = [{ id: 'deploy.accounts', order: 45, component: AccountsOverlay }];
+// W20: contas só no VNbobo para Windows (`needsServer`)
+export const OVERLAYS: readonly OverlayDef[] = [
+  { id: 'deploy.accounts', order: 45, component: AccountsOverlay, needsServer: true },
+];

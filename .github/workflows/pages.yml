@@ -1,11 +1,18 @@
-# Publica a página do VNbobo (pasta `site/`) no GitHub Pages do repositório PÚBLICO.
+# Publica no GitHub Pages do repositório PÚBLICO a página do VNbobo (`site/`) e o EDITOR no navegador (`/editor/`).
 # Só roda em erereck/vnbobo: no repositório privado de desenvolvimento o Pages grátis não existe.
+# W20: o site é GERADO (`npm run build:site` → `dist/site/`: a página + o editor como site + o player + as fontes livres).
 name: Página do VNbobo
 
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths:
+      - 'site/**'
+      - 'packages/**'
+      - 'scripts/build-site.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,9 +33,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      # nenhum passo do build do site usa script de instalação (o ffmpeg-static baixando no postinstall é só do portátil)
+      - run: npm ci --ignore-scripts
+      - run: npm run build:site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist/site
       - id: deployment
         uses: actions/deploy-pages@v4

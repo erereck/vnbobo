@@ -17,6 +17,7 @@ import {
   type PlanStreamEvent,
   type PublishFile,
 } from './protocol.ts';
+import { serverFetch } from '../app/host.ts';
 
 export interface DeployLocation {
   readonly root: DevRoot;
@@ -81,7 +82,7 @@ async function failureOf(r: Response): Promise<DeployFailure> {
   return { ...UNKNOWN, code: `http.${r.status}`, message: text || UNKNOWN.message };
 }
 
-export function createDeployClient(fetcher: typeof fetch = (...a) => fetch(...a)): DeployClient {
+export function createDeployClient(fetcher: typeof fetch = serverFetch): DeployClient {
   const send = (url: string, method: string, body?: unknown): Promise<Response> =>
     fetcher(url, {
       method,

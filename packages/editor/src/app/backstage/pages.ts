@@ -37,6 +37,8 @@ export interface BackstagePageDef {
    * responder `true` (um erro esconde).
    */
   readonly when?: (env: EditorEnv) => boolean | Promise<boolean>;
+  /** W20: só com o servidor do VNbobo (o editor como site descarta — `collect.ts`). */
+  readonly needsServer?: boolean;
   readonly component: ComponentType<BackstagePageProps>;
 }
 

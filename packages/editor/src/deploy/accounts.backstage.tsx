@@ -18,5 +18,6 @@ function AccountsPage() {
 }
 
 export const BACKSTAGE_PAGES: readonly BackstagePageDef[] = [
-  { id: 'deploy.accounts', label: 'Contas de publicação', order: 50, component: AccountsPage },
+  // W20: contas só no VNbobo para Windows (CORS, token sem o cofre do Windows — `needsServer`)
+  { id: 'deploy.accounts', label: 'Contas de publicação', order: 50, component: AccountsPage, needsServer: true },
 ];

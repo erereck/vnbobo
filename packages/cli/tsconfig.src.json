@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": [], "typeRoots": [], "lib": ["ES2023"] },
+  "files": ["site-core-globals.d.ts", "src/site-core.ts"]
+}

@@ -68,6 +68,14 @@ import {
   type ProfileChoice,
 } from './state.ts';
 import { ImportRefusedError, folderWriter, serverWriter, type DirHandleLike, type ImportWriter } from './writer.ts';
+import { serverFetch } from '../app/host.ts';
+import { hasServer } from '../app/host.ts';
+import {
+  browserProjectIds,
+  browserProjectSource,
+  browserProjectsRoot,
+  requestPersistence,
+} from '../io/browser-projects.ts';
 
 type Env = Pick<EditorEnv, 'store' | 'source'>;
 
@@ -123,7 +131,7 @@ let defaults: ImportDeps | null = null;
 const defaultDeps = (): ImportDeps => (defaults ??= { ...DEFAULT_BASE, originals: defaultOriginalsStore() });
 
 const DEFAULT_BASE: Omit<ImportDeps, 'originals'> = {
-  fetcher: (...a) => fetch(...a),
+  fetcher: serverFetch,
   createWorker: () => {
     const w = defaultImportWorker();
     if (!w) throw new Error('este navegador não roda o importador em segundo plano (use o Edge ou o Chrome no PC)');
@@ -270,6 +278,8 @@ export function settleOpenProject(env: Env, alive: () => boolean, maxMs = 120_00
 }
 
 async function takenIds(env: Env): Promise<string[]> {
+  // W20: no editor como site, o projeto importado vai para "Projetos neste navegador"
+  if (!hasServer()) return browserProjectIds();
   return (await listDevProjects(importDeps(env).fetcher)).filter((p) => p.root === 'local').map((p) => p.id);
 }
 
@@ -427,6 +437,12 @@ export function targetServer(env: Env): void {
 // ---------------------------------------------------------------------------------------------
 
 async function builtinProfile(env: Env, name: string): Promise<MacroRuleProfile> {
+  // W20: sem o servidor, o perfil embutido vem do próprio bundle (o mesmo JSON validado)
+  if (!hasServer()) {
+    const { BUILTIN_PROFILES, loadBuiltinProfile } = await import('@vnbobo/importer/profiles');
+    if (!(name in BUILTIN_PROFILES)) throw new Error(`o perfil "${name}" não existe`);
+    return loadBuiltinProfile(name as keyof typeof BUILTIN_PROFILES);
+  }
   const r = await importDeps(env).fetcher(`${IMPORT_API}/profile/${encodeURIComponent(name)}`);
   if (!r.ok) throw new Error(`o perfil "${name}" não veio do VNbobo (${r.status})`);
   return (await r.json()) as MacroRuleProfile;
@@ -480,8 +496,14 @@ function progressSink(env: Env): (p: HostProgress) => void {
   };
 }
 
-function writerFor(env: Env): ImportWriter {
+async function writerFor(env: Env): Promise<ImportWriter> {
   const s = st(env);
+  // W20: no editor como site, o destino padrão é "Projetos neste navegador" (a pasta `vnbobo-projetos/` do OPFS)
+  if (s.target.kind === 'server' && !hasServer())
+    return folderWriter((await browserProjectsRoot()) as unknown as DirHandleLike, {
+      originals: [],
+      dataFileNames: [],
+    });
   const deps = importDeps(env);
   if (s.target.kind === 'folder') {
     const originals: unknown[] = [];
@@ -547,7 +569,7 @@ export async function startImport(env: Env): Promise<ImportOutcome | null> {
   }
   if (!alive()) return null;
   const patches: readonly PatchFile[] = mode === 'reimport' ? (info?.patches ?? []) : [];
-  const writer = writerFor(env);
+  const writer = await writerFor(env);
   let have: ReadonlyMap<string, number>;
   try {
     ({ have } = await writer.begin(draft.id, writeMode));
@@ -603,7 +625,11 @@ export async function startImport(env: Env): Promise<ImportOutcome | null> {
   // abre o projeto (sem perguntar de novo: a pergunta veio antes)
   let opened = false;
   try {
-    if (s.target.kind === 'folder') {
+    if (s.target.kind === 'server' && !hasServer()) {
+      void requestPersistence();
+      const dir = await (await browserProjectsRoot()).getDirectoryHandle(draft.id);
+      opened = await uiOpenSource(env, browserProjectSource(dir, draft.id, draft.title ?? draft.id), {}, true);
+    } else if (s.target.kind === 'folder') {
       const parent = s.target.handle as FileSystemDirectoryHandle;
       opened = await uiOpenSource(env, createDirectorySource(await parent.getDirectoryHandle(draft.id)), {}, true);
     } else opened = await uiOpenSource(env, createRawDevSource('local', draft.id, deps.fetcher), {}, true);

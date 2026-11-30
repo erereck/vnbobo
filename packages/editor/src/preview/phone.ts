@@ -8,6 +8,7 @@ import type { SectionFile, SlideId } from '@vnbobo/format';
 import { changedSince, sectionFileOf, sectionKey, type EditorDoc } from '../doc/model.ts';
 import { EDITOR_WRITE_HEADER } from '../io/dev-source.ts';
 import { PHONE_API, type PhonePush, type PhoneStart, type PhoneStatus } from './phone-protocol.ts';
+import { serverFetch } from '../app/host.ts';
 
 /** Diferença do documento para o gravado (o que o celular precisa ver por cima dos arquivos). */
 export function phonePayload(doc: EditorDoc, saved: EditorDoc | null): Omit<PhonePush, 'session' | 'slide'> {
@@ -54,7 +55,7 @@ export interface PhoneClient {
 }
 
 /** Cliente das rotas `/__vnbobo/preview/*` (o `fetch` é injetável nos testes). */
-export function phoneClient(fetcher: typeof fetch = (...a) => fetch(...a)): PhoneClient {
+export function phoneClient(fetcher: typeof fetch = serverFetch): PhoneClient {
   return {
     async start(root, id) {
       const r = await fetcher(`${PHONE_API}/start`, {

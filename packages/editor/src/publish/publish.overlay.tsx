@@ -65,6 +65,8 @@ import {
   useFocusOnConfirm,
 } from '../deploy/panels.tsx';
 import { FOLDER_DESTINATION } from '../deploy/protocol.ts';
+import { hasServer } from '../app/host.ts';
+import { WebPublishOverlay } from './web/WebPublishDialog.tsx';
 
 const useStyles = makeStyles({
   surface: { width: '760px', maxWidth: 'calc(100vw - 32px)' },
@@ -659,6 +661,8 @@ function PublishDialog() {
 /** Monta a janela só quando aberta (o modal no store vale enquanto ela existe). */
 function PublishOverlay() {
   const open = useEditor((s) => publishView(s).open);
+  // W20: no editor como site, a janela é a do Publicar no navegador (baixar o .zip)
+  if (!hasServer()) return <WebPublishOverlay />;
   return open ? <PublishDialog /> : null;
 }
 

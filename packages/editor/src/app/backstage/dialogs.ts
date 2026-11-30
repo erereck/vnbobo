@@ -16,7 +16,20 @@ export type DialogRequest =
   | { kind: 'conflict'; files: string[]; resolve(a: ConflictAnswer): void }
   | { kind: 'structural'; changes: string[]; resolve(a: StructuralAnswer): void }
   | { kind: 'conclude'; resolve(a: boolean): void }
-  | { kind: 'form'; form: FormKind; resolve(a: void): void };
+  | { kind: 'form'; form: FormKind; resolve(a: void): void }
+  | { kind: 'choice'; question: ChoiceQuestion; resolve(a: string | null): void };
+
+/**
+ * W20: uma pergunta simples com botões (Excluir/Cancelar, Substituir/Criar uma cópia/Cancelar…). A resposta é o `id`
+ * do botão; fechar (Esc) = `null`.
+ */
+export interface ChoiceQuestion {
+  readonly title: string;
+  readonly text: string;
+  /** O 1º é o principal. */
+  readonly choices: readonly { readonly id: string; readonly label: string; readonly danger?: boolean }[];
+  readonly testid?: string;
+}
 
 interface Queue {
   items: DialogRequest[];
@@ -65,6 +78,11 @@ export function askStructural(store: EditorStore, changes: string[]): Promise<St
 /** Arquivo › Concluir migração: confirma antes de gravar (não há como desfazer pela interface). */
 export function askConclude(store: EditorStore): Promise<boolean> {
   return push(store, (resolve) => ({ kind: 'conclude', resolve }));
+}
+
+/** W20: pergunta com botões (`ChoiceQuestion`); `null` = fechou sem escolher. */
+export function askChoice(store: EditorStore, question: ChoiceQuestion): Promise<string | null> {
+  return push(store, (resolve) => ({ kind: 'choice', question, resolve }));
 }
 
 /** Abre uma janela de formulário (Novo projeto, Salvar como, Informações, Tela de Título). */

@@ -19,6 +19,11 @@ export interface EditorConfigOptions {
   server?: ProjectServerOptions;
   /** Pasta do build (padrão `dist`). */
   outDir?: string;
+  /**
+   * W20: o build do SITE (GitHub Pages, `npm run build:site`) — `__VNBOBO_SITE__ = true` (`src/app/host.ts`), sem
+   * mapas de fonte. O padrão (`false`) é o editor com o servidor do VNbobo: o código só do site sai pelo tree-shaking.
+   */
+  site?: boolean;
 }
 
 export function editorConfig(opts: EditorConfigOptions = {}): UserConfig {
@@ -33,6 +38,8 @@ export function editorConfig(opts: EditorConfigOptions = {}): UserConfig {
   });
   return {
     base: './',
+    // W20: o modo do editor fixado no build (`src/app/host.ts`)
+    define: { __VNBOBO_SITE__: JSON.stringify(opts.site === true) },
     plugins: [react(), vnboboEditorServer(opts.server), notices.main],
     server: { port: 5175, host: 'localhost' },
     preview: { port: 5176, host: 'localhost' },
@@ -40,7 +47,8 @@ export function editorConfig(opts: EditorConfigOptions = {}): UserConfig {
       target: 'es2022',
       outDir: opts.outDir ?? 'dist',
       emptyOutDir: true,
-      sourcemap: true,
+      // W20: o site não publica mapas de fonte (caminhos locais, peso)
+      sourcemap: opts.site !== true,
       chunkSizeWarningLimit: 4000,
     },
     // F7 (gancho G9 da I2, aplicado pela W13 onda 1): Workers no formato ES (todos os do editor são `{ type: 'module' }`)

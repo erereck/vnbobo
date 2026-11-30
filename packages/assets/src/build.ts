@@ -39,7 +39,16 @@ import {
 import { sha256Hex } from './cache.ts';
 import { pipelineSettings, type AssetPipelineSettings } from './config.ts';
 import { buildFonts, FONTS_DIR, type FontWarning } from './fonts.ts';
-import { naturalRequest, planImages, type ImagePlan, type ImageVariantRequest } from './plan.ts';
+import {
+  naturalRequest,
+  planImages,
+  referencedMedia,
+  withThemeImages,
+  type ImagePlan,
+  type ImageVariantRequest,
+} from './plan.ts';
+// W20: as partes puras moram em `plan.ts` (`@vnbobo/assets/plan`); daqui continuam exportadas
+export { referencedMedia, withThemeImages } from './plan.ts';
 import { sniff } from './sniff.ts';
 import {
   ensureVariant,
@@ -201,18 +210,6 @@ async function mapPool<T, R>(items: readonly T[], limit: number, fn: (item: T) =
   };
   await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, worker));
   return out;
-}
-
-/** Áudio e vídeo usados (slides, sons, transições, faixas de música). */
-function referencedMedia(project: Project, sections: readonly SectionFile[]): Set<AssetId> {
-  const ids = new Set<AssetId>();
-  const add = (id: AssetId): void => {
-    const k = project.assets[id]?.kind;
-    if (k === 'audio' || k === 'video') ids.add(id);
-  };
-  for (const sec of sections) for (const slide of sec.slides) for (const id of collectAssetIds(slide)) add(id);
-  for (const t of project.tracks) add(t.asset);
-  return ids;
 }
 
 function emptyAudioStats(st: AssetPipelineSettings): AudioBuildStats {
@@ -378,36 +375,6 @@ async function buildMedia(
     audio.notices.push(out.notes.at(-1) as string);
   }
   return out;
-}
-
-const byKey = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
-
-/**
- * F8 (pedido 4 da F8.05): as imagens do TEMA do player (`playerSettingsAssetIds`: painel, botão por estado, moldura do
- * slot, ícones). O player as pede pela chave simples (`imageUrl({ asset })` → `manifest.images[<AssetId>]`); aqui cada
- * uma ganha esse pedido com no mínimo o palco inteiro (a tela nativa nunca passa da tela; `outputSize` nunca amplia) —
- * também quando a imagem só aparece num slide com `colorOps` (outra chave) ou numa caixa pequena. Sem tema, o plano
- * volta IGUAL (mesmo array). Asset inexistente ou que não é imagem: fica de fora (a integridade do formato avisa).
- */
-export function withThemeImages(
-  plan: ImagePlan,
-  project: Project,
-  st: AssetPipelineSettings,
-): { requests: ImageVariantRequest[]; theme: AssetId[] } {
-  const ids = [...new Set(playerSettingsAssetIds(project.player))].filter((id) => project.assets[id]?.kind === 'image');
-  if (ids.length === 0) return { requests: plan.requests, theme: [] };
-  const pxPerPt = Math.max(st.targetStagePx.w / project.stage.w, st.targetStagePx.h / project.stage.h) * st.zoomFactor;
-  const px = (pt: number): number => Math.max(1, Math.min(st.maxSidePx, Math.ceil(pt * pxPerPt)));
-  const stage = { w: px(project.stage.w), h: px(project.stage.h) };
-  const byKeyMap = new Map(plan.requests.map((r) => [r.key, r]));
-  for (const id of ids) {
-    const cur = byKeyMap.get(id);
-    if (cur) {
-      if (cur.maxPx.w < stage.w || cur.maxPx.h < stage.h)
-        byKeyMap.set(id, { ...cur, maxPx: { w: Math.max(cur.maxPx.w, stage.w), h: Math.max(cur.maxPx.h, stage.h) } });
-    } else byKeyMap.set(id, { key: id, asset: id, maxPx: stage });
-  }
-  return { requests: [...byKeyMap.values()].sort((a, b) => byKey(a.key, b.key)), theme: ids.sort(byKey) };
 }
 
 /** Imagens referenciadas que não podem ser publicadas (inexistentes, WMF/EMF/WDP…). */

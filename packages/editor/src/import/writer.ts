@@ -29,6 +29,7 @@ import {
   type ImportMode,
   type ImportRefusal,
 } from './protocol.ts';
+import { serverFetch } from '../app/host.ts';
 
 export interface WriterBegin {
   /** Assets que o destino já tem (`<id>.<ext>` → bytes): não precisam ir de novo. */
@@ -80,7 +81,7 @@ async function refusalOf(r: Response, what: string): Promise<Error> {
 // Servidor local
 // ---------------------------------------------------------------------------------------------
 
-export function serverWriter(fetcher: typeof fetch = fetch, base = IMPORT_API): ImportWriter {
+export function serverWriter(fetcher: typeof fetch = serverFetch, base = IMPORT_API): ImportWriter {
   let token: string | null = null;
   const write = { [IMPORT_WRITE_HEADER]: '1' };
   const need = (): string => {

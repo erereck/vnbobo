@@ -10,6 +10,7 @@
  * - sem `Worker` (happy-dom, Node) o MESMO motor roda na página.
  */
 import type { ChapterId, Project, SectionId, Slide, SlideId } from '@vnbobo/format';
+import { workerStoppedText } from '../io/stale.ts';
 import type { EditorDoc } from '../doc/model.ts';
 import { createMapEngine } from './engine.ts';
 import type { MapResult } from './model.ts';
@@ -136,7 +137,7 @@ export function createMapRunner(opts: MapRunnerOptions = {}): MapRunner {
       worker = null;
       sentProject = null;
       sent.clear();
-      lastError = `O Mapa do Jogo parou: ${e.message || 'erro no Worker'}`;
+      lastError = workerStoppedText('O Mapa do Jogo', e.message);
       fail(lastError);
     });
     worker = w;
